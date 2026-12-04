@@ -39,8 +39,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 57.99938154938457,
       "optimization17_reduction_pct": 5.215462838236162,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 3.9749
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "q_b_t32",
@@ -81,8 +80,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 35.25564279048448,
       "optimization17_reduction_pct": 7.748706825709062,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 11.6769
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "window_kv_t32",
@@ -123,8 +121,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 57.9770401647691,
       "optimization17_reduction_pct": 5.227205122331046,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 3.2913
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "o_b_t32",
@@ -165,8 +162,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 92.43675829771959,
       "optimization17_reduction_pct": 4.95153670266294,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 11.8722
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "index_q_t32",
@@ -207,8 +203,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 15.515348254314091,
       "optimization17_reduction_pct": 5.2313859766310316,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 3.4895
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "expert_gate_t32",
@@ -249,8 +244,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 58.08163907422453,
       "optimization17_reduction_pct": 5.257288552826644,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 7.1154
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "expert_up_t32",
@@ -291,8 +285,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 58.08163907422453,
       "optimization17_reduction_pct": 5.257288552826644,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 7.1154
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "expert_down_t32",
@@ -333,8 +326,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 26.9635652452698,
       "optimization17_reduction_pct": 4.983741063845271,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 6.0863
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "shared_gate_t32",
@@ -375,8 +367,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 58.03813565715712,
       "optimization17_reduction_pct": 5.189818456267625,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 5.0123
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "shared_up_t32",
@@ -417,8 +408,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 58.03813565715712,
       "optimization17_reduction_pct": 5.189818456267625,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 5.0123
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "shared_down_t32",
@@ -459,8 +449,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 26.97061271581448,
       "optimization17_reduction_pct": 5.05828920178214,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 5.0632
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "quant_hidden_t32",
@@ -502,8 +491,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 2.1098831181844986,
       "optimization17_reduction_pct": 4.409853833297683,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 1.93
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "quant_q_latent_t32",
@@ -545,8 +533,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 1.2929936575302095,
       "optimization17_reduction_pct": 7.745659241865299,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 1.4351
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "quant_expert_inter_t32",
@@ -588,8 +575,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 1.331471401119953,
       "optimization17_reduction_pct": 7.538694597631612,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 1.5951
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "quant_o_latent_t32",
@@ -631,8 +617,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 2.6528179212954517,
       "optimization17_reduction_pct": 3.7563944302057006,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 2.0374
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "qdq_kv_fp8_t32",
@@ -674,8 +659,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 1.0088299864426762,
       "optimization17_reduction_pct": 15.46911061808487,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 1.3114
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "qdq_o_fp8_t32",
@@ -717,8 +701,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 8.630199093786992,
       "optimization17_reduction_pct": 3.7084643936094897,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 2.894
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "qdq_index_fp4_t32",
@@ -760,8 +743,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 0.9982662941349839,
       "optimization17_reduction_pct": 15.607257085122638,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 1.1529
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "qdq_latent_fp4_t32",
@@ -803,8 +785,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 0.8570253993516064,
       "optimization17_reduction_pct": 15.732153798912618,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 1.3558
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "sinkhorn_t32",
@@ -845,8 +826,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 1.347891411582677,
       "optimization17_reduction_pct": 10.187037415140388,
-      "optimization17_mode": "DSL / async+pack16",
-      "a6_optimized_us": 1.3877
+      "optimization17_mode": "DSL / async+pack16"
     },
     {
       "name": "q_a_t256",
@@ -887,8 +867,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 58.66804650480843,
       "optimization17_reduction_pct": 4.955413017464694,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 8.2698
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "q_b_t256",
@@ -929,8 +908,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 167.35635676008556,
       "optimization17_reduction_pct": 5.490552515517266,
-      "optimization17_mode": "DSL / async+pack16",
-      "a6_optimized_us": 19.5821
+      "optimization17_mode": "DSL / async+pack16"
     },
     {
       "name": "window_kv_t256",
@@ -971,8 +949,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 58.191296589860116,
       "optimization17_reduction_pct": 5.02455238788505,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 5.8937
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "o_b_t256",
@@ -1013,8 +990,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 218.43815768982708,
       "optimization17_reduction_pct": 19.19546468322615,
-      "optimization17_mode": "DSL / async+pack16",
-      "a6_optimized_us": 23.4567
+      "optimization17_mode": "DSL / async+pack16"
     },
     {
       "name": "index_q_t256",
@@ -1055,8 +1031,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 31.37324333293405,
       "optimization17_reduction_pct": 19.3730203376144,
-      "optimization17_mode": "DSL / async+pack16",
-      "a6_optimized_us": 6.1189
+      "optimization17_mode": "DSL / async+pack16"
     },
     {
       "name": "expert_gate_t256",
@@ -1097,8 +1072,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 100.645798483571,
       "optimization17_reduction_pct": 1.4083537849381322,
-      "optimization17_mode": "source / bn256",
-      "a6_optimized_us": 23.5688
+      "optimization17_mode": "source / bn256"
     },
     {
       "name": "expert_up_t256",
@@ -1139,8 +1113,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 100.645798483571,
       "optimization17_reduction_pct": 1.4083537849381322,
-      "optimization17_mode": "source / bn256",
-      "a6_optimized_us": 23.5688
+      "optimization17_mode": "source / bn256"
     },
     {
       "name": "expert_down_t256",
@@ -1181,8 +1154,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 83.2114829805206,
       "optimization17_reduction_pct": 17.771772235463978,
-      "optimization17_mode": "source / bn64-panel4",
-      "a6_optimized_us": 16.6723
+      "optimization17_mode": "source / bn64-panel4"
     },
     {
       "name": "shared_gate_t256",
@@ -1223,8 +1195,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 60.82523697479325,
       "optimization17_reduction_pct": 4.4670059142365215,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 10.3351
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "shared_up_t256",
@@ -1265,8 +1236,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 60.82523697479325,
       "optimization17_reduction_pct": 4.4670059142365215,
-      "optimization17_mode": "source / bn64",
-      "a6_optimized_us": 10.3351
+      "optimization17_mode": "source / bn64"
     },
     {
       "name": "shared_down_t256",
@@ -1307,8 +1277,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 65.39213763909886,
       "optimization17_reduction_pct": 11.260660851767113,
-      "optimization17_mode": "source / stages4-panel16",
-      "a6_optimized_us": 9.3234
+      "optimization17_mode": "source / stages4-panel16"
     },
     {
       "name": "quant_hidden_t256",
@@ -1350,8 +1319,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 9.597594154622035,
       "optimization17_reduction_pct": 1.5310638554327904,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 3.2085
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "quant_q_latent_t256",
@@ -1393,8 +1361,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 3.1731716886291306,
       "optimization17_reduction_pct": 3.257475620640893,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 2.1884
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "quant_expert_inter_t256",
@@ -1436,8 +1403,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 4.791497537501215,
       "optimization17_reduction_pct": 2.4329234250317855,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 2.5818
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "quant_o_latent_t256",
@@ -1479,8 +1445,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 14.888408520058432,
       "optimization17_reduction_pct": 1.4280561641370926,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 3.7052
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "qdq_kv_fp8_t256",
@@ -1522,8 +1487,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 1.889379978362315,
       "optimization17_reduction_pct": 9.21161473930211,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 1.6824
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "qdq_o_fp8_t256",
@@ -1565,8 +1529,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 59.24624059720914,
       "optimization17_reduction_pct": 0.44292347076668737,
-      "optimization17_mode": "DSL / both-r2",
-      "a6_optimized_us": 6.2415
+      "optimization17_mode": "DSL / both-r2"
     },
     {
       "name": "qdq_index_fp4_t256",
@@ -1608,8 +1571,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 1.0229149095195993,
       "optimization17_reduction_pct": 15.288675200288381,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 1.3979
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "qdq_latent_fp4_t256",
@@ -1651,8 +1613,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 1.76961875393897,
       "optimization17_reduction_pct": 12.947293834794394,
-      "optimization17_mode": "DSL / both+pack16",
-      "a6_optimized_us": 1.8584
+      "optimization17_mode": "DSL / both+pack16"
     },
     {
       "name": "sinkhorn_t256",
@@ -1693,8 +1654,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 2.0253298150396177,
       "optimization17_reduction_pct": 28.22613250507394,
-      "optimization17_mode": "DSL / async+pack16",
-      "a6_optimized_us": 2.0844
+      "optimization17_mode": "DSL / async+pack16"
     },
     {
       "name": "attn_prefill_b1_s128_l128_r0",
@@ -1745,8 +1705,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 93.39281836308227,
       "optimization17_reduction_pct": 4.36111793630819,
-      "optimization17_mode": "source / heads32",
-      "a6_optimized_us": 13.1962
+      "optimization17_mode": "source / heads32"
     },
     {
       "name": "attn_prefill_b1_s128_l128_r1",
@@ -1797,8 +1756,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 155.1680626518016,
       "optimization17_reduction_pct": 1.208143984120713,
-      "optimization17_mode": "source / heads32",
-      "a6_optimized_us": 20.6573
+      "optimization17_mode": "source / heads32"
     },
     {
       "name": "attn_prefill_b1_s128_l128_r2",
@@ -1849,8 +1807,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 122.74552202638937,
       "optimization17_reduction_pct": 4.06326770636386,
-      "optimization17_mode": "source / heads32",
-      "a6_optimized_us": 16.4938
+      "optimization17_mode": "source / heads32"
     },
     {
       "name": "attn_decode_b1_s1_l8192_r0",
@@ -1901,8 +1858,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 18.221093735123606,
       "optimization17_reduction_pct": 23.957632103399508,
-      "optimization17_mode": "source / heads32",
-      "a6_optimized_us": 3.6487
+      "optimization17_mode": "source / heads32"
     },
     {
       "name": "attn_decode_b1_s1_l8192_r1",
@@ -1953,8 +1909,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 71.51514319878451,
       "optimization17_reduction_pct": 13.987106924510783,
-      "optimization17_mode": "source / heads32",
-      "a6_optimized_us": 8.026
+      "optimization17_mode": "source / heads32"
     },
     {
       "name": "attn_decode_b1_s1_l8192_r2",
@@ -2005,8 +1960,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 71.51514319878451,
       "optimization17_reduction_pct": 13.987106924510783,
-      "optimization17_mode": "source / heads32",
-      "a6_optimized_us": 8.026
+      "optimization17_mode": "source / heads32"
     },
     {
       "name": "attn_decode_b8_s1_l8192_r0",
@@ -2057,8 +2011,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 18.906495237709777,
       "optimization17_reduction_pct": 23.634247787941142,
-      "optimization17_mode": "source / heads32",
-      "a6_optimized_us": 4.2087
+      "optimization17_mode": "source / heads32"
     },
     {
       "name": "attn_decode_b8_s1_l8192_r1",
@@ -2109,8 +2062,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 72.46268870137072,
       "optimization17_reduction_pct": 13.763756807343041,
-      "optimization17_mode": "source / heads32",
-      "a6_optimized_us": 8.586
+      "optimization17_mode": "source / heads32"
     },
     {
       "name": "attn_decode_b8_s1_l8192_r2",
@@ -2161,8 +2113,7 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 72.46268870137072,
       "optimization17_reduction_pct": 13.763756807343041,
-      "optimization17_mode": "source / heads32",
-      "a6_optimized_us": 8.586
+      "optimization17_mode": "source / heads32"
     },
     {
       "name": "rmsnorm_hidden_t32",

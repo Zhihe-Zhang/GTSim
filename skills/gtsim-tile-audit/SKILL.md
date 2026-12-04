@@ -32,10 +32,19 @@ For semantic bundles, record the factory, arguments, bindings, exported IR and p
 
 ### 在 tile_1203 中执行与归档
 
-1. 对 tests/data/tile_bundles/coverage/cases.json 中的指定 factory 读取匹配 bundle 和 inputs.json 对应键。运行 python tuning/ppu15-1203/audit_bundles.py，检查 evidence/bundles.json 中 grid 与前端诊断。测试夹具的单 CTA 覆盖说明不能充当算子总耗时。
+1. 对 tests/data/tile_bundles/coverage/cases.json 中的指定 factory 读取匹配 bundle 和 inputs.json 对应键。运行 python tuning_tile_1203/ppu15-1203/audit_bundles.py，检查 evidence/bundles.json 中 grid 与前端诊断。测试夹具的单 CTA 覆盖说明不能充当算子总耗时。
 2. 对实际的 device TIR 使用 python scripts/gtsim_region.py INPUT --model basic --inputs BINDINGS --kernel ENTRY --validate-only --emit-region REGION --report CHECK。没有动态绑定时省略 inputs。检查输出 schema、launch、各 phase 和模板，再去掉 validate-only 回放。若有多个设备入口，分别检查。
 3. 依据变换选择 check_forward.py、check_backward.py、check_moe.py 或 check_decode.py。前两者接受输出 JSON 路径，后两者输出 JSON 到标准输出。记录完整形状、dtype、数值阈值和执行环境。对显式服务估计标明算术、地址或缓存的代理项。
 4. 每个 case 记录 L0–L6 各层结论、证据路径、例外、当前提交/DSL 哈希及数值对照结果。分类为数值已验、结构已验、代理估计、失败或缺项。发现输出域遗漏、未初始化读取或缺少依赖时隔离该候选。报告应让读者能够从表格单元格回溯到候选、输入与回执。
 
 参考源：https://github.com/tilesim/tilesim/blob/master/docs/skills/tilelang_accuracy_validation/SKILL.md
 
+
+
+## 工具入口与每轮复盘
+
+开始前读取 [调优和审计工具索引](references/tuning-tools.md)，按算子契约选择入口。复用脚本时先核对其固定形状、布局、输入来源和上游引擎，迁移到新的 batch 必须替换实际绑定并重新核验。
+
+每轮结束后，把有效候选、无收益候选、失败原因、正确性边界和可复现命令更新到本技能的 references/batch-20261203.md，并在后续轮次追加对应日期的回执索引。用完整网格的运行结果更新结论。每项保存输入与 DSL 哈希、有效 profile、所有候选及选择依据。
+
+对于长时间运行，使用可恢复的后台进程并保存 stdout、stderr、进度和完成回执。仅在计时结果文件完整且通过审计后标为完成。非均匀 family 逐个保存分域 DSL，验证分区覆盖和唯一输出写者。允许对宿主编译或缓存数据结构加速，采用前以参考实现核对周期与流量。宿主耗时与 PPU 模拟耗时分别记录。
