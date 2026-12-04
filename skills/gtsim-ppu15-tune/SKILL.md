@@ -7,7 +7,7 @@ description: 在固定 PPU1.5 basic 模型和算子契约下，根据 tile 资�
 
 依据 docs/tile-basic-model.md、configs/ppu15/device.cfg 和报告 effective_parameters 定位限制。区分全片 HBM/LLC、每 CE 的 L2 和方向带宽、每 CU 的 KVD/TSM、Cube、SIMD、SFU 和 SHFL。按资源工作量、缓存流量及局部 trace 选择下一项实验。峰值、延迟和校准参数固定。
 
-* 同一输入被多个 CTA 读取时，试相邻 CTA 的坐标次序，核对全片与 CE 的流量、并发争用和最后一批 CTA。可在仓库根目录运行 python tuning/ppu15-1203/semantic_mha.py 已存在的输出目录，对 BHSD 和 BSHD 枚举 panel。
+* 同一输入被多个 CTA 读取时，试相邻 CTA 的坐标次序，核对全片与 CE 的流量、并发争用和最后一批 CTA。可在仓库根目录运行 python tuning_tile_1203/ppu15-1203/semantic_mha.py 已存在的输出目录，对 BHSD 和 BSHD 枚举 panel。
 * 计算或搬运分段时，追溯 producer/consumer 与覆盖边。引入预取需保留真实异步完成点并计入槽位、TSM、寄存器及驻留开销。不同资源的服务量可重叠，避免直接相加解释关键路径。
 * 对 tile 形状或融合候选，检查边缘、Cube padding、向量 grain、精度转换和跨块归约。把每项变化与一个可检验的瓶颈联系起来，再组合有效变化。
 
@@ -38,4 +38,13 @@ For semantic bundles, record the factory, arguments, bindings, exported IR and p
 
 ### 本仓复现示例
 
-在仓库根目录创建一个空输出目录。运行 python tuning/ppu15-1203/sweep.py bf16 OUT，检查 BN=256、BK=128 的单缓冲回执和 double.json，并比较两个版本的有用工作量、槽位容量与 CTA 0 服务图。对于 PPT 的独立工作负载，使用 python tuning/ppu15-1203/slide_sweep.py act_fp8 OUT。读取每种调度的独立计时，即使前后相等也保留两次结果。完整命令与各回执入口见 tuning/ppu15-1203/README.md。
+在仓库根目录创建一个空输出目录。运行 python tuning_tile_1203/ppu15-1203/sweep.py bf16 OUT，检查 BN=256、BK=128 的单缓冲回执和 double.json，并比较两个版本的有用工作量、槽位容量与 CTA 0 服务图。对于 PPT 的独立工作负载，使用 python tuning_tile_1203/ppu15-1203/slide_sweep.py act_fp8 OUT。读取每种调度的独立计时，即使前后相等也保留两次结果。完整命令与各回执入口见 tuning_tile_1203/ppu15-1203/README.md。
+
+
+## 工具入口与每轮复盘
+
+开始前读取 [调优和审计工具索引](references/tuning-tools.md)，按算子契约选择入口。复用脚本时先核对其固定形状、布局、输入来源和上游引擎，迁移到新的 batch 必须替换实际绑定并重新核验。
+
+每轮结束后，把有效候选、无收益候选、失败原因、正确性边界和可复现命令更新到本技能的 references/batch-20261203.md，并在后续轮次追加对应日期的回执索引。用完整网格的运行结果更新结论。每项保存输入与 DSL 哈希、有效 profile、所有候选及选择依据。
+
+对于长时间运行，使用可恢复的后台进程并保存 stdout、stderr、进度和完成回执。仅在计时结果文件完整且通过审计后标为完成。非均匀 family 逐个保存分域 DSL，验证分区覆盖和唯一输出写者。允许对宿主编译或缓存数据结构加速，采用前以参考实现核对周期与流量。宿主耗时与 PPU 模拟耗时分别记录。
