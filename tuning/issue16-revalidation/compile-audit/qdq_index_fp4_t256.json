@@ -1,0 +1,60 @@
+{
+  "name": "qdq_index_fp4_t256",
+  "status": "complete",
+  "variants": [
+    {
+      "accounting": {
+        "cost_sources": [
+          "cost.abs.*.*.0: uncalibrated_legacy_fallback",
+          "cost.add.*.*.0: uncalibrated_legacy_fallback",
+          "cost.bitwise.*.*.0: uncalibrated_legacy_fallback",
+          "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+          "cost.compare.*.*.0: uncalibrated_compare_fallback",
+          "cost.div.*.*.0: uncalibrated_div_fallback",
+          "cost.max.*.*.0: uncalibrated_legacy_fallback",
+          "cost.min.*.*.0: uncalibrated_legacy_fallback",
+          "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+          "cost.select.*.*.0: uncalibrated_legacy_fallback",
+          "cost.shift.*.*.0: uncalibrated_legacy_fallback",
+          "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+          "cost.sub.*.*.0: uncalibrated_legacy_fallback",
+          "device.cfg explicit service; no cache lookup",
+          "effective-byte cache hierarchy"
+        ],
+        "ctas": 32,
+        "dependency_calibrations": {},
+        "operation_templates": 134,
+        "physical_service_cycles": {
+          "cu:SHFL": 256.0,
+          "cu:SIMD": 10725.394636015326,
+          "cu:TSM": 2048.0
+        },
+        "regions": 384,
+        "register_budget": {
+          "capacity_bytes": 524288,
+          "capped": false,
+          "charged_bytes": 6144,
+          "requested_bytes": 6144,
+          "source": "tir_estimate",
+          "spill_modeled": false
+        },
+        "resident_ctas_per_cu": 32,
+        "templates": 12,
+        "work": {
+          "bytes:TSM": 262144,
+          "executed_elements": 382976,
+          "executed_flops": 67584,
+          "logical_bytes:read": 65536,
+          "logical_bytes:write": 66560,
+          "requested_bytes:read": 65536,
+          "requested_bytes:write": 66560,
+          "useful_elements": 382976,
+          "useful_flops": 67584
+        }
+      },
+      "bundle_sha256": "d286993bc973c7aae5b7ebf094068d49214c98c2781cd332aa0a7467a7b4c24a",
+      "mode": "baseline",
+      "status": "passed"
+    }
+  ]
+}

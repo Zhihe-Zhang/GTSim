@@ -1,0 +1,1114 @@
+{
+  "date": "2026-12-01",
+  "scope": "ISSUE 11 section 13 review fixes",
+  "validation": {
+    "ctest": "54/54 passed; final region tests 3/3 passed after added tests and formatting",
+    "python_tests": {
+      "model": 18,
+      "memory": 20,
+      "tir": 12
+    },
+    "installed_entry": "native cache, AIU-on successful",
+    "full_cta0_dependency_checks": 3358
+  },
+  "profile": {
+    "path": "configs/ppu15/device.cfg",
+    "sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10"
+  },
+  "full_splitk": {
+    "schema": "gtsim.region.report.v2",
+    "input_sha256": "e1d5c96ca90d12d34eef1ef01f429b18bb47a5e0f6cbbe420841be8f9fa73aa9",
+    "kernel": null,
+    "inputs_sha256": null,
+    "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+    "mode": "region",
+    "memory_model": "effective-byte-hierarchy",
+    "frontend": "device-tir",
+    "analysis": {
+      "frontend": "structured-device-tir-v1",
+      "source_objects": 675,
+      "warp_nodes_created": 0,
+      "reasons": [
+        "global2: pointer-only allocation bound inferred from accessed domain, not a declared tensor shape"
+      ],
+      "region_templates": 7,
+      "temporary_register_bound_bytes": 4096,
+      "streaming_regions": [
+        {
+          "region": "r0",
+          "members": [
+            "r0"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r5",
+          "members": [
+            "r5",
+            "r6",
+            "r7",
+            "r8",
+            "r9",
+            "r10"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        }
+      ],
+      "conservative_boundaries": [
+        "r1: complete boundary (memory, synchronization, reduction or unproved partition)",
+        "r2: complete boundary (memory, synchronization, reduction or unproved partition)",
+        "r3: complete boundary (memory, synchronization, reduction or unproved partition)",
+        "r4: complete boundary (memory, synchronization, reduction or unproved partition)",
+        "r11: complete boundary (memory, synchronization, reduction or unproved partition)"
+      ],
+      "pipeline_status": "proved partitions with explicitly reported conservative boundaries"
+    },
+    "provenance": "automatically extracted from PPU device TIR kernel matmul_kernel; no warp DAG",
+    "assumptions": [
+      "Static allocation sum is a conservative register budget, not liveness/spill inference",
+      "Completed-region boundaries retained when chunk/row streaming is unproved",
+      "Request credits use the TIR vector width per participating warp or AIU rectangle; no cache-line rounding"
+    ],
+    "limitations": [
+      "First-chunk DAG followed by pooled steady service is a fluid approximation, not warp timing.",
+      "FU sharing uses max-min isolated-speed fairness; cached traffic uses equal CE/direction NoC service.",
+      "Admission charges effective-byte credits at visited cache levels only, not decoded hardware request counts.",
+      "No cache-line rounding or MSHR merging; concurrent misses may fetch the same bytes independently.",
+      "Automatic extraction retains conservative boundaries when streaming or periodic layouts cannot be proved.",
+      "Static allocation budgets are conservative; compiler spills and exact physical register liveness are not inferred.",
+      "Phase boundaries are CTA-wide completion barriers; window=1 additionally serializes iterations.",
+      "No hardware accuracy claim; stream fill/drain, recurrence and reduction assumptions require calibration."
+    ],
+    "accounting": {
+      "ctas": 4096,
+      "regions": 663552,
+      "work": {
+        "useful_elements": 67108864,
+        "executed_elements": 67108864,
+        "useful_flops": 137438953472,
+        "executed_flops": 137438953472,
+        "requested_bytes:read": 2147483648,
+        "bytes:TSM": 6442450944,
+        "fragments": 16777216,
+        "requested_bytes:atomic_add": 268435456
+      },
+      "physical_service_cycles": {
+        "cu:SIMD": 524288.0,
+        "cu:TSM": 50331648.0,
+        "cu:CUBE": 16777216.0
+      },
+      "resident_ctas_per_cu": 6,
+      "register_budget": {
+        "source": "tir_estimate",
+        "requested_bytes": 86016,
+        "charged_bytes": 86016,
+        "capacity_bytes": 524288,
+        "capped": false,
+        "spill_modeled": false
+      },
+      "dependency_calibrations": {
+        "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+        "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+        "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+      },
+      "templates": 7,
+      "operation_templates": 14,
+      "cost_sources": [
+        "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+        "cta_barrier_result_latency_cycles; resolved by CLI profile",
+        "cube.float16.float32: user_shape_unmeasured_latency",
+        "device.cfg explicit service; no cache lookup",
+        "effective-byte cache hierarchy"
+      ]
+    },
+    "trace_ctas": [
+      0
+    ],
+    "cache_backend": "native",
+    "cache_library_sha256": "e29bb15490ca9ed9992b476fb25802c8dc086ccfec5e5bac41dc2300af7724c1",
+    "implementation_sha256": {
+      "gtsim_region.py": "209e11cef2e26db383d0f51f992f0ca3d49652bbc2f1ff3b5a33008017b29f55",
+      "gtsim_region_model.py": "270cd26a73e73265e43caba22b33266962499fa3eb5dfef7f28969d47aa47302",
+      "gtsim_region_runtime.py": "a62ec58a9fb28e9af32c560bd458d9a55561f248c5783c238a7028d16e402ee5",
+      "gtsim_region_memory.py": "e04148494292a33a178e4addf8b9bc2a9322e4396edcb023b4d0d462b7542281",
+      "gtsim_region_tir.py": "23e10711ece6b6f9010a913faf85b268631958c8498fb6b8b9863282c4257e4f",
+      "gtsim_region_pipeline.py": "08605ca325f1f54c3f9ad6ec01cc8eccbc91028f5db63c84340423d539b2cf06",
+      "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+      "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+      "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+      "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+      "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+      "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+      "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+      "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+    },
+    "model": "region-fluid-first-chunk-v1",
+    "cycles": 1418292.432124485,
+    "compute_cycles": 1382164.2081244811,
+    "drain_cycles": 36128.22400000389,
+    "memory_stats": {
+      "submitted_bytes": 2415919104,
+      "requests": 266240,
+      "source_requests": 6291456,
+      "peak_credits:('KVD', 0)": 192,
+      "admission_chunks": 681262,
+      "KVD:miss_bytes": 1942102016,
+      "KVD:hit_bytes": 205381632,
+      "peak_credits:('L2', 0)": 768,
+      "L2:miss_bytes": 1424203776,
+      "L2:hit_bytes": 517898240,
+      "peak_credits:('LLC', 0)": 107008,
+      "LLC:miss_bytes": 460488704,
+      "LLC:hit_bytes": 1232150528,
+      "bytes:HBM:read": 460488704,
+      "peak_credits:('KVD', 1)": 192,
+      "peak_credits:('KVD', 2)": 192,
+      "peak_credits:('KVD', 3)": 192,
+      "peak_credits:('KVD', 4)": 192,
+      "peak_credits:('L2', 1)": 768,
+      "peak_credits:('KVD', 5)": 192,
+      "peak_credits:('KVD', 6)": 192,
+      "peak_credits:('KVD', 7)": 192,
+      "peak_credits:('KVD', 8)": 192,
+      "peak_credits:('L2', 2)": 768,
+      "peak_credits:('KVD', 9)": 192,
+      "peak_credits:('KVD', 10)": 192,
+      "peak_credits:('KVD', 11)": 192,
+      "peak_credits:('KVD', 12)": 192,
+      "peak_credits:('L2', 3)": 768,
+      "peak_credits:('KVD', 13)": 192,
+      "peak_credits:('KVD', 14)": 192,
+      "peak_credits:('KVD', 15)": 192,
+      "peak_credits:('KVD', 16)": 192,
+      "peak_credits:('L2', 4)": 768,
+      "peak_credits:('KVD', 17)": 192,
+      "peak_credits:('KVD', 18)": 192,
+      "peak_credits:('KVD', 19)": 192,
+      "peak_credits:('KVD', 20)": 192,
+      "peak_credits:('L2', 5)": 768,
+      "peak_credits:('KVD', 21)": 192,
+      "peak_credits:('KVD', 22)": 192,
+      "peak_credits:('KVD', 23)": 192,
+      "peak_credits:('KVD', 24)": 192,
+      "peak_credits:('L2', 6)": 768,
+      "peak_credits:('KVD', 25)": 192,
+      "peak_credits:('KVD', 26)": 192,
+      "peak_credits:('KVD', 27)": 192,
+      "peak_credits:('KVD', 28)": 192,
+      "peak_credits:('L2', 7)": 768,
+      "peak_credits:('KVD', 29)": 192,
+      "peak_credits:('KVD', 30)": 192,
+      "peak_credits:('KVD', 31)": 192,
+      "peak_credits:('KVD', 32)": 192,
+      "peak_credits:('L2', 8)": 768,
+      "peak_credits:('KVD', 33)": 192,
+      "peak_credits:('KVD', 34)": 192,
+      "peak_credits:('KVD', 35)": 192,
+      "peak_credits:('KVD', 36)": 192,
+      "peak_credits:('L2', 9)": 576,
+      "peak_credits:('KVD', 37)": 192,
+      "peak_credits:('KVD', 38)": 192,
+      "peak_writeback_reserved_bytes": 262144,
+      "bytes:LLC:read": 1692639232,
+      "bytes:L2:read": 1942102016,
+      "bytes:KVD:read": 2147483648,
+      "completed_bytes": 2415919104,
+      "request_lifetime_cycles": 117980835.61444695,
+      "atomic_updates": 67108864,
+      "bytes:LLC:write": 268435456,
+      "eviction_writeback_bytes": 245227520,
+      "bytes:HBM:write": 245227520,
+      "final_writeback_bytes": 23207936
+    },
+    "memory_configuration": {
+      "profile": "configs/ppu15/device.cfg",
+      "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+      "policy": "relaxed",
+      "limits": {
+        "LLC": {
+          "inflight": 1000000,
+          "queue": 1000000,
+          "effective": 1000000
+        },
+        "L2": {
+          "inflight": 1000000,
+          "queue": 1000000,
+          "effective": 1000000
+        },
+        "KVD": {
+          "inflight": 1000000,
+          "queue": 1000000,
+          "effective": 1000000
+        }
+      },
+      "source": "selected profile; request limits are uncalibrated scenario assumptions"
+    },
+    "microseconds": 1090.9941785572962,
+    "completed_regions": 663552,
+    "events": 3357576,
+    "peak_active": {
+      "ctas": 234,
+      "regions": 5850,
+      "jobs": 468,
+      "timers": 468
+    },
+    "physical_service_cycles": {
+      "cu0:SIMD": 13312.0,
+      "cu1:SIMD": 13440.0,
+      "cu2:SIMD": 13312.0,
+      "cu3:SIMD": 13312.0,
+      "cu4:SIMD": 13440.0,
+      "cu5:SIMD": 13312.0,
+      "cu6:SIMD": 13440.0,
+      "cu7:SIMD": 13312.0,
+      "cu8:SIMD": 13824.0,
+      "cu9:SIMD": 13568.0,
+      "cu10:SIMD": 13440.0,
+      "cu11:SIMD": 13312.0,
+      "cu12:SIMD": 13184.0,
+      "cu13:SIMD": 13184.0,
+      "cu14:SIMD": 13312.0,
+      "cu15:SIMD": 13184.0,
+      "cu16:SIMD": 13824.0,
+      "cu17:SIMD": 13312.0,
+      "cu18:SIMD": 13312.0,
+      "cu19:SIMD": 13440.0,
+      "cu20:SIMD": 13440.0,
+      "cu21:SIMD": 13440.0,
+      "cu22:SIMD": 13568.0,
+      "cu23:SIMD": 13312.0,
+      "cu24:SIMD": 13568.0,
+      "cu25:SIMD": 13312.0,
+      "cu26:SIMD": 13312.0,
+      "cu27:SIMD": 13312.0,
+      "cu28:SIMD": 13696.0,
+      "cu29:SIMD": 13696.0,
+      "cu30:SIMD": 13312.0,
+      "cu31:SIMD": 13440.0,
+      "cu32:SIMD": 13440.0,
+      "cu33:SIMD": 13440.0,
+      "cu34:SIMD": 13312.0,
+      "cu35:SIMD": 13568.0,
+      "cu36:SIMD": 13824.0,
+      "cu37:SIMD": 13696.0,
+      "cu38:SIMD": 13824.0,
+      "device:HBM": 296125.4400000613,
+      "device:LLC": 957555.9999999943,
+      "ce0:RETURN": 671199.9999999937,
+      "ce1:RETURN": 675071.9999999955,
+      "ce2:RETURN": 687871.9999999953,
+      "ce3:RETURN": 649119.9999999957,
+      "ce4:RETURN": 672863.9999999958,
+      "ce5:RETURN": 678303.9999999952,
+      "ce6:RETURN": 685823.9999999958,
+      "ce7:RETURN": 687743.9999999973,
+      "ce8:RETURN": 681759.9999999985,
+      "ce9:RETURN": 522111.99999999336,
+      "ce0:L2": 194599.99999999994,
+      "ce1:L2": 188472.00000000003,
+      "ce2:L2": 200008.00000000017,
+      "ce3:L2": 194776.0,
+      "ce4:L2": 191391.9999999999,
+      "ce5:L2": 194423.99999999994,
+      "ce6:L2": 196448.0,
+      "ce7:L2": 196136.0,
+      "ce8:L2": 194783.99999999994,
+      "ce9:L2": 145544.0,
+      "cu4:KVD": 430080.0000000032,
+      "cu8:KVD": 442368.0000000017,
+      "cu12:KVD": 421888.0000000047,
+      "cu16:KVD": 442368.0000000025,
+      "cu20:KVD": 430080.00000000186,
+      "cu24:KVD": 434176.00000000163,
+      "cu28:KVD": 438272.0000000031,
+      "cu32:KVD": 430080.0000000008,
+      "cu36:KVD": 442368.0,
+      "cu0:KVD": 425983.9999999991,
+      "cu1:KVD": 430080.0000000018,
+      "cu5:KVD": 425984.0000000048,
+      "cu9:KVD": 434176.0000000035,
+      "cu13:KVD": 421887.99999999825,
+      "cu17:KVD": 425984.0000000058,
+      "cu21:KVD": 430080.0000000028,
+      "cu25:KVD": 425984.00000000175,
+      "cu29:KVD": 438271.99999999977,
+      "cu33:KVD": 430080.00000000413,
+      "cu37:KVD": 438272.0000000052,
+      "cu0:TSM": 1277951.9999997932,
+      "cu4:TSM": 1290239.9999999246,
+      "cu8:TSM": 1327103.9999997923,
+      "cu12:TSM": 1265663.999999972,
+      "cu16:TSM": 1327103.9999999106,
+      "cu20:TSM": 1290239.9999998685,
+      "cu24:TSM": 1302527.9999999022,
+      "cu28:TSM": 1314815.9999999506,
+      "cu32:TSM": 1290239.9999999346,
+      "cu36:TSM": 1327103.999999967,
+      "cu2:KVD": 425984.0000000035,
+      "cu6:KVD": 430080.0000000004,
+      "cu10:KVD": 430080.0000000033,
+      "cu14:KVD": 425984.00000000064,
+      "cu18:KVD": 425984.00000000134,
+      "cu22:KVD": 434176.00000000594,
+      "cu26:KVD": 425984.0000000035,
+      "cu30:KVD": 425984.0000000079,
+      "cu34:KVD": 425984.00000000343,
+      "cu38:KVD": 442368.0000000041,
+      "cu1:TSM": 1290239.9999998691,
+      "cu5:TSM": 1277951.9999998314,
+      "cu9:TSM": 1302527.9999998847,
+      "cu13:TSM": 1265663.999999787,
+      "cu17:TSM": 1277951.9999998384,
+      "cu21:TSM": 1290239.99999979,
+      "cu25:TSM": 1277951.9999998258,
+      "cu29:TSM": 1314815.999999885,
+      "cu33:TSM": 1290239.9999998333,
+      "cu37:TSM": 1314815.999999854,
+      "cu3:KVD": 425984.00000000536,
+      "cu7:KVD": 425984.0000000027,
+      "cu11:KVD": 425984.0000000024,
+      "cu15:KVD": 421888.00000000076,
+      "cu19:KVD": 430080.0000000018,
+      "cu23:KVD": 425984.0000000044,
+      "cu27:KVD": 425984.00000000105,
+      "cu31:KVD": 430080.0000000057,
+      "cu35:KVD": 434176.00000000204,
+      "cu2:TSM": 1277951.9999999278,
+      "cu6:TSM": 1290239.9999999152,
+      "cu10:TSM": 1290239.9999998813,
+      "cu14:TSM": 1277951.999999875,
+      "cu18:TSM": 1277951.9999998722,
+      "cu22:TSM": 1302527.9999999534,
+      "cu26:TSM": 1277951.9999998612,
+      "cu30:TSM": 1277951.9999998661,
+      "cu34:TSM": 1277951.999999836,
+      "cu38:TSM": 1327103.9999998661,
+      "cu0:CUBE": 425983.9999999826,
+      "cu4:CUBE": 430079.9999999832,
+      "cu8:CUBE": 442367.9999999849,
+      "cu12:CUBE": 421887.9999999859,
+      "cu16:CUBE": 442367.9999999844,
+      "cu20:CUBE": 430079.99999997806,
+      "cu24:CUBE": 434175.999999985,
+      "cu28:CUBE": 438271.99999999464,
+      "cu32:CUBE": 430079.9999999873,
+      "cu36:CUBE": 442367.99999997567,
+      "cu3:TSM": 1277951.9999998459,
+      "cu7:TSM": 1277951.9999998424,
+      "cu11:TSM": 1277951.9999999548,
+      "cu15:TSM": 1265663.9999998645,
+      "cu19:TSM": 1290239.9999998496,
+      "cu23:TSM": 1277951.9999998542,
+      "cu27:TSM": 1277951.999999898,
+      "cu31:TSM": 1290239.999999847,
+      "cu35:TSM": 1302527.999999847,
+      "cu1:CUBE": 430079.99999999517,
+      "cu5:CUBE": 425983.9999999762,
+      "cu9:CUBE": 434175.99999999034,
+      "cu13:CUBE": 421887.9999999802,
+      "cu17:CUBE": 425983.9999999823,
+      "cu21:CUBE": 430079.99999998295,
+      "cu25:CUBE": 425983.99999998114,
+      "cu29:CUBE": 438271.9999999829,
+      "cu33:CUBE": 430079.99999998254,
+      "cu37:CUBE": 438271.99999998393,
+      "cu2:CUBE": 425983.99999999424,
+      "cu6:CUBE": 430079.99999997776,
+      "cu10:CUBE": 430079.99999998906,
+      "cu14:CUBE": 425983.99999998044,
+      "cu18:CUBE": 425983.9999999948,
+      "cu22:CUBE": 434175.9999999912,
+      "cu26:CUBE": 425983.9999999881,
+      "cu30:CUBE": 425983.9999999813,
+      "cu34:CUBE": 425983.9999999838,
+      "cu38:CUBE": 442367.99999997416,
+      "cu3:CUBE": 425983.99999998155,
+      "cu7:CUBE": 425983.99999998434,
+      "cu11:CUBE": 425983.9999999794,
+      "cu15:CUBE": 421887.99999998073,
+      "cu19:CUBE": 430079.9999999858,
+      "cu23:CUBE": 425983.999999987,
+      "cu27:CUBE": 425983.9999999861,
+      "cu31:CUBE": 430079.9999999895,
+      "cu35:CUBE": 434175.9999999793,
+      "device:ATOMIC": 524287.99999999977
+    },
+    "timing_boundary": "all CTA regions, explicit writes and result-delay timers completed",
+    "host": {
+      "load_validate_seconds": 6.947081164922565,
+      "simulate_output_seconds": 593.9936831090599,
+      "peak_rss_bytes": 97497088,
+      "input_bytes": 5490
+    },
+    "status": "simulated",
+    "report_metadata_corrections": [
+      "After the run, corrected one obsolete admission limitation sentence; numerical results and captured implementation hashes unchanged."
+    ]
+  },
+  "prior_full_splitk": {
+    "cycles": 3927186.712518706,
+    "microseconds": 3020.91285578362,
+    "host": {
+      "load_validate_seconds": 13.585402722004801,
+      "simulate_output_seconds": 509.1171992968302,
+      "peak_rss_bytes": 75874304,
+      "input_bytes": 5490
+    },
+    "profile_sha256": "02a4a28aecfa11161fe14cd4953bf0d59fb96c9512bff6b3f1f76bb548193b17"
+  },
+  "full_work_unchanged": true,
+  "full_limit_nonbinding_check": {
+    "max_source_request_credits": 512,
+    "peak_per_instance": {
+      "peak_credits:('KVD', 0)": 192,
+      "peak_credits:('L2', 0)": 768,
+      "peak_credits:('LLC', 0)": 107008,
+      "peak_credits:('KVD', 1)": 192,
+      "peak_credits:('KVD', 2)": 192,
+      "peak_credits:('KVD', 3)": 192,
+      "peak_credits:('KVD', 4)": 192,
+      "peak_credits:('L2', 1)": 768,
+      "peak_credits:('KVD', 5)": 192,
+      "peak_credits:('KVD', 6)": 192,
+      "peak_credits:('KVD', 7)": 192,
+      "peak_credits:('KVD', 8)": 192,
+      "peak_credits:('L2', 2)": 768,
+      "peak_credits:('KVD', 9)": 192,
+      "peak_credits:('KVD', 10)": 192,
+      "peak_credits:('KVD', 11)": 192,
+      "peak_credits:('KVD', 12)": 192,
+      "peak_credits:('L2', 3)": 768,
+      "peak_credits:('KVD', 13)": 192,
+      "peak_credits:('KVD', 14)": 192,
+      "peak_credits:('KVD', 15)": 192,
+      "peak_credits:('KVD', 16)": 192,
+      "peak_credits:('L2', 4)": 768,
+      "peak_credits:('KVD', 17)": 192,
+      "peak_credits:('KVD', 18)": 192,
+      "peak_credits:('KVD', 19)": 192,
+      "peak_credits:('KVD', 20)": 192,
+      "peak_credits:('L2', 5)": 768,
+      "peak_credits:('KVD', 21)": 192,
+      "peak_credits:('KVD', 22)": 192,
+      "peak_credits:('KVD', 23)": 192,
+      "peak_credits:('KVD', 24)": 192,
+      "peak_credits:('L2', 6)": 768,
+      "peak_credits:('KVD', 25)": 192,
+      "peak_credits:('KVD', 26)": 192,
+      "peak_credits:('KVD', 27)": 192,
+      "peak_credits:('KVD', 28)": 192,
+      "peak_credits:('L2', 7)": 768,
+      "peak_credits:('KVD', 29)": 192,
+      "peak_credits:('KVD', 30)": 192,
+      "peak_credits:('KVD', 31)": 192,
+      "peak_credits:('KVD', 32)": 192,
+      "peak_credits:('L2', 8)": 768,
+      "peak_credits:('KVD', 33)": 192,
+      "peak_credits:('KVD', 34)": 192,
+      "peak_credits:('KVD', 35)": 192,
+      "peak_credits:('KVD', 36)": 192,
+      "peak_credits:('L2', 9)": 576,
+      "peak_credits:('KVD', 37)": 192,
+      "peak_credits:('KVD', 38)": 192
+    },
+    "peak_plus_largest_request_below_limit": true
+  },
+  "partition_comparison": {
+    "elementwise": {
+      "unfused_cycles": 368.0,
+      "fused_cycles": 296.0,
+      "equal_work": true,
+      "equal_physical_service": true,
+      "streams": [
+        {
+          "region": "r0",
+          "members": [
+            "r0",
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        }
+      ]
+    },
+    "branch": {
+      "unfused_cycles": 368.0,
+      "fused_cycles": 296.0,
+      "equal_work": true,
+      "equal_physical_service": true,
+      "streams": [
+        {
+          "region": "r0",
+          "members": [
+            "r0",
+            "r1",
+            "r2",
+            "r3",
+            "r4"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        }
+      ]
+    },
+    "barrier": {
+      "unfused_cycles": 369.0,
+      "fused_cycles": 321.0,
+      "equal_work": true,
+      "equal_physical_service": true,
+      "streams": [
+        {
+          "region": "r0",
+          "members": [
+            "r0",
+            "r1",
+            "r2"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r4",
+          "members": [
+            "r4"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        }
+      ]
+    },
+    "aiu_on": {
+      "unfused_cycles": 4400.640000000001,
+      "fused_cycles": 4335.640000000001,
+      "equal_work": true,
+      "equal_physical_service": true,
+      "streams": [
+        {
+          "region": "r0",
+          "members": [
+            "r0"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r8",
+          "members": [
+            "r8",
+            "r9",
+            "r10",
+            "r11",
+            "r12",
+            "r13"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r19",
+          "members": [
+            "r19",
+            "r20",
+            "r21",
+            "r22",
+            "r23",
+            "r24"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r27",
+          "members": [
+            "r27",
+            "r28",
+            "r29",
+            "r30",
+            "r31",
+            "r32"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r33",
+          "members": [
+            "r33"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r35",
+          "members": [
+            "r35"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r37",
+          "members": [
+            "r37"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r39",
+          "members": [
+            "r39"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r41",
+          "members": [
+            "r41"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r43",
+          "members": [
+            "r43"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r45",
+          "members": [
+            "r45"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r47",
+          "members": [
+            "r47"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        }
+      ]
+    },
+    "aiu_off": {
+      "unfused_cycles": 5274.968000000001,
+      "fused_cycles": 5202.968000000001,
+      "equal_work": true,
+      "equal_physical_service": true,
+      "streams": [
+        {
+          "region": "r0",
+          "members": [
+            "r0"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r7",
+          "members": [
+            "r7",
+            "r8",
+            "r9",
+            "r10",
+            "r11",
+            "r12"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r17",
+          "members": [
+            "r17",
+            "r18",
+            "r19",
+            "r20",
+            "r21",
+            "r22"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r24",
+          "members": [
+            "r24",
+            "r25",
+            "r26",
+            "r27",
+            "r28",
+            "r29"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r30",
+          "members": [
+            "r30"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r32",
+          "members": [
+            "r32"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r34",
+          "members": [
+            "r34"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r36",
+          "members": [
+            "r36"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r38",
+          "members": [
+            "r38"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r40",
+          "members": [
+            "r40"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r42",
+          "members": [
+            "r42"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        },
+        {
+          "region": "r44",
+          "members": [
+            "r44"
+          ],
+          "chunks": 4,
+          "basis": "equal operation domains; disjoint cross-chunk writes/reads; preserved first-chunk DAG"
+        }
+      ]
+    }
+  },
+  "limit_sensitivity": {
+    "scope": "16 CTA diagnostic launch; full K loop, not a full-grid benchmark",
+    "base_cycles": 40668.762675755934,
+    "larger_limits_cycles": 40668.762675755934,
+    "equal_memory_stats": true,
+    "equal_service": true,
+    "base_configuration": {
+      "profile": "E:\\ppu\\GTSim-ppu\\configs\\ppu15\\device.cfg",
+      "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+      "policy": "relaxed",
+      "limits": {
+        "LLC": {
+          "inflight": 1000000,
+          "queue": 1000000,
+          "effective": 1000000
+        },
+        "L2": {
+          "inflight": 1000000,
+          "queue": 1000000,
+          "effective": 1000000
+        },
+        "KVD": {
+          "inflight": 1000000,
+          "queue": 1000000,
+          "effective": 1000000
+        }
+      },
+      "source": "selected profile; request limits are uncalibrated scenario assumptions"
+    },
+    "larger_limits_configuration": {
+      "profile": "E:\\ppu\\GTSim-ppu\\configs\\ppu15\\device.cfg",
+      "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+      "policy": "relaxed",
+      "limits": {
+        "LLC": {
+          "inflight": 10000000,
+          "queue": 10000000,
+          "effective": 10000000
+        },
+        "L2": {
+          "inflight": 10000000,
+          "queue": 10000000,
+          "effective": 10000000
+        },
+        "KVD": {
+          "inflight": 10000000,
+          "queue": 10000000,
+          "effective": 10000000
+        }
+      },
+      "source": "selected profile; request limits are uncalibrated scenario assumptions"
+    },
+    "peak_credits": {
+      "peak_credits:('KVD', 0)": 32,
+      "peak_credits:('L2', 0)": 128,
+      "peak_credits:('LLC', 0)": 2048,
+      "peak_credits:('KVD', 1)": 32,
+      "peak_credits:('KVD', 2)": 32,
+      "peak_credits:('KVD', 3)": 32,
+      "peak_credits:('KVD', 4)": 32,
+      "peak_credits:('L2', 1)": 128,
+      "peak_credits:('KVD', 5)": 32,
+      "peak_credits:('KVD', 6)": 32,
+      "peak_credits:('KVD', 7)": 32,
+      "peak_credits:('KVD', 8)": 32,
+      "peak_credits:('L2', 2)": 128,
+      "peak_credits:('KVD', 9)": 32,
+      "peak_credits:('KVD', 10)": 32,
+      "peak_credits:('KVD', 11)": 32,
+      "peak_credits:('KVD', 12)": 32,
+      "peak_credits:('L2', 3)": 128,
+      "peak_credits:('KVD', 13)": 32,
+      "peak_credits:('KVD', 14)": 32,
+      "peak_credits:('KVD', 15)": 32
+    }
+  },
+  "coverage": {
+    "total": 31,
+    "supported": 2,
+    "unsupported": 29,
+    "results": [
+      {
+        "id": "block_sparse_attn_tilelang:0",
+        "status": "unsupported",
+        "reason": "IR#1049 (tirx.Call): unsupported value operation; whole-case fallback required"
+      },
+      {
+        "id": "block_sparse_attn_tilelang:1",
+        "status": "unsupported",
+        "reason": "IR#1043 (tirx.Call): unsupported value operation; whole-case fallback required"
+      },
+      {
+        "id": "block_sparse_attn_tilelang_ppu:0",
+        "status": "unsupported",
+        "reason": "IR#1049 (tirx.Call): unsupported value operation; whole-case fallback required"
+      },
+      {
+        "id": "block_sparse_attn_tilelang_ppu:1",
+        "status": "unsupported",
+        "reason": "IR#1043 (tirx.Call): unsupported value operation; whole-case fallback required"
+      },
+      {
+        "id": "example_blocksparse_gemm:0",
+        "status": "unsupported",
+        "reason": "region extraction does not yet prove data-dependent integer routing"
+      },
+      {
+        "id": "example_fusedmoe_tilelang:0",
+        "status": "unsupported",
+        "reason": "IR#352 (tirx.BufferLoad): unsupported/dynamic scalar address or predicate"
+      },
+      {
+        "id": "example_fusedmoe_tilelang:1",
+        "status": "unsupported",
+        "reason": "IR#2242 (tirx.BufferLoad): unsupported/dynamic scalar address or predicate"
+      },
+      {
+        "id": "example_tilelang_gemm_splitk:0",
+        "status": "validated",
+        "reason": null
+      },
+      {
+        "id": "example_tilelang_gemm_splitk_vectorize_atomicadd:0",
+        "status": "validated",
+        "reason": null
+      },
+      {
+        "id": "example_gqa_bwd:0",
+        "status": "unsupported",
+        "reason": "IR#747 (tirx.FloorDiv): unproved periodic/divided outer-loop or CTA address; needs a periodic view"
+      },
+      {
+        "id": "example_gqa_bwd_tma_reduce_varlen:0",
+        "status": "unsupported",
+        "reason": "region extraction does not yet prove data-dependent integer routing"
+      },
+      {
+        "id": "example_gqa_decode:0",
+        "status": "unsupported",
+        "reason": "IR#404 (tirx.Call): unsupported value operation; whole-case fallback required"
+      },
+      {
+        "id": "example_gqa_decode_ppu:0",
+        "status": "unsupported",
+        "reason": "IR#404 (tirx.Call): unsupported value operation; whole-case fallback required"
+      },
+      {
+        "id": "example_gqa_fwd_bshd:0",
+        "status": "unsupported",
+        "reason": "IR#996 (tirx.Call): unsupported value operation; whole-case fallback required"
+      },
+      {
+        "id": "example_gqa_sink_bwd_bhsd:0",
+        "status": "unsupported",
+        "reason": "IR#657 (tirx.FloorDiv): unproved periodic/divided outer-loop or CTA address; needs a periodic view"
+      },
+      {
+        "id": "example_gqa_sink_bwd_bhsd_sliding_window:0",
+        "status": "unsupported",
+        "reason": "IR#643 (tirx.FloorDiv): unproved periodic/divided outer-loop or CTA address; needs a periodic view"
+      },
+      {
+        "id": "example_mha_bwd_bhsd:0",
+        "status": "unsupported",
+        "reason": "IR#963 (tirx.IfThenElse): unproved control flow or statement"
+      },
+      {
+        "id": "example_mha_bwd_bshd:0",
+        "status": "unsupported",
+        "reason": "IR#977 (tirx.IfThenElse): unproved control flow or statement"
+      },
+      {
+        "id": "example_mha_fwd_bhsd:0",
+        "status": "unsupported",
+        "reason": "IR#805 (tirx.Call): unsupported value operation; whole-case fallback required"
+      },
+      {
+        "id": "example_mha_fwd_bshd:0",
+        "status": "unsupported",
+        "reason": "IR#817 (tirx.Call): unsupported value operation; whole-case fallback required"
+      },
+      {
+        "id": "example_mha_inference:0",
+        "status": "unsupported",
+        "reason": "IR#1013 (tirx.Call): unsupported value operation; whole-case fallback required"
+      },
+      {
+        "id": "example_mha_inference:1",
+        "status": "unsupported",
+        "reason": "'float32x2'"
+      },
+      {
+        "id": "example_mha_inference_generic:0",
+        "status": "unsupported",
+        "reason": "IR#1013 (tirx.Call): unsupported value operation; whole-case fallback required"
+      },
+      {
+        "id": "example_mha_inference_generic:1",
+        "status": "unsupported",
+        "reason": "'float32x2'"
+      },
+      {
+        "id": "example_mha_sink_bwd_bhsd:0",
+        "status": "unsupported",
+        "reason": "IR#928 (tirx.IfThenElse): unproved control flow or statement"
+      },
+      {
+        "id": "example_mha_sink_bwd_bhsd_sliding_window:0",
+        "status": "unsupported",
+        "reason": "IR#914 (tirx.IfThenElse): unproved control flow or statement"
+      },
+      {
+        "id": "example_mha_sink_fwd_bhsd:0",
+        "status": "unsupported",
+        "reason": "IR#604 (tirx.Call): unsupported value operation; whole-case fallback required"
+      },
+      {
+        "id": "example_mha_sink_fwd_bhsd_sliding_window:0",
+        "status": "unsupported",
+        "reason": "IR#604 (tirx.Call): unsupported value operation; whole-case fallback required"
+      },
+      {
+        "id": "example_mhc_post:0",
+        "status": "unsupported",
+        "reason": "IR#1664 (tirx.AttrStmt): unhandled attribute tl.assume"
+      },
+      {
+        "id": "example_mhc_pre:0",
+        "status": "unsupported",
+        "reason": "IR#2217 (tirx.AttrStmt): unhandled attribute tl.assume"
+      },
+      {
+        "id": "example_mhc_pre:1",
+        "status": "unsupported",
+        "reason": "IR#1764 (tirx.AttrStmt): unhandled attribute tl.assume"
+      }
+    ]
+  },
+  "hardware_accuracy": null,
+  "notes": [
+    "Host benchmark ran concurrently with tests/audit; not an isolated speed comparison.",
+    "Prior full run used a different profile and completion/admission model; this is not a speed-only optimization.",
+    "TIR diagnostics use synthetic statements or a bounded launch where explicitly stated, never claimed as full-grid hardware validation.",
+    "Final source formatting and CLI prose/audit budget changes followed the full-run launch; the report retains launch-time implementation hashes.",
+    "Sensitivity test mutates profile values in memory; its SHA identifies the loaded file and effective overrides are reported separately."
+  ],
+  "source_sha256": {
+    "scripts/gtsim_region.py": "a840d9d46efeaaaa4e40e44694118975771958dea016ad90fc06eb0fa834a579",
+    "scripts/gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+    "scripts/gtsim_region_audit.py": "9423114b11015b68dad3948a7b57864b6a2902d29f8df85ec0b5c3e6c391bd0c",
+    "scripts/gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+    "scripts/gtsim_region_memory.py": "edcc5b57f04571b16a7835ce62b570740f17900fae11914dcdf5f7b3321616bc",
+    "scripts/gtsim_region_model.py": "4360b11d3eaf069b6fb1038ed4dfee8f306b7da6e260c120d19a90157fe5bd37",
+    "scripts/gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+    "scripts/gtsim_region_pipeline.py": "57153c0efe876505dae57dd9444ee3d63d13a40967184814f254230e82e4b58e",
+    "scripts/gtsim_region_report.py": "0d3d27bf80863aea694954bfc5e376b8b6c6a97de6d1d7682aa9f459d907ec74",
+    "scripts/gtsim_region_runtime.py": "167dde7a943638c32db538adf31eeee814a4f6014b4b724c4de1ec04daee9229",
+    "scripts/gtsim_region_tir.py": "61a58498b8e2bb5f778ba638f9c6a74947ef3886201eee6480bec3b5bdb8f8a0",
+    "tests/region_memory.py": "6b29228adc0b4e1602fe8487e911ed5ebfa73464eacc392788b60c935d97ae49",
+    "tests/region_model.py": "1d5d52c108f6a622cfda8d26a1cbdbff87020b3480ec8e554f016fc4ddfde1d6",
+    "tests/region_tir.py": "049147276bc4d1cdc01c5c531f0767f2f4c8b8eeb57402bddec56787e666a9ad",
+    "tests/region_tir_cases.py": "79be0a679e858ce3741f6b042fe545f839acf9c14a367dbe079e66dbbbfb781a",
+    "configs/ppu15/device.cfg": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+    "src/device_profile.cpp": "4553929c09132a6cff66a7862c91ba244b8799f7754c9e66433a92b65486d292"
+  },
+  "artifacts": {
+    "issue11-fixed-splitk.json": {
+      "bytes": 16458,
+      "sha256": "89755b04360346e62d4fc38f73f828c615c609f9a59d8cf37dad44062ed83903"
+    },
+    "issue11-fixed-splitk.region.json": {
+      "bytes": 140265,
+      "sha256": "3bbc034d210401e52b48f04b7a4ee4b168d438c0a26023674ad07c94bab53c80"
+    },
+    "issue11-fixed-splitk.jsonl": {
+      "bytes": 2374556,
+      "sha256": "81c2a0dc7dc23ca85e3a05585af696aa234064cd525584d7c52102fa166c4279"
+    },
+    "issue11-fixed-ctest.log": {
+      "bytes": 6211,
+      "sha256": "509ccc789f4b858d1f83291ac93cdf4445b69940e60c3fb241dd9f073a14abb8"
+    },
+    "issue11-final-region-tests.log": {
+      "bytes": 509,
+      "sha256": "93d553bb4cf4ea5ada6b2bc607341970ecf2f5746bf3c2bb3301e0b65a240f04"
+    },
+    "issue11-installed.json": {
+      "bytes": 12808,
+      "sha256": "3940af7584a81a8bd44946a33e884370fdc99205b837fc2ae3ae3cab3d576a30"
+    }
+  }
+}

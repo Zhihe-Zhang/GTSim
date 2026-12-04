@@ -73,6 +73,12 @@ identities describe placement, occupancy, dependencies and memory accesses.
 
 ### Import a TileLang PPU device module
 
+An experimental [tile/region model](docs/tile-region-model.md) is also available
+through `scripts/gtsim_region.py`. It extracts supported structured PPU device TIR
+before warp expansion, with bounded loop state, effective-byte caches and NoC arbitration.
+Unsupported proofs require explicit whole-case fallback; hardware accuracy is not
+yet calibrated. The device-TIR importer below retains its existing fine-grained model.
+
 Pass the device-side TIR serialized by `tvm.ir.save_json(device_mod)` to the
 Python frontend. The importer assigns tensor IDs in kernel parameter order and
 derives loads, stores, SIMD operations and their data dependencies from buffer

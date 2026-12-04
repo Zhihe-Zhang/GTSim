@@ -1,0 +1,27 @@
+{
+  "schema": "gtsim.region.v1",
+  "arch": "ppu15",
+  "memory_model": "explicit-service",
+  "provenance": "ISSUE 11 analytical add -> exp -> mul example; manually asserted stream, not compiled TileLang",
+  "assumptions": ["32 chunks of 128 FP32 elements; register input/output; no invented memory traffic", "The supplied schedule permits chunk streaming with sufficient buffering"],
+  "grid": [1, 1, 1],
+  "lanes": 1,
+  "cta": {"warps": 4, "register_bytes": 65536, "tsm_bytes": 0, "source": "conservative explicit register allocation for this synthetic program"},
+  "allocations": {"r": {"storage": "register", "bytes": 49152, "slots": 1, "lane_stride": 49152}},
+  "views": {
+    "x": {"allocation": "r", "offset": 0, "shape": [4096], "dtype": "float32"},
+    "y": {"allocation": "r", "offset": 16384, "shape": [4096], "dtype": "float32"}
+  },
+  "templates": [{
+    "id": "pipeline", "view": "y", "chunks": 32, "execution": "stream",
+    "evidence": "Explicit synthetic schedule: each chunk follows add -> exp -> mul, different chunks may overlap",
+    "operations": [
+      {"id": "add", "kind": "vector", "op": "add", "dtype": "float32", "elements": 128},
+      {"id": "exp", "kind": "vector", "op": "exp", "dtype": "float32", "elements": 128, "depends": ["add"]},
+      {"id": "mul", "kind": "vector", "op": "mul", "dtype": "float32", "elements": 128, "depends": ["exp"]}
+    ]
+  }],
+  "phases": [{"id": "main", "iterations": 1, "window": 1, "boundary_reason": "kernel entry/exit", "regions": [
+    {"id": "compute", "template": "pipeline", "reads": ["x"], "writes": ["y"], "depends": []}
+  ]}]
+}

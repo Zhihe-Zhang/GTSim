@@ -1,0 +1,52 @@
+{
+  "schema": "gtsim.region.v1", "arch": "ppu15", "memory_model": "explicit-service",
+  "provenance": "Synthetic ordinary 4096^3 FP16 GEMM, 128x128x32 tiles, FP32 output; NOT the archived split-K/atomic kernel",
+  "assumptions": ["Every A/B tile explicitly fetches from HBM, without cache reuse; output writes all configured service ports", "Two TSM slots permit next-tile load during the current Cube region; accumulator feedback remains", "Global inputs are prepacked duplicated A/B tile streams per CTA; packing cost excluded, address-based cache prediction is not claimed"],
+  "grid": [32, 32, 1], "lanes": 1,
+  "cta": {"warps": 4, "register_bytes": 81920, "tsm_bytes": 32768, "source": "65536-byte FP32 accumulator plus 16384-byte register allowance, two 16384-byte TSM buffers; synthetic schedule"},
+  "allocations": {
+    "input": {"storage": "global", "bytes": 16384, "slots": 128, "lane_stride": 16384, "cta_stride": 2097152},
+    "ab": {"storage": "tsm", "bytes": 16384, "slots": 2, "lane_stride": 16384},
+    "acc": {"storage": "register", "bytes": 65536, "slots": 1, "lane_stride": 65536},
+    "out": {"storage": "global", "bytes": 65536, "slots": 1, "lane_stride": 65536, "cta_stride": 65536}
+  },
+  "views": {
+    "input": {"allocation": "input", "offset": 0, "shape": [8192], "dtype": "float16"},
+    "ab": {"allocation": "ab", "offset": 0, "shape": [8192], "dtype": "float16"},
+    "acc": {"allocation": "acc", "offset": 0, "shape": [128, 128], "dtype": "float32"},
+    "out": {"allocation": "out", "offset": 0, "shape": [128, 128], "dtype": "float32"}
+  },
+  "templates": [
+    {"id": "init", "view": "acc", "chunks": 1, "execution": "dag", "evidence": "clear accumulator once before K loop",
+     "operations": [{"id": "zero", "kind": "vector", "op": "fill", "dtype": "float32", "elements": 16384}]},
+    {"id": "fetch", "view": "ab", "chunks": 1, "execution": "dag", "evidence": "conservative serial first-tile path, explicit cold HBM service",
+     "operations": [
+       {"id": "hbm", "kind": "port", "port": "HBM", "bytes": 16384},
+       {"id": "llc", "kind": "port", "port": "LLC", "bytes": 16384, "depends": ["hbm"]},
+       {"id": "fabric", "kind": "port", "port": "CE_RETURN", "bytes": 16384, "depends": ["llc"]},
+       {"id": "l2", "kind": "port", "port": "L2", "bytes": 16384, "depends": ["fabric"]},
+       {"id": "tsm", "kind": "port", "port": "TSM", "bytes": 16384, "depends": ["l2"]}]},
+    {"id": "multiply", "view": "acc", "chunks": 1, "execution": "dag", "evidence": "128x128x32 Cube work summarized in one operation; complete TSM read is a conservative boundary",
+     "operations": [
+       {"id": "read", "kind": "port", "port": "TSM", "bytes": 16384},
+       {"id": "cube", "kind": "cube", "dtype": "float16", "mnk": [128, 128, 32], "depends": ["read"]}]},
+    {"id": "store", "view": "out", "chunks": 1, "execution": "dag", "evidence": "one final FP32 output write after all K tiles; no intermediate C writeback",
+     "operations": [
+       {"id": "kvd", "kind": "port", "port": "KVD", "bytes": 65536},
+       {"id": "l2", "kind": "port", "port": "L2_WRITE", "bytes": 65536, "depends": ["kvd"]},
+       {"id": "llc", "kind": "port", "port": "LLC", "bytes": 65536, "depends": ["l2"]},
+       {"id": "hbm", "kind": "port", "port": "HBM", "bytes": 65536, "depends": ["llc"]}]}
+  ],
+  "phases": [
+    {"id": "init", "iterations": 1, "window": 1, "boundary_reason": "accumulator initialization must finish before K loop", "regions": [
+      {"id": "init", "template": "init", "reads": [], "writes": ["acc"], "depends": []}]},
+    {"id": "k", "iterations": 128, "window": 2, "boundary_reason": "all K accumulation completes before final C store", "regions": [
+      {"id": "load", "template": "fetch", "reads": ["input"], "writes": ["ab"], "depends": [
+        {"region": "mma", "distance": 2, "initial": "ready", "lanes": "same", "view": "ab", "event": "complete", "reason": "do not overwrite either TSM slot until previous Cube consumer releases it"}]},
+      {"id": "mma", "template": "multiply", "reads": ["ab", "acc"], "writes": ["acc"], "depends": [
+        {"region": "load", "distance": 0, "lanes": "same", "view": "ab", "event": "complete", "reason": "current K tile ready"},
+        {"region": "mma", "distance": 1, "initial": "ready", "lanes": "same", "view": "acc", "event": "complete", "reason": "accumulator feedback; initial value from init phase"}]}]},
+    {"id": "store", "iterations": 1, "window": 1, "boundary_reason": "output and explicit HBM drain complete before CTA retirement", "regions": [
+      {"id": "store", "template": "store", "reads": ["acc"], "writes": ["out"], "depends": []}]}
+  ]
+}

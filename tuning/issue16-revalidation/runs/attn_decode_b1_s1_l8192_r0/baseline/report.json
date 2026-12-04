@@ -1,0 +1,135 @@
+{
+  "accounting": {
+    "cost_sources": [
+      "AllReduce shared-stage post-store barrier",
+      "AllReduce shared-stage pre-store barrier",
+      "cost.add.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+      "cost.compare.*.*.0: uncalibrated_compare_fallback",
+      "cost.div.*.*.0: uncalibrated_div_fallback",
+      "cost.exp.float32.*.0: user_exp_rate_grain1_assumption",
+      "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+      "cost.max.*.*.0: uncalibrated_legacy_fallback",
+      "cost.move.*.*.0: uncalibrated_legacy_fallback",
+      "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "cost.select.*.*.0: uncalibrated_legacy_fallback",
+      "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+      "cost.sub.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "device.cfg explicit service; no cache lookup",
+      "effective-byte cache hierarchy",
+      "tile_peak.cube.bfloat16.float32: bf16_equal_fp16_peak_assumption"
+    ],
+    "ctas": 1,
+    "dependency_calibrations": {},
+    "operation_templates": 3164,
+    "physical_service_cycles": {
+      "cu:CUBE": 2048.0,
+      "cu:SFU": 524.0,
+      "cu:SHFL": 128.0,
+      "cu:SIMD": 10332.727969348674,
+      "cu:TSM": 6016.0
+    },
+    "regions": 418,
+    "register_budget": {
+      "capacity_bytes": 524288,
+      "capped": false,
+      "charged_bytes": 251904,
+      "requested_bytes": 251904,
+      "source": "tir_estimate",
+      "spill_modeled": false
+    },
+    "resident_ctas_per_cu": 1,
+    "templates": 418,
+    "work": {
+      "bytes:TSM": 770048,
+      "executed_elements": 365376,
+      "executed_flops": 16900480,
+      "fragments": 2048,
+      "logical_bytes:read": 197376,
+      "logical_bytes:write": 65536,
+      "requested_bytes:read": 197376,
+      "requested_bytes:write": 65536,
+      "useful_elements": 365376,
+      "useful_flops": 16900480
+    }
+  },
+  "cache_library_sha256": "b5a81003061812e05ec623e2f06b257e8e7a12fd242751ca18d6f261c51097a2",
+  "candidate_origin": "corrected_adaptor",
+  "cold_cache": true,
+  "completed_regions": 418,
+  "compute_cycles": 20513.159977883155,
+  "cycles": 20827.359444549824,
+  "drain_cycles": 314.19946666666874,
+  "events": 4009,
+  "launch_overhead": false,
+  "memory_configuration": {
+    "limits": {
+      "KVD": {
+        "effective": null,
+        "inflight": null,
+        "queue": null
+      },
+      "L2": {
+        "effective": null,
+        "inflight": null,
+        "queue": null
+      },
+      "LLC": {
+        "effective": null,
+        "inflight": null,
+        "queue": null
+      }
+    },
+    "policy": "unlimited",
+    "profile": "/home/wch/work/ppu/ppu17-expanded-20261203/profile/device.cfg",
+    "profile_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
+    "source": "ISSUE 13: no request/queue credits"
+  },
+  "memory_stats": {
+    "KVD:hit_bytes": 0,
+    "KVD:miss_bytes": 197376,
+    "L2:hit_bytes": 0,
+    "L2:miss_bytes": 197376,
+    "LLC:hit_bytes": 0,
+    "LLC:miss_bytes": 197376,
+    "admission_chunks": 1551,
+    "bytes:HBM:read": 197376,
+    "bytes:KVD:read": 197376,
+    "bytes:KVD:write": 65536,
+    "bytes:L2:read": 197376,
+    "bytes:L2_WRITE:write": 65536,
+    "bytes:LLC:read": 197376,
+    "bytes:LLC:write": 65536,
+    "completed_bytes": 262912,
+    "final_writeback_bytes": 65536,
+    "logical_submitted_bytes": 262912,
+    "request_lifetime_cycles": 435884.4252455708,
+    "requests": 517,
+    "source_requests": 262912,
+    "submitted_bytes": 262912
+  },
+  "microseconds": 16.021045726576787,
+  "model": "tile-microarchitecture-basic-v1",
+  "peak_active": {
+    "ctas": 1,
+    "jobs": 577,
+    "regions": 418,
+    "timers": 257
+  },
+  "physical_service_cycles": {
+    "ce0:L2": 256.75,
+    "ce0:L2_WRITE": 256.0,
+    "ce0:RETURN": 771.0,
+    "cu0:CUBE": 2048.0,
+    "cu0:KVD": 2053.9999999999604,
+    "cu0:SFU": 524.0,
+    "cu0:SHFL": 128.0,
+    "cu0:SIMD": 10332.727969348673,
+    "cu0:TSM": 6015.999999999887,
+    "device:HBM": 56.96426666666712,
+    "device:LLC": 128.375
+  },
+  "profile_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
+  "timing_boundary": "all CTA regions, explicit writes and result-delay timers completed",
+  "wall_seconds": 1.9063102130312473
+}

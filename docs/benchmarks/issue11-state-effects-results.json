@@ -1,0 +1,65 @@
+{
+  "schema": "gtsim.region.state-effects.v1",
+  "date": "2026-12-01",
+  "base_commit": "0b8e3d49ee0735d2d88ed54d0d3144acb65d93ab",
+  "implementation_sha256": {
+    "scripts/gtsim_region_tir.py": "a605f0829410a1b78118281a02ffde40c19379b29654a74be2ca5f1d913981dc",
+    "CMakeLists.txt": "453ec1681d8593599fb60d1368815b697dc3f2cf065f98badceb7d9abcc7996e",
+    "tests/region_state_effects.py": "5efee195156bd561c8f09c78b19eef70be250ac20bcff6d5893ab0ba2e47f06d"
+  },
+  "original_reproduction_input_sha256": {
+    "atomic-rolled.tir.json": "660c140f0d14d7fec96c678a0f1deffbed02d1558cde21558dc6b18e6b648e40",
+    "atomic-unrolled.tir.json": "a5dbd639dccdbd51444c4c8a166de7a5201767c8d6f30b28b5e2333f183776d6",
+    "integer-rolled.tir.json": "ee9b83f84883f6366acba24e6fcaac55e30f216977926b5102334cf5a0bc3ec2",
+    "integer-unrolled.tir.json": "bcd6269b7eeaedc8b8b4a73803454ad8f78980b860f77a339fcee6f1b92da130"
+  },
+  "equivalent_expression_results": {
+    "integer": {
+      "rolled": 91.25,
+      "unrolled": 91.25,
+      "work": {
+        "useful_elements": 928,
+        "executed_elements": 928,
+        "useful_flops": 0,
+        "executed_flops": 0
+      }
+    },
+    "atomic": {
+      "rolled": 3355.6040000000003,
+      "unrolled": 3355.6040000000003,
+      "work": {
+        "requested_bytes:read": 1024,
+        "logical_bytes:read": 1024,
+        "requested_bytes:atomic_add": 1024,
+        "logical_bytes:atomic_add": 1024
+      }
+    }
+  },
+  "validation": {
+    "ctest_entries_passed": 57,
+    "ctest_failures": 0,
+    "ctest_command": "ctest --test-dir /mnt/e/ppu/region-validation/build --output-on-failure -j3",
+    "ctest_log_sha256": "0cdfa87500a03f4cc2f57258685e9688f6a71d66de6b12e99572495d014ee68a",
+    "state_effect_test_count": 10,
+    "state_effect_log_sha256": "d14fa2714d07d3dbb4b0b90198c4af2aa61e73557a5865ee5c3a022f7993e71a",
+    "prior_semantic_test_count": 6
+  },
+  "coverage": [
+    "known integer branch and address changes",
+    "multiple integer recurrences and final known values",
+    "isolated analysis and compact stable recurrences",
+    "vector store simultaneous pre-state reads",
+    "atomic target reads, constant updates, partial overlap, mixed ordinary stores",
+    "source-derived cross-iteration ordering assertions",
+    "independent atomic and fragment-load compaction",
+    "per-operation/dtype work and footprint comparisons",
+    "missing runtime integer control rejected"
+  ],
+  "notes": [
+    "Hardware profile and cost formulas unchanged; corrected aggregation can change predicted cycles.",
+    "Dependent intrinsic loops retain bounded sequential statements; independent ones still aggregate.",
+    "Independent fluid aggregates are checked for work, footprint and compaction, not arbitrary cycle equality.",
+    "Original reproduction inputs/logs are local review artifacts; repository tests encode the semantic regressions.",
+    "No new 19-kernel full-grid audit, 4096-cubed long simulation, or hardware calibration."
+  ]
+}

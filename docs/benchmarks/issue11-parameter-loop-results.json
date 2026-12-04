@@ -1,0 +1,220 @@
+{
+  "schema": "gtsim.region.parameter-loop.v1",
+  "date": "2026-12-02",
+  "base_commit": "569910ac18ddaf8bfeba3cc0dd2c9f9d32f5df3e",
+  "implementation_sha256": {
+    "scripts/gtsim_region_tir.py": "84bace1ef53613da472c7a417a2e2532f020c2323e1a3b803e8ebc238b0a98e2",
+    "tests/region_loop_state.py": "29489560c2485dfcff990dd7e05c82dc5f8d66b6d1a8fb89e61e925e0aca232b",
+    "CMakeLists.txt": "dca96ffa8be6e51a84e269cbea383f15b6313cf349dd163f6c3c771922c1aad5"
+  },
+  "reproduction_input_sha256": {
+    "carried-init-rolled.tir.json": "aa7530f66c37f17abe44f35fd403bec0844b8123930c7bd87cb38ff030185715",
+    "carried-init-unrolled.tir.json": "eb562dce745b2ab5f22ce35c2ac9c28d8d6e9fea64641c552acc0b2adedbc566",
+    "count16-rolled.tir.json": "83637932d9a5bee16f726a5e47e6ad290c3ae996b8cbc2f98eddedaa3e820341",
+    "count16-unrolled.tir.json": "2695471f9590770da0a31e1a84608b88b3585777553f388f9f4823e590249fc2",
+    "count8-rolled.tir.json": "bba52259a1c91064c92339491268160e821786ed43199505680c09037f90b741",
+    "count8-unrolled.tir.json": "99c817e5cab6cf12216ede8fd01a09eadb6d461141b820aac836ee827409c582",
+    "count9-rolled.tir.json": "a77dabaee97feb9da476676bceafd80f85232f543be3e6b4080cd9e5f8be7bc4",
+    "count9-unrolled.tir.json": "c01290037dc58b89f7501934909f5805e605c8a9ed7e120f7708c26f0e10da66"
+  },
+  "equivalent_expression_results_rolled_then_unrolled": {
+    "count8": [
+      {
+        "cycles": 129.75,
+        "work": {
+          "useful_elements": 1248,
+          "executed_elements": 1248,
+          "useful_flops": 0,
+          "executed_flops": 0
+        },
+        "operations": {
+          "('fill', 'int32', 'int32')": 64,
+          "('add', 'int32', 'int32')": 512,
+          "('compare', 'int32', 'bool')": 256,
+          "('select', 'int32', 'int32')": 256,
+          "('mul', 'int32', 'int32')": 160
+        },
+        "thread_zero_integer_exit_values": [
+          8,
+          190
+        ]
+      },
+      {
+        "cycles": 129.75,
+        "work": {
+          "useful_elements": 1248,
+          "executed_elements": 1248,
+          "useful_flops": 0,
+          "executed_flops": 0
+        },
+        "operations": {
+          "('fill', 'int32', 'int32')": 64,
+          "('add', 'int32', 'int32')": 512,
+          "('compare', 'int32', 'bool')": 256,
+          "('select', 'int32', 'int32')": 256,
+          "('mul', 'int32', 'int32')": 160
+        },
+        "thread_zero_integer_exit_values": [
+          8,
+          190
+        ]
+      }
+    ],
+    "count9": [
+      {
+        "cycles": 147.0,
+        "work": {
+          "useful_elements": 1408,
+          "executed_elements": 1408,
+          "useful_flops": 0,
+          "executed_flops": 0
+        },
+        "operations": {
+          "('fill', 'int32', 'int32')": 64,
+          "('add', 'int32', 'int32')": 576,
+          "('compare', 'int32', 'bool')": 288,
+          "('select', 'int32', 'int32')": 288,
+          "('mul', 'int32', 'int32')": 192
+        },
+        "thread_zero_integer_exit_values": [
+          9,
+          382
+        ]
+      },
+      {
+        "cycles": 147.0,
+        "work": {
+          "useful_elements": 1408,
+          "executed_elements": 1408,
+          "useful_flops": 0,
+          "executed_flops": 0
+        },
+        "operations": {
+          "('fill', 'int32', 'int32')": 64,
+          "('add', 'int32', 'int32')": 576,
+          "('compare', 'int32', 'bool')": 288,
+          "('select', 'int32', 'int32')": 288,
+          "('mul', 'int32', 'int32')": 192
+        },
+        "thread_zero_integer_exit_values": [
+          9,
+          382
+        ]
+      }
+    ],
+    "count16": [
+      {
+        "cycles": 267.75,
+        "work": {
+          "useful_elements": 2528,
+          "executed_elements": 2528,
+          "useful_flops": 0,
+          "executed_flops": 0
+        },
+        "operations": {
+          "('fill', 'int32', 'int32')": 64,
+          "('add', 'int32', 'int32')": 1024,
+          "('compare', 'int32', 'bool')": 512,
+          "('select', 'int32', 'int32')": 512,
+          "('mul', 'int32', 'int32')": 416
+        },
+        "thread_zero_integer_exit_values": [
+          16,
+          49150
+        ]
+      },
+      {
+        "cycles": 267.75,
+        "work": {
+          "useful_elements": 2528,
+          "executed_elements": 2528,
+          "useful_flops": 0,
+          "executed_flops": 0
+        },
+        "operations": {
+          "('fill', 'int32', 'int32')": 64,
+          "('add', 'int32', 'int32')": 1024,
+          "('compare', 'int32', 'bool')": 512,
+          "('select', 'int32', 'int32')": 512,
+          "('mul', 'int32', 'int32')": 416
+        },
+        "thread_zero_integer_exit_values": [
+          16,
+          49150
+        ]
+      }
+    ],
+    "carried-init": [
+      {
+        "cycles": 80.25,
+        "work": {
+          "useful_elements": 1056,
+          "executed_elements": 1056,
+          "useful_flops": 512,
+          "executed_flops": 512
+        },
+        "operations": {
+          "('fill', 'float32', 'float32')": 32,
+          "('add', 'float32', 'float32')": 512,
+          "('move', 'float32', 'float32')": 512
+        },
+        "thread_zero_integer_exit_values": []
+      },
+      {
+        "cycles": 80.25,
+        "work": {
+          "useful_elements": 1056,
+          "executed_elements": 1056,
+          "useful_flops": 512,
+          "executed_flops": 512
+        },
+        "operations": {
+          "('fill', 'float32', 'float32')": 32,
+          "('add', 'float32', 'float32')": 512,
+          "('move', 'float32', 'float32')": 512
+        },
+        "thread_zero_integer_exit_values": []
+      }
+    ]
+  },
+  "validation": {
+    "ctest_entries_passed": 58,
+    "ctest_failures": 0,
+    "loop_state_test_count": 10,
+    "ctest_log_sha256": "4e60c4869568f7cb16f941bf6a345d21cfdaccb47273e632384e7e2ea2064319",
+    "ctest_command": "ctest --test-dir /mnt/e/ppu/region-validation/build --output-on-failure -j3",
+    "ctest_includes": [
+      "native cache backend",
+      "TIR extraction",
+      "nine extended operator simulations",
+      "previous state/effect and aggregation regressions"
+    ]
+  },
+  "coverage": [
+    "7/8/9/16/65 iteration boundaries",
+    "integer branch and address changes",
+    "integer exit state and subsequent control/address uses",
+    "nested stateful loops",
+    "invariant and periodic state retains compact phases including remainder",
+    "entry/same-iteration/prior-iteration initialization",
+    "strided and ring recurrences",
+    "missing-entry and future-producer rejection",
+    "source-index-derived necessary dependencies",
+    "explicit limit for unproved large state domains"
+  ],
+  "limits": {
+    "general_integer_symbolic_recurrence_solver": false,
+    "sequential_outer_iteration_limit": 65536,
+    "ordered_initialization_interval_access_limit": 1048576,
+    "existing_phase_barriers_and_large_loop_window_unchanged": true,
+    "new_official_19_kernel_full_grid_audit": false,
+    "new_4096_cubed_long_simulation": false,
+    "hardware_calibration": false
+  },
+  "notes": [
+    "Original input TIR read from local review artifacts; repository tests reproduce semantic cases.",
+    "Proof trials isolate metadata and share the immutable source TIR; no warp DAG fallback.",
+    "Whole-domain alias ranges and ordered initialization proofs are separate.",
+    "Phase barriers and window=1 for >64 iterations can conservatively differ from explicit expansion."
+  ]
+}

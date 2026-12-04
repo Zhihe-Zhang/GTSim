@@ -15,32 +15,6 @@ REPO_SOURCE = Path(__file__).resolve().parents[2] / 'result' / 'DeepSeek-V4.1-PP
 SOURCE = REPO_SOURCE if REPO_SOURCE.exists() else LOCAL_SOURCE
 
 
-def add_a6_column(page, timings):
-    marker = 'const DATA='
-    start = page.index(marker) + len(marker)
-    data, end = json.JSONDecoder().raw_decode(page[start:])
-    cases = data['cases']
-    if set(timings) != {case['name'] for case in cases} or len(cases) != len(timings):
-        raise ValueError('A6 case names differ from the comparison table')
-    for case in cases:
-        case['a6_optimized_us'] = timings[case['name']]
-    packed = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    page = page[:start] + packed + page[start + end:]
-    key = 'a6_optimized_us'
-    header = (f'<th class="num sort-head" data-sort="{key}"><span>A6寻优 / µs</span> '
-              f'<button class="sort-btn" data-sort="{key}" title="升序/降序">↕</button></th>')
-    anchors = [
-        ('<th class="num sort-head" data-sort="ppu17_us">', header),
-        (' <td class="num value"><a href="${DATA.viewer17}', ' <td class="num value">${c.a6_optimized_us.toFixed(4)}</td>\n'),
-        ('ppu17_us:c=>c.ppu17_us', 'a6_optimized_us:c=>c.a6_optimized_us,'),
-    ]
-    for anchor, addition in anchors:
-        if page.count(anchor) != 1:
-            raise ValueError('unexpected comparison layout: ' + anchor)
-        page = page.replace(anchor, addition + anchor)
-    return page
-
-
 def build(root: Path, source: Path, output: Path):
     original = source.read_text(encoding='utf-8-sig')
     selected = json.loads((root / 'selected.json').read_text(encoding='utf-8-sig'))
@@ -115,8 +89,6 @@ function sortedCases(cs){if(!sortKey)return cs;const get=SORT_KEYS[sortKey];retu
     assert page.count('PPU 1.5 DSL 寻优后 / µs') == 1
     assert page.count('TUNING[c.name].after') == 1
     output.parent.mkdir(parents=True, exist_ok=True)
-    a6_path = REPO_SOURCE.with_name('DeepSeek-V4.1-A6-optimized.json')
-    page = add_a6_column(page, json.loads(a6_path.read_text(encoding='utf-8')))
     output.write_text(page, encoding='utf-8')
     return tuning
 

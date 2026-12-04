@@ -1,0 +1,1844 @@
+{
+  "schema": "gtsim.tile.coverage.evidence.v1",
+  "date": "2026-12-01",
+  "base_commit": "8f290814fb9e306a566af8d62315a7d4e4ca9aaa",
+  "final_implementation_sha256": {
+    "gtsim_region.py": "6a9cb2c6e038dbc34a1ed3c277b3e314591e8d6594dd40b22e1f54e7c0c259f7",
+    "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+    "gtsim_region_audit.py": "17d350bcd94685c2b41ec06d18cb8366094b0ef3ccde5d1bc372911b9ddccbee",
+    "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+    "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+    "gtsim_region_memory.py": "58fe6944ff92bd6055a685f6e6b2c091103b7b96ed0f8d8bef2f571dcb93754a",
+    "gtsim_region_model.py": "092cbcf05292ec88b0219bc3b99fa4c1daf0fb2ed2784da8167ed3194d9c082e",
+    "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+    "gtsim_region_pipeline.py": "463d04264b8bec9ad60af5db056667b6eea03b69bf69a95a97f3e00c0c43d0b7",
+    "gtsim_region_report.py": "0d3d27bf80863aea694954bfc5e376b8b6c6a97de6d1d7682aa9f459d907ec74",
+    "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+    "gtsim_region_tir.py": "5daab120761bc713322359f44fbdcae6e1567bfcd3de7081d13e1579b75df7a6"
+  },
+  "official_archive": {
+    "selection": "case.json kernels with status=passed and a serialized TIR",
+    "total": 19,
+    "validated": 19,
+    "simulated": 0,
+    "full_grid": true,
+    "results": [
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "matmul_kernel",
+        "input_sha256": "e1d5c96ca90d12d34eef1ef01f429b18bb47a5e0f6cbbe420841be8f9fa73aa9",
+        "inputs_sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "bd99d1e389e301ffa131fb0cfc5c2c77f9b236e91d0eee1e29da673afc819f06",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "418143dc892e3a7d4bd87fe0ef3d1bed271da510bb099a81f0462487f46accae",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 4096,
+          "regions": 532480,
+          "work": {
+            "useful_elements": 67108864,
+            "executed_elements": 67108864,
+            "useful_flops": 137438953472,
+            "executed_flops": 137438953472,
+            "requested_bytes:read": 2147483648,
+            "logical_bytes:read": 2147483648,
+            "bytes:TSM": 6442450944,
+            "fragments": 16777216,
+            "requested_bytes:atomic_add": 268435456,
+            "logical_bytes:atomic_add": 268435456
+          },
+          "physical_service_cycles": {
+            "cu:SIMD": 524288.0,
+            "cu:TSM": 50331648.0,
+            "cu:CUBE": 16777216.0
+          },
+          "resident_ctas_per_cu": 6,
+          "register_budget": {
+            "source": "tir_estimate",
+            "requested_bytes": 86016,
+            "charged_bytes": 86016,
+            "capacity_bytes": 524288,
+            "capped": false,
+            "spill_modeled": false
+          },
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          },
+          "templates": 6,
+          "operation_templates": 29,
+          "cost_sources": [
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy"
+          ]
+        },
+        "host": {
+          "load_validate_seconds": 7.717368705896661,
+          "simulate_output_seconds": 0.037934415973722935,
+          "peak_rss_bytes": 161161216,
+          "input_bytes": 5490
+        },
+        "id": "example_tilelang_gemm_splitk:0",
+        "tir": "tests/cases/alibaba_tilelang/gemm_splitk_4096/ir/gemm_splitk.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "matmul_kernel",
+        "input_sha256": "3fa1472ef6d30a94c8066ef7f586a57c2669442cbf3bc98380b267a2d3fef138",
+        "inputs_sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "bd99d1e389e301ffa131fb0cfc5c2c77f9b236e91d0eee1e29da673afc819f06",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "418143dc892e3a7d4bd87fe0ef3d1bed271da510bb099a81f0462487f46accae",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 4096,
+          "regions": 532480,
+          "work": {
+            "useful_elements": 67108864,
+            "executed_elements": 67108864,
+            "useful_flops": 137438953472,
+            "executed_flops": 137438953472,
+            "requested_bytes:read": 2147483648,
+            "logical_bytes:read": 2147483648,
+            "bytes:TSM": 6442450944,
+            "fragments": 16777216,
+            "requested_bytes:atomic_add": 268435456,
+            "logical_bytes:atomic_add": 268435456
+          },
+          "physical_service_cycles": {
+            "cu:SIMD": 524288.0,
+            "cu:TSM": 50331648.0,
+            "cu:CUBE": 16777216.0
+          },
+          "resident_ctas_per_cu": 6,
+          "register_budget": {
+            "source": "tir_estimate",
+            "requested_bytes": 86016,
+            "charged_bytes": 86016,
+            "capacity_bytes": 524288,
+            "capped": false,
+            "spill_modeled": false
+          },
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          },
+          "templates": 6,
+          "operation_templates": 29,
+          "cost_sources": [
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy"
+          ]
+        },
+        "host": {
+          "load_validate_seconds": 6.937281543156132,
+          "simulate_output_seconds": 0.03773357393220067,
+          "peak_rss_bytes": 161386496,
+          "input_bytes": 5509
+        },
+        "id": "example_tilelang_gemm_splitk_vectorize_atomicadd:0",
+        "tir": "tests/cases/alibaba_tilelang/gemm_splitk_vector_atomic_4096/ir/gemm_splitk_vec.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "flash_bwd_kernel",
+        "input_sha256": "752550357fe37421d10b62c15f42ccd51fc59331b4365fa95a9620abfb273e9f",
+        "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "bd99d1e389e301ffa131fb0cfc5c2c77f9b236e91d0eee1e29da673afc819f06",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "0252e25585986e394c73231a7fd4f46b4c9b5a58ae752a1b8c95b7a89438dc31",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 64,
+          "regions": 15552,
+          "templates": 356,
+          "operation_templates": 6242,
+          "work": {
+            "requested_bytes:read": 15859712.0,
+            "logical_bytes:read": 15859712.0,
+            "bytes:TSM": 320995328.0,
+            "useful_elements": 30932992.0,
+            "executed_elements": 30932992.0,
+            "useful_flops": 3500146688.0,
+            "executed_flops": 3500146688.0,
+            "copy_commands": 1024.0,
+            "fragments": 425984.0,
+            "requested_bytes:atomic_add": 12582912.0,
+            "logical_bytes:atomic_add": 12582912.0,
+            "requested_bytes:write": 5242880.0,
+            "logical_bytes:write": 5242880.0
+          },
+          "physical_service_cycles": {
+            "cu:TSM": 2507776.0,
+            "cu:SIMD": 225280.0,
+            "cu:COPY_COMMAND": 1024.0,
+            "cu:CUBE": 425984.0,
+            "cu:SFU": 131072.0
+          },
+          "resident_ctas_per_cu": 1,
+          "register_budget": {
+            "source": "per-domain TIR estimate",
+            "requested_bytes": 1008640,
+            "charged_bytes": 524288,
+            "capacity_bytes": 524288,
+            "capped": true,
+            "spill_modeled": false
+          },
+          "cost_sources": [
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg copy command/setup approximation",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy",
+            "explicit async-group completion event"
+          ],
+          "template_variants": 2,
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          }
+        },
+        "host": {
+          "load_validate_seconds": 168.39791218400933,
+          "simulate_output_seconds": 0.05716699780896306,
+          "peak_rss_bytes": 116342784,
+          "input_bytes": 33159
+        },
+        "id": "example_gqa_bwd:0",
+        "tir": "tests/cases/alibaba_tilelang/gqa_bwd/ir/gqa_bwd.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "flash_bwd_kernel",
+        "input_sha256": "3481171005bd3cfd17e62659e131ad02a7ee6a0e93c5a4d19818c9091058c497",
+        "inputs_sha256": "e1999aa3a1ddba8b384ea2c31b898b9eb9f36cfe1f465eaf5effe384c4616053",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "092cbcf05292ec88b0219bc3b99fa4c1daf0fb2ed2784da8167ed3194d9c082e",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "58fe6944ff92bd6055a685f6e6b2c091103b7b96ed0f8d8bef2f571dcb93754a",
+          "gtsim_region_tir.py": "f06676ed9d845702c8fca92202693907d9e04258a627902d819c5ddbed240ddc",
+          "gtsim_region_pipeline.py": "463d04264b8bec9ad60af5db056667b6eea03b69bf69a95a97f3e00c0c43d0b7",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 64,
+          "regions": 51392,
+          "templates": 1522,
+          "operation_templates": 23908,
+          "work": {
+            "requested_bytes:read": 15867904.0,
+            "logical_bytes:read": 16121856.0,
+            "useful_elements": 186580992.0,
+            "executed_elements": 186580992.0,
+            "useful_flops": 3500146688.0,
+            "executed_flops": 3500146688.0,
+            "bytes:TSM": 324141056.0,
+            "copy_commands": 1024.0,
+            "fragments": 425984.0,
+            "requested_bytes:atomic_add": 12582912.0,
+            "logical_bytes:atomic_add": 12582912.0,
+            "requested_bytes:write": 5242880.0,
+            "logical_bytes:write": 5242880.0
+          },
+          "physical_service_cycles": {
+            "cu:SIMD": 1441280.0,
+            "cu:TSM": 2532352.0,
+            "cu:COPY_COMMAND": 1024.0,
+            "cu:CUBE": 425984.0,
+            "cu:SFU": 131072.0
+          },
+          "resident_ctas_per_cu": 1,
+          "register_budget": {
+            "source": "per-domain TIR estimate",
+            "requested_bytes": 1478656,
+            "charged_bytes": 524288,
+            "capacity_bytes": 524288,
+            "capped": true,
+            "spill_modeled": false
+          },
+          "cost_sources": [
+            "cost.add.*.*.0: uncalibrated_legacy_fallback",
+            "cost.bitwise.*.*.0: uncalibrated_legacy_fallback",
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.compare.*.*.0: uncalibrated_compare_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.idiv.*.*.0: uncalibrated_legacy_fallback",
+            "cost.imod.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.select.*.*.0: uncalibrated_legacy_fallback",
+            "cost.sub.*.*.0: uncalibrated_legacy_fallback",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg copy command/setup approximation",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy",
+            "explicit async-group completion event"
+          ],
+          "template_variants": 2,
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          }
+        },
+        "host": {
+          "load_validate_seconds": 490.0494527569972,
+          "simulate_output_seconds": 0.04583186889067292,
+          "peak_rss_bytes": 269070336,
+          "input_bytes": 72367
+        },
+        "id": "example_gqa_bwd_tma_reduce_varlen:0",
+        "tir": "tests/cases/alibaba_tilelang/gqa_bwd_tma_reduce_varlen/ir/gqa_bwd_tma_reduce_varlen.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "flashattn_gqa_decode_no_split_kernel",
+        "input_sha256": "83b70ec3be6771068c9bbfb6debd69d20962d85ffe87605fb129083aff3c9d1b",
+        "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "bd99d1e389e301ffa131fb0cfc5c2c77f9b236e91d0eee1e29da673afc819f06",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "7e8b5084f237af6b3ccaa364bf34b7e8eafd5f471ee23a948bf62eb6015e8f32",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 8,
+          "regions": 10540,
+          "templates": 220,
+          "operation_templates": 1252,
+          "work": {
+            "useful_elements": 55235584.0,
+            "executed_elements": 55235584.0,
+            "useful_flops": 2171606016.0,
+            "executed_flops": 2171606016.0,
+            "requested_bytes:read": 33853440.0,
+            "logical_bytes:read": 35688448.0,
+            "bytes:TSM": 176308224.0,
+            "fragments": 262144.0,
+            "requested_bytes:write": 8192.0,
+            "logical_bytes:write": 8192.0
+          },
+          "physical_service_cycles": {
+            "cu:SIMD": 409496.0,
+            "cu:TSM": 1377408.0,
+            "cu:CUBE": 262144.0,
+            "cu:SHFL": 16384.0,
+            "cu:SFU": 270464.0
+          },
+          "resident_ctas_per_cu": 3,
+          "register_budget": {
+            "source": "per-domain TIR estimate",
+            "requested_bytes": 145536,
+            "charged_bytes": 145536,
+            "capacity_bytes": 524288,
+            "capped": false,
+            "spill_modeled": false
+          },
+          "cost_sources": [
+            "cost.add.*.*.0: uncalibrated_legacy_fallback",
+            "cost.add.float32.*.0: user_rate_grain1_assumption",
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.compare.*.*.0: uncalibrated_compare_fallback",
+            "cost.div.*.*.0: uncalibrated_div_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.idiv.*.*.0: uncalibrated_legacy_fallback",
+            "cost.log2.float32.*.0: log2_borrow_exp_assumption",
+            "cost.max.*.*.0: uncalibrated_legacy_fallback",
+            "cost.move.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.select.*.*.0: uncalibrated_legacy_fallback",
+            "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy"
+          ],
+          "template_variants": 8,
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          }
+        },
+        "host": {
+          "load_validate_seconds": 136.2526754788123,
+          "simulate_output_seconds": 0.0408601441886276,
+          "peak_rss_bytes": 99893248,
+          "input_bytes": 11263
+        },
+        "id": "example_gqa_decode:0",
+        "tir": "tests/cases/alibaba_tilelang/gqa_decode/ir/gqa_decode_split1.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "flashattn_gqa_decode_no_split_kernel",
+        "input_sha256": "6cb587d73c0b8aaaa0866349d31e8e1a9764d3193d0a443f0e4914cb5c513a8b",
+        "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "bd99d1e389e301ffa131fb0cfc5c2c77f9b236e91d0eee1e29da673afc819f06",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "3329f2d8d00c42e55d912dce2a40d426f908749cba40760bc81cb573cc872f9c",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 8,
+          "regions": 10540,
+          "templates": 220,
+          "operation_templates": 1252,
+          "work": {
+            "useful_elements": 55235584.0,
+            "executed_elements": 55235584.0,
+            "useful_flops": 2171606016.0,
+            "executed_flops": 2171606016.0,
+            "requested_bytes:read": 33853440.0,
+            "logical_bytes:read": 35688448.0,
+            "bytes:TSM": 176308224.0,
+            "fragments": 262144.0,
+            "requested_bytes:write": 8192.0,
+            "logical_bytes:write": 8192.0
+          },
+          "physical_service_cycles": {
+            "cu:SIMD": 409496.0,
+            "cu:TSM": 1377408.0,
+            "cu:CUBE": 262144.0,
+            "cu:SHFL": 16384.0,
+            "cu:SFU": 270464.0
+          },
+          "resident_ctas_per_cu": 3,
+          "register_budget": {
+            "source": "per-domain TIR estimate",
+            "requested_bytes": 145536,
+            "charged_bytes": 145536,
+            "capacity_bytes": 524288,
+            "capped": false,
+            "spill_modeled": false
+          },
+          "cost_sources": [
+            "cost.add.*.*.0: uncalibrated_legacy_fallback",
+            "cost.add.float32.*.0: user_rate_grain1_assumption",
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.compare.*.*.0: uncalibrated_compare_fallback",
+            "cost.div.*.*.0: uncalibrated_div_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.idiv.*.*.0: uncalibrated_legacy_fallback",
+            "cost.log2.float32.*.0: log2_borrow_exp_assumption",
+            "cost.max.*.*.0: uncalibrated_legacy_fallback",
+            "cost.move.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.select.*.*.0: uncalibrated_legacy_fallback",
+            "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy"
+          ],
+          "template_variants": 8,
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          }
+        },
+        "host": {
+          "load_validate_seconds": 107.06159913819283,
+          "simulate_output_seconds": 0.04233319801278412,
+          "peak_rss_bytes": 99790848,
+          "input_bytes": 11263
+        },
+        "id": "example_gqa_decode_ppu:0",
+        "tir": "tests/cases/alibaba_tilelang/gqa_decode_ppu/ir/ppu_gqa_decode_split1.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "main_kernel",
+        "input_sha256": "b60ee68c45f80406814039e1b7869310be1aff89050a15d9f9b37d78e9271df4",
+        "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "bd99d1e389e301ffa131fb0cfc5c2c77f9b236e91d0eee1e29da673afc819f06",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "3329f2d8d00c42e55d912dce2a40d426f908749cba40760bc81cb573cc872f9c",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 256,
+          "regions": 87040,
+          "work": {
+            "requested_bytes:read": 138412032,
+            "logical_bytes:read": 138412032,
+            "bytes:TSM": 750780416,
+            "useful_elements": 186220544,
+            "executed_elements": 186220544,
+            "useful_flops": 8692203520,
+            "executed_flops": 8692203520,
+            "fragments": 1048576,
+            "requested_bytes:write": 4194304,
+            "logical_bytes:write": 4194304
+          },
+          "physical_service_cycles": {
+            "cu:TSM": 5865472.0,
+            "cu:SIMD": 1790720.0,
+            "cu:CUBE": 1048576.0,
+            "cu:SHFL": 131072.0,
+            "cu:SFU": 1114112.0
+          },
+          "resident_ctas_per_cu": 2,
+          "register_budget": {
+            "source": "tir_estimate",
+            "requested_bytes": 179712,
+            "charged_bytes": 179712,
+            "capacity_bytes": 524288,
+            "capped": false,
+            "spill_modeled": false
+          },
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          },
+          "templates": 79,
+          "operation_templates": 428,
+          "cost_sources": [
+            "cost.add.float32.*.0: user_rate_grain1_assumption",
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.div.*.*.0: uncalibrated_div_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.max.*.*.0: uncalibrated_legacy_fallback",
+            "cost.move.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy"
+          ]
+        },
+        "host": {
+          "load_validate_seconds": 18.058541181031615,
+          "simulate_output_seconds": 0.03798015811480582,
+          "peak_rss_bytes": 50659328,
+          "input_bytes": 21777
+        },
+        "id": "example_gqa_fwd_bshd:0",
+        "tir": "tests/cases/alibaba_tilelang/gqa_fwd_bshd/ir/gqa_fwd_bshd.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "flash_bwd_kernel",
+        "input_sha256": "dce594f5ebfc7a73b8275960c5cb2f68469c44351f8b5c94b92d10b75506d8cc",
+        "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "bd99d1e389e301ffa131fb0cfc5c2c77f9b236e91d0eee1e29da673afc819f06",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "3329f2d8d00c42e55d912dce2a40d426f908749cba40760bc81cb573cc872f9c",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 128,
+          "regions": 26112,
+          "work": {
+            "requested_bytes:read": 19398656,
+            "logical_bytes:read": 19398656,
+            "bytes:TSM": 250085376,
+            "useful_elements": 48234496,
+            "executed_elements": 48234496,
+            "useful_flops": 2705326080,
+            "executed_flops": 2705326080,
+            "copy_commands": 4096,
+            "fragments": 327680,
+            "requested_bytes:atomic_add": 16777216,
+            "logical_bytes:atomic_add": 16777216,
+            "requested_bytes:write": 2097152,
+            "logical_bytes:write": 2097152
+          },
+          "physical_service_cycles": {
+            "cu:TSM": 1953792.0,
+            "cu:SIMD": 344064.0,
+            "cu:COPY_COMMAND": 4096.0,
+            "cu:CUBE": 327680.0,
+            "cu:SFU": 262144.0
+          },
+          "resident_ctas_per_cu": 1,
+          "register_budget": {
+            "source": "tir_estimate",
+            "requested_bytes": 583680,
+            "charged_bytes": 524288,
+            "capacity_bytes": 524288,
+            "capped": true,
+            "spill_modeled": false
+          },
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          },
+          "templates": 176,
+          "operation_templates": 1676,
+          "cost_sources": [
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg copy command/setup approximation",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy",
+            "explicit async-group completion event"
+          ]
+        },
+        "host": {
+          "load_validate_seconds": 41.09360624384135,
+          "simulate_output_seconds": 0.039868400199338794,
+          "peak_rss_bytes": 88297472,
+          "input_bytes": 31421
+        },
+        "id": "example_mha_bwd_bhsd:0",
+        "tir": "tests/cases/alibaba_tilelang/mha_bwd_bhsd/ir/mha_bwd_bhsd.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "flash_bwd_kernel",
+        "input_sha256": "19e6c60d61b778ab48e13555db86ef2a16e1849e81970b8b90bf585e20206247",
+        "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "026ef9ff9456c2c302ea96cb0312b1e79e0db3bf1752c698385775ae8ac1ec48",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "3329f2d8d00c42e55d912dce2a40d426f908749cba40760bc81cb573cc872f9c",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 128,
+          "regions": 26112,
+          "work": {
+            "requested_bytes:read": 19398656,
+            "logical_bytes:read": 19398656,
+            "bytes:TSM": 250085376,
+            "useful_elements": 48234496,
+            "executed_elements": 48234496,
+            "useful_flops": 2705326080,
+            "executed_flops": 2705326080,
+            "copy_commands": 4096,
+            "fragments": 327680,
+            "requested_bytes:atomic_add": 16777216,
+            "logical_bytes:atomic_add": 16777216,
+            "requested_bytes:write": 2097152,
+            "logical_bytes:write": 2097152
+          },
+          "physical_service_cycles": {
+            "cu:TSM": 1953792.0,
+            "cu:SIMD": 344064.0,
+            "cu:COPY_COMMAND": 4096.0,
+            "cu:CUBE": 327680.0,
+            "cu:SFU": 262144.0
+          },
+          "resident_ctas_per_cu": 1,
+          "register_budget": {
+            "source": "tir_estimate",
+            "requested_bytes": 583680,
+            "charged_bytes": 524288,
+            "capacity_bytes": 524288,
+            "capped": true,
+            "spill_modeled": false
+          },
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          },
+          "templates": 176,
+          "operation_templates": 1676,
+          "cost_sources": [
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg copy command/setup approximation",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy",
+            "explicit async-group completion event"
+          ]
+        },
+        "host": {
+          "load_validate_seconds": 40.1899025880266,
+          "simulate_output_seconds": 0.04968553618527949,
+          "peak_rss_bytes": 86626304,
+          "input_bytes": 31788
+        },
+        "id": "example_mha_bwd_bshd:0",
+        "tir": "tests/cases/alibaba_tilelang/mha_bwd_bshd/ir/mha_bwd_bshd.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "main_kernel",
+        "input_sha256": "17ecc837586e2b006295dad3421356ef35710b5f31825ce919aed3c445c2844b",
+        "inputs_sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "026ef9ff9456c2c302ea96cb0312b1e79e0db3bf1752c698385775ae8ac1ec48",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "3329f2d8d00c42e55d912dce2a40d426f908749cba40760bc81cb573cc872f9c",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 64,
+          "regions": 2816,
+          "work": {
+            "requested_bytes:read": 5242880,
+            "logical_bytes:read": 5242880,
+            "bytes:TSM": 42991616,
+            "useful_elements": 19677184,
+            "executed_elements": 19677184,
+            "useful_flops": 546291712,
+            "executed_flops": 546291712,
+            "fragments": 65536,
+            "requested_bytes:write": 1048576,
+            "logical_bytes:write": 1048576
+          },
+          "physical_service_cycles": {
+            "cu:TSM": 335872.0,
+            "cu:SIMD": 261760.0,
+            "cu:CUBE": 65536.0,
+            "cu:SHFL": 8192.0,
+            "cu:SFU": 135168.0
+          },
+          "resident_ctas_per_cu": 1,
+          "register_budget": {
+            "source": "tir_estimate",
+            "requested_bytes": 324608,
+            "charged_bytes": 324608,
+            "capacity_bytes": 524288,
+            "capped": false,
+            "spill_modeled": false
+          },
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          },
+          "templates": 37,
+          "operation_templates": 278,
+          "cost_sources": [
+            "cost.add.float32.*.0: user_rate_grain1_assumption",
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.div.*.*.0: uncalibrated_div_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.max.*.*.0: uncalibrated_legacy_fallback",
+            "cost.move.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy"
+          ]
+        },
+        "host": {
+          "load_validate_seconds": 20.340247534913942,
+          "simulate_output_seconds": 0.052265034057199955,
+          "peak_rss_bytes": 71294976,
+          "input_bytes": 15862
+        },
+        "id": "example_mha_fwd_bhsd:0",
+        "tir": "tests/cases/alibaba_tilelang/mha_fwd_bhsd/ir/mha_bhsd.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "main_kernel",
+        "input_sha256": "a8886c0a25f17dd2441cc454c5aa2104224cd0fc4d0daf34ee25f817ffffc963",
+        "inputs_sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "026ef9ff9456c2c302ea96cb0312b1e79e0db3bf1752c698385775ae8ac1ec48",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "3329f2d8d00c42e55d912dce2a40d426f908749cba40760bc81cb573cc872f9c",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 64,
+          "regions": 4224,
+          "work": {
+            "requested_bytes:read": 10485760,
+            "logical_bytes:read": 10485760,
+            "bytes:TSM": 52428800,
+            "useful_elements": 22274048,
+            "executed_elements": 22274048,
+            "useful_flops": 1084710912,
+            "executed_flops": 1084710912,
+            "fragments": 131072,
+            "requested_bytes:write": 2097152,
+            "logical_bytes:write": 2097152
+          },
+          "physical_service_cycles": {
+            "cu:TSM": 409600.0,
+            "cu:SIMD": 409024.0,
+            "cu:CUBE": 131072.0,
+            "cu:SHFL": 8192.0,
+            "cu:SFU": 135168.0
+          },
+          "resident_ctas_per_cu": 1,
+          "register_budget": {
+            "source": "tir_estimate",
+            "requested_bytes": 308736,
+            "charged_bytes": 308736,
+            "capacity_bytes": 524288,
+            "capped": false,
+            "spill_modeled": false
+          },
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          },
+          "templates": 65,
+          "operation_templates": 364,
+          "cost_sources": [
+            "cost.add.float32.*.0: user_rate_grain1_assumption",
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.div.*.*.0: uncalibrated_div_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.max.*.*.0: uncalibrated_legacy_fallback",
+            "cost.move.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy"
+          ]
+        },
+        "host": {
+          "load_validate_seconds": 46.21004591695964,
+          "simulate_output_seconds": 0.04951778403483331,
+          "peak_rss_bytes": 78725120,
+          "input_bytes": 17480
+        },
+        "id": "example_mha_fwd_bshd:0",
+        "tir": "tests/cases/alibaba_tilelang/mha_fwd_bshd/ir/mha_bshd.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "flashattn_mha_inference_kernel",
+        "input_sha256": "80e3acf7dd27d0b47759e35909f06b10e31e72daf7c69e62c0b7f3b514649203",
+        "inputs_sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "dc3b8ea056c7f8cb557485d4a92def1818dc0d364a703419282c7d4f46658ef1",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "3329f2d8d00c42e55d912dce2a40d426f908749cba40760bc81cb573cc872f9c",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 128,
+          "regions": 32512,
+          "work": {
+            "requested_bytes:read": 37748736,
+            "logical_bytes:read": 37748736,
+            "bytes:TSM": 213909504,
+            "useful_elements": 96370688,
+            "executed_elements": 96370688,
+            "useful_flops": 4347150336,
+            "executed_flops": 4347150336,
+            "fragments": 524288,
+            "requested_bytes:write": 4227072,
+            "logical_bytes:write": 4227072
+          },
+          "physical_service_cycles": {
+            "cu:TSM": 1671168.0,
+            "cu:SIMD": 1174272.0,
+            "cu:CUBE": 524288.0,
+            "cu:SHFL": 65536.0,
+            "cu:SFU": 561152.0
+          },
+          "resident_ctas_per_cu": 1,
+          "register_budget": {
+            "source": "tir_estimate",
+            "requested_bytes": 440896,
+            "charged_bytes": 440896,
+            "capacity_bytes": 524288,
+            "capped": false,
+            "spill_modeled": false
+          },
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          },
+          "templates": 253,
+          "operation_templates": 1173,
+          "cost_sources": [
+            "cost.add.float32.*.0: user_rate_grain1_assumption",
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.div.*.*.0: uncalibrated_div_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.log2.float32.*.0: log2_borrow_exp_assumption",
+            "cost.max.*.*.0: uncalibrated_legacy_fallback",
+            "cost.move.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy"
+          ]
+        },
+        "host": {
+          "load_validate_seconds": 75.63374336296692,
+          "simulate_output_seconds": 0.05172594194300473,
+          "peak_rss_bytes": 81068032,
+          "input_bytes": 28683
+        },
+        "id": "example_mha_inference:0",
+        "tir": "tests/cases/alibaba_tilelang/mha_inference/ir/mha_inference_main.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "flashattn_mha_inference_kernel",
+        "input_sha256": "828e3644e1cd3e322cff95f3b11383e378d5dffd1db7801c73fde50475d292f0",
+        "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "dc3b8ea056c7f8cb557485d4a92def1818dc0d364a703419282c7d4f46658ef1",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "3329f2d8d00c42e55d912dce2a40d426f908749cba40760bc81cb573cc872f9c",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 128,
+          "regions": 32512,
+          "work": {
+            "requested_bytes:read": 37748736,
+            "logical_bytes:read": 37748736,
+            "bytes:TSM": 213909504,
+            "useful_elements": 96370688,
+            "executed_elements": 96370688,
+            "useful_flops": 4347150336,
+            "executed_flops": 4347150336,
+            "fragments": 524288,
+            "requested_bytes:write": 4227072,
+            "logical_bytes:write": 4227072
+          },
+          "physical_service_cycles": {
+            "cu:TSM": 1671168.0,
+            "cu:SIMD": 1174272.0,
+            "cu:CUBE": 524288.0,
+            "cu:SHFL": 65536.0,
+            "cu:SFU": 561152.0
+          },
+          "resident_ctas_per_cu": 1,
+          "register_budget": {
+            "source": "tir_estimate",
+            "requested_bytes": 440896,
+            "charged_bytes": 440896,
+            "capacity_bytes": 524288,
+            "capped": false,
+            "spill_modeled": false
+          },
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          },
+          "templates": 253,
+          "operation_templates": 1173,
+          "cost_sources": [
+            "cost.add.float32.*.0: user_rate_grain1_assumption",
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.div.*.*.0: uncalibrated_div_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.log2.float32.*.0: log2_borrow_exp_assumption",
+            "cost.max.*.*.0: uncalibrated_legacy_fallback",
+            "cost.move.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy"
+          ]
+        },
+        "host": {
+          "load_validate_seconds": 74.63449482503347,
+          "simulate_output_seconds": 0.05690199299715459,
+          "peak_rss_bytes": 81141760,
+          "input_bytes": 28525
+        },
+        "id": "example_mha_inference_generic:0",
+        "tir": "tests/cases/alibaba_tilelang/mha_inference_generic/ir/mha_inference_generic.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "flashattn_mha_inference_kernel_1",
+        "input_sha256": "828e3644e1cd3e322cff95f3b11383e378d5dffd1db7801c73fde50475d292f0",
+        "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "dc3b8ea056c7f8cb557485d4a92def1818dc0d364a703419282c7d4f46658ef1",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "3329f2d8d00c42e55d912dce2a40d426f908749cba40760bc81cb573cc872f9c",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 32,
+          "regions": 672,
+          "work": {
+            "useful_elements": 7520256,
+            "executed_elements": 7520256,
+            "useful_flops": 4247552,
+            "executed_flops": 4247552,
+            "requested_bytes:read": 4227072,
+            "logical_bytes:read": 4227072,
+            "bytes:TSM": 2097152,
+            "requested_bytes:write": 1048576,
+            "logical_bytes:write": 1048576
+          },
+          "physical_service_cycles": {
+            "cu:SIMD": 58464.0,
+            "cu:SFU": 2304.0,
+            "cu:TSM": 16384.0
+          },
+          "resident_ctas_per_cu": 4,
+          "register_budget": {
+            "source": "tir_estimate",
+            "requested_bytes": 129536,
+            "charged_bytes": 129536,
+            "capacity_bytes": 524288,
+            "capped": false,
+            "spill_modeled": false
+          },
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          },
+          "templates": 6,
+          "operation_templates": 225,
+          "cost_sources": [
+            "cost.add.float32.*.0: user_rate_grain1_assumption",
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.log2.float32.*.0: log2_borrow_exp_assumption",
+            "cost.max.*.*.0: uncalibrated_legacy_fallback",
+            "cost.move.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy"
+          ]
+        },
+        "host": {
+          "load_validate_seconds": 6.8520310840103775,
+          "simulate_output_seconds": 0.05371584300883114,
+          "peak_rss_bytes": 39088128,
+          "input_bytes": 28525
+        },
+        "id": "example_mha_inference_generic:1",
+        "tir": "tests/cases/alibaba_tilelang/mha_inference_generic/ir/mha_inference_generic.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "main_kernel",
+        "input_sha256": "51898b8ab66cbcf243e96aea929e67c489bfd6badba0000835276c8311f8da67",
+        "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "dc3b8ea056c7f8cb557485d4a92def1818dc0d364a703419282c7d4f46658ef1",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "3329f2d8d00c42e55d912dce2a40d426f908749cba40760bc81cb573cc872f9c",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 64,
+          "regions": 6464,
+          "templates": 172,
+          "operation_templates": 3415,
+          "work": {
+            "requested_bytes:read": 8389632.0,
+            "logical_bytes:read": 8421376.0,
+            "bytes:TSM": 66060288.0,
+            "useful_elements": 28626944.0,
+            "executed_elements": 28626944.0,
+            "useful_flops": 814469120.0,
+            "executed_flops": 814469120.0,
+            "fragments": 98304.0,
+            "requested_bytes:write": 2097152.0,
+            "logical_bytes:write": 2097152.0
+          },
+          "physical_service_cycles": {
+            "cu:TSM": 516096.0,
+            "cu:SIMD": 463136.0,
+            "cu:CUBE": 98304.0,
+            "cu:SHFL": 6144.0,
+            "cu:SFU": 103424.0
+          },
+          "resident_ctas_per_cu": 1,
+          "register_budget": {
+            "source": "per-domain TIR estimate",
+            "requested_bytes": 1352448,
+            "charged_bytes": 524288,
+            "capacity_bytes": 524288,
+            "capped": true,
+            "spill_modeled": false
+          },
+          "cost_sources": [
+            "cost.add.*.*.0: uncalibrated_legacy_fallback",
+            "cost.add.float32.*.0: user_rate_grain1_assumption",
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.compare.*.*.0: uncalibrated_compare_fallback",
+            "cost.div.*.*.0: uncalibrated_div_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.idiv.*.*.0: uncalibrated_legacy_fallback",
+            "cost.imod.*.*.0: uncalibrated_legacy_fallback",
+            "cost.max.*.*.0: uncalibrated_legacy_fallback",
+            "cost.move.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.select.*.*.0: uncalibrated_legacy_fallback",
+            "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+            "cost.sub.*.*.0: uncalibrated_legacy_fallback",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy"
+          ],
+          "template_variants": 2,
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          }
+        },
+        "host": {
+          "load_validate_seconds": 135.62004729895853,
+          "simulate_output_seconds": 0.03970294306054711,
+          "peak_rss_bytes": 125837312,
+          "input_bytes": 42384
+        },
+        "id": "example_mha_sink_fwd_bhsd:0",
+        "tir": "tests/cases/alibaba_tilelang/mha_sink_fwd_bhsd/ir/mha_sink_fwd_bhsd.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "main_kernel",
+        "input_sha256": "c73c5e6a4fed60287a85667ca17ef1045de85e422728db487e58778b60d8c16e",
+        "inputs_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "d08f56a68206fad2ff44d0a055c78d158754800e8bcc6b9897801c00f4748b83",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "3329f2d8d00c42e55d912dce2a40d426f908749cba40760bc81cb573cc872f9c",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 64,
+          "regions": 8448,
+          "templates": 234,
+          "operation_templates": 3685,
+          "work": {
+            "requested_bytes:read": 8389632.0,
+            "logical_bytes:read": 8421376.0,
+            "bytes:TSM": 66060288.0,
+            "useful_elements": 34166784.0,
+            "executed_elements": 34166784.0,
+            "useful_flops": 814782464.0,
+            "executed_flops": 814782464.0,
+            "fragments": 98304.0,
+            "requested_bytes:write": 2097152.0,
+            "logical_bytes:write": 2097152.0
+          },
+          "physical_service_cycles": {
+            "cu:TSM": 516096.0,
+            "cu:SIMD": 506416.0,
+            "cu:CUBE": 98304.0,
+            "cu:SHFL": 6144.0,
+            "cu:SFU": 103424.0
+          },
+          "resident_ctas_per_cu": 1,
+          "register_budget": {
+            "source": "per-domain TIR estimate",
+            "requested_bytes": 1985536,
+            "charged_bytes": 524288,
+            "capacity_bytes": 524288,
+            "capped": true,
+            "spill_modeled": false
+          },
+          "cost_sources": [
+            "cost.add.*.*.0: uncalibrated_legacy_fallback",
+            "cost.add.float32.*.0: user_rate_grain1_assumption",
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.compare.*.*.0: uncalibrated_compare_fallback",
+            "cost.div.*.*.0: uncalibrated_div_fallback",
+            "cost.exp2.float32.*.0: exp2_equal_exp_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.idiv.*.*.0: uncalibrated_legacy_fallback",
+            "cost.imod.*.*.0: uncalibrated_legacy_fallback",
+            "cost.max.*.*.0: uncalibrated_legacy_fallback",
+            "cost.move.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.select.*.*.0: uncalibrated_legacy_fallback",
+            "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+            "cost.sub.*.*.0: uncalibrated_legacy_fallback",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.float16.float32: user_shape_unmeasured_latency",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy"
+          ],
+          "template_variants": 2,
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          }
+        },
+        "host": {
+          "load_validate_seconds": 116.39038255391642,
+          "simulate_output_seconds": 0.03960494906641543,
+          "peak_rss_bytes": 127172608,
+          "input_bytes": 48040
+        },
+        "id": "example_mha_sink_fwd_bhsd_sliding_window:0",
+        "tir": "tests/cases/alibaba_tilelang/mha_sink_fwd_bhsd_sliding_window/ir/mha_sink_fwd_bhsd_sliding_window.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "mhc_post_tilelang_kernel",
+        "input_sha256": "a34ad0de32e61080934f418cc647b1f6610eaa8c1ec05d9f5b8244c47f418c48",
+        "inputs_sha256": "89df14bf6220bc76a388b552bf62217b0277c07deaae181747769621b19c128b",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "e7151802faf7bac0a63347422cecadf5c10a1151cdc6f194b80bbd38f08b5472",
+          "gtsim_region_model.py": "d08f56a68206fad2ff44d0a055c78d158754800e8bcc6b9897801c00f4748b83",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "f3ae53f98ad015375e252b170427c1388a47eecef85a18e23d8fba73e7e2a827",
+          "gtsim_region_tir.py": "3329f2d8d00c42e55d912dce2a40d426f908749cba40760bc81cb573cc872f9c",
+          "gtsim_region_pipeline.py": "23adc45a10837721a5af7ac9f1cba8f21c3e1619ff26bb54157e4d17754e972a",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 4096,
+          "regions": 909312,
+          "work": {
+            "requested_bytes:read": 106168320,
+            "logical_bytes:read": 146800640,
+            "bytes:TSM": 377487360,
+            "copy_commands": 81920,
+            "useful_elements": 471859200,
+            "executed_elements": 471859200,
+            "useful_flops": 377487360,
+            "executed_flops": 377487360,
+            "requested_bytes:write": 83886080,
+            "logical_bytes:write": 83886080
+          },
+          "physical_service_cycles": {
+            "cu:TSM": 2949120.0,
+            "cu:COPY_COMMAND": 81920.0,
+            "cu:SIMD": 3686400.0
+          },
+          "resident_ctas_per_cu": 7,
+          "register_budget": {
+            "source": "tir_estimate",
+            "requested_bytes": 72704,
+            "charged_bytes": 72704,
+            "capacity_bytes": 524288,
+            "capped": false,
+            "spill_modeled": false
+          },
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          },
+          "templates": 174,
+          "operation_templates": 393,
+          "cost_sources": [
+            "cost.add.float32.*.0: user_rate_grain1_assumption",
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "device.cfg copy command/setup approximation",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy",
+            "explicit async-group completion event"
+          ]
+        },
+        "host": {
+          "load_validate_seconds": 10.400217001093552,
+          "simulate_output_seconds": 0.03863264201208949,
+          "peak_rss_bytes": 48177152,
+          "input_bytes": 11225
+        },
+        "id": "example_mhc_post:0",
+        "tir": "tests/cases/alibaba_tilelang/mhc_post/ir/mhc_post.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "mhc_pre_gemm_sqrsum_tilelang_kernel",
+        "input_sha256": "db964c62a74fdadc285c746339c1389dbfadd092bbceeeb99ae72a1d3a31dcc8",
+        "inputs_sha256": "01240d169193bdf78d486e78d93f3841e679d3bff70fc4979c4e4c54f972ebbe",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "6a9cb2c6e038dbc34a1ed3c277b3e314591e8d6594dd40b22e1f54e7c0c259f7",
+          "gtsim_region_model.py": "092cbcf05292ec88b0219bc3b99fa4c1daf0fb2ed2784da8167ed3194d9c082e",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "58fe6944ff92bd6055a685f6e6b2c091103b7b96ed0f8d8bef2f571dcb93754a",
+          "gtsim_region_tir.py": "5daab120761bc713322359f44fbdcae6e1567bfcd3de7081d13e1579b75df7a6",
+          "gtsim_region_pipeline.py": "463d04264b8bec9ad60af5db056667b6eea03b69bf69a95a97f3e00c0c43d0b7",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 64,
+          "regions": 41408,
+          "work": {
+            "useful_elements": 327335936,
+            "executed_elements": 327335936,
+            "useful_flops": 2281750528,
+            "executed_flops": 2281750528,
+            "requested_bytes:read": 167772160,
+            "logical_bytes:read": 167772160,
+            "bytes:TSM": 603979776,
+            "copy_commands": 196608,
+            "fragments": 524288,
+            "requested_bytes:write": 204800,
+            "logical_bytes:write": 204800
+          },
+          "physical_service_cycles": {
+            "cu:SIMD": 2557056.0,
+            "cu:TSM": 4718592.0,
+            "cu:COPY_COMMAND": 196608.0,
+            "cu:CUBE": 524288.0,
+            "cu:SHFL": 1024.0
+          },
+          "resident_ctas_per_cu": 1,
+          "register_budget": {
+            "source": "tir_estimate",
+            "requested_bytes": 678912,
+            "charged_bytes": 524288,
+            "capacity_bytes": 524288,
+            "capped": true,
+            "spill_modeled": false
+          },
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          },
+          "templates": 647,
+          "operation_templates": 7513,
+          "cost_sources": [
+            "cost.add.*.*.0: uncalibrated_legacy_fallback",
+            "cost.add.float32.*.0: user_rate_grain1_assumption",
+            "cost.cast.bfloat16.custom[tfloat32].0: tf32_conversion_borrow_fp32_assumption",
+            "cost.cast.custom[tfloat32].float32.0: tf32_conversion_borrow_fp32_assumption",
+            "cost.compare.*.*.0: uncalibrated_compare_fallback",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.idiv.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.custom[tfloat32].*.0: tf32_scalar_borrow_fp32_assumption",
+            "cost.select.*.*.0: uncalibrated_legacy_fallback",
+            "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "cube.custom[tfloat32].float32: tf32_borrow_fp32_cube_assumption",
+            "device.cfg copy command/setup approximation",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy",
+            "explicit async-group completion event"
+          ]
+        },
+        "host": {
+          "load_validate_seconds": 826.1437404779717,
+          "simulate_output_seconds": 0.07208721595816314,
+          "peak_rss_bytes": 428195840,
+          "input_bytes": 15110
+        },
+        "id": "example_mhc_pre:0",
+        "tir": "tests/cases/alibaba_tilelang/mhc_pre/ir/mhc_pre_gemm.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      },
+      {
+        "status": "validated",
+        "mode": "region",
+        "kernel": "mhc_pre_big_fuse_tilelang_kernel",
+        "input_sha256": "7c62dc86f48af55acc506e05dbaeae40f7f9763c1681d0cd897763a26b8a8c9e",
+        "inputs_sha256": "01240d169193bdf78d486e78d93f3841e679d3bff70fc4979c4e4c54f972ebbe",
+        "profile_sha256": "8169d90344b52461864c0226b511f0a4d4a17b19d0ec6ba8e1149d60ace33c10",
+        "implementation_sha256": {
+          "gtsim_region.py": "6a9cb2c6e038dbc34a1ed3c277b3e314591e8d6594dd40b22e1f54e7c0c259f7",
+          "gtsim_region_model.py": "092cbcf05292ec88b0219bc3b99fa4c1daf0fb2ed2784da8167ed3194d9c082e",
+          "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+          "gtsim_region_memory.py": "58fe6944ff92bd6055a685f6e6b2c091103b7b96ed0f8d8bef2f571dcb93754a",
+          "gtsim_region_tir.py": "5daab120761bc713322359f44fbdcae6e1567bfcd3de7081d13e1579b75df7a6",
+          "gtsim_region_pipeline.py": "463d04264b8bec9ad60af5db056667b6eea03b69bf69a95a97f3e00c0c43d0b7",
+          "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+          "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+          "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+          "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+          "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+          "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+          "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+          "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+          "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+        },
+        "accounting": {
+          "ctas": 2048,
+          "regions": 825344,
+          "work": {
+            "useful_elements": 130457600,
+            "executed_elements": 130457600,
+            "useful_flops": 74932224,
+            "executed_flops": 74932224,
+            "requested_bytes:read": 67944448,
+            "logical_bytes:read": 69337088,
+            "bytes:TSM": 285769728,
+            "requested_bytes:write": 16941056,
+            "logical_bytes:write": 16941056
+          },
+          "physical_service_cycles": {
+            "cu:SIMD": 1364544.0,
+            "cu:SFU": 17408.0,
+            "cu:TSM": 2232576.0,
+            "cu:SHFL": 86016.0
+          },
+          "resident_ctas_per_cu": 7,
+          "register_budget": {
+            "source": "tir_estimate",
+            "requested_bytes": 72068,
+            "charged_bytes": 72068,
+            "capacity_bytes": 524288,
+            "capped": false,
+            "spill_modeled": false
+          },
+          "dependency_calibrations": {
+            "dependency.cube.bfloat16.float32": "1 10 user_chain10_bf16_pasm_pending",
+            "dependency.cost.fma.float32.*.0": "32 4 user_chain4_fp32_fma_pasm_pending",
+            "dependency.cost.shuffle_xor.float32.*.0": "32 6 verified_bfly_chain6_1300mhz"
+          },
+          "templates": 339,
+          "operation_templates": 446,
+          "cost_sources": [
+            "cost.add.float32.*.0: user_rate_grain1_assumption",
+            "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+            "cost.div.*.*.0: uncalibrated_div_fallback",
+            "cost.exp.float32.*.0: user_exp_rate_grain1_assumption",
+            "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+            "cost.max.*.*.0: uncalibrated_legacy_fallback",
+            "cost.mul.float32.*.0: user_rate_grain1_assumption",
+            "cost.rsqrt.float32.*.0: rsqrt_borrow_exp_assumption",
+            "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+            "cost.sub.float32.*.0: user_rate_grain1_assumption",
+            "cta_barrier_result_latency_cycles; resolved by CLI profile",
+            "device.cfg explicit service; no cache lookup",
+            "effective-byte cache hierarchy"
+          ]
+        },
+        "host": {
+          "load_validate_seconds": 2.0061931628733873,
+          "simulate_output_seconds": 0.044376841047778726,
+          "peak_rss_bytes": 36036608,
+          "input_bytes": 12367
+        },
+        "id": "example_mhc_pre:1",
+        "tir": "tests/cases/alibaba_tilelang/mhc_pre/ir/mhc_pre_fuse.json.gz",
+        "warp_nodes_created": 0,
+        "full_grid": true,
+        "simulated": false
+      }
+    ]
+  },
+  "full_simulation_conformance": {
+    "test": "tests/region_coverage.py",
+    "cases": [
+      "fused_cast",
+      "copy_2d",
+      "deepseek_v41/act_fp8",
+      "deepseek_v41/act_fp4_qdq",
+      "deepseek_v41/gemm_fp8",
+      "deepseek_v41/gemm_fp4",
+      "deepseek_v41/mhc_sinkhorn",
+      "deepseek_v41/mhc_dynamic",
+      "deepseek_v41/sparse_window"
+    ],
+    "fine_builder_disabled_during_tile_run": true,
+    "compared_fields": [
+      "logical_bytes:read",
+      "logical_bytes:write",
+      "logical_bytes:atomic_add",
+      "bytes:TSM",
+      "fragments",
+      "submitted_bytes == completed_bytes"
+    ]
+  },
+  "regression_tests": [
+    {
+      "log": "issue11-acceptance-ctest.log",
+      "sha256": "276ea8d3b20a0f720bfa308db158eadf41255a8bffd5991f8484c3de11bdf925",
+      "ctest_entries_passed": 55
+    },
+    {
+      "log": "issue11-frontier-final.log",
+      "sha256": "1b0d5875438a2d8a41d7b83ef10d4ab46dca64aed56735f82378179355eb5316",
+      "ctest_entries_passed": 4
+    },
+    {
+      "log": "issue11-loop-bound-final.log",
+      "sha256": "bcaed74a29fb988d8a41d8052a61e8aa5560ae15e5164ad1282249fb01ee276c",
+      "ctest_entries_passed": 2
+    },
+    {
+      "log": "issue11-barrier-frontier-final.log",
+      "sha256": "3e45695c25c3d584be0947200477bf80d364e514262b5eaa88ff7755072ebcd2",
+      "ctest_entries_passed": 2
+    }
+  ],
+  "original_barrier_reproduction": {
+    "cycles": 628.0,
+    "tsm_bytes": 8192,
+    "input_sha256": "5153bab33210ccfc767021bbc3a3f38af8c71ba7c5d000f8f3a7e2c490bccec4",
+    "implementation_sha256": {
+      "gtsim_region.py": "6a9cb2c6e038dbc34a1ed3c277b3e314591e8d6594dd40b22e1f54e7c0c259f7",
+      "gtsim_region_model.py": "092cbcf05292ec88b0219bc3b99fa4c1daf0fb2ed2784da8167ed3194d9c082e",
+      "gtsim_region_runtime.py": "6d786b8988b032db8238861781c16fc7d3f840aaae8fa62b4ba00b6ad46b3fe5",
+      "gtsim_region_memory.py": "58fe6944ff92bd6055a685f6e6b2c091103b7b96ed0f8d8bef2f571dcb93754a",
+      "gtsim_region_tir.py": "5daab120761bc713322359f44fbdcae6e1567bfcd3de7081d13e1579b75df7a6",
+      "gtsim_region_pipeline.py": "463d04264b8bec9ad60af5db056667b6eea03b69bf69a95a97f3e00c0c43d0b7",
+      "gtsim_region_family.py": "1d3942edfa1b27d42292eeecb8d9c072a6696db47db5d5f4f0e6250060f51d4e",
+      "gtsim_region_events.py": "699e11d31ef45620d6c121897453523e788ee01ebf4137054c8a8f3463ebe900",
+      "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+      "gtsim_region_admission.py": "d1e438edb94223055afbdfc189bc97fb877a6a5c3030bd99af78e62c9b210f99",
+      "gtsim_tilelang.py": "77b3422bf38354f5b75a22c7529630aca7679b17480d31e1f499cadfa5375889",
+      "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+      "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+      "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+      "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b"
+    }
+  },
+  "installed_family_replay": {
+    "ctas": 3,
+    "cycles": 896.9818472222223,
+    "same_work_and_memory_stats": true,
+    "input_sha256": "223e27cc301a1ff55a51a3a1f8ff9e75fb0fefb4375f0a9b78da43a750f838cd"
+  },
+  "notes": [
+    "Official archive coverage is whole-grid construction/semantic validation, not full simulation.",
+    "Records retain CLI-reported on-disk hashes; audits ran during incremental fixes, not isolated snapshots.",
+    "Final affected regression groups were rerun after later changes; logs are external local evidence.",
+    "Archived fine failures are outside this passed-only denominator, not counted as tile successes.",
+    "No fresh 4096-cubed full simulation, hardware accuracy claim, or isolated speed benchmark.",
+    "Bounded nonuniform control expansion and conservative synchronization are reported by the model."
+  ]
+}

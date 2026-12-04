@@ -69,7 +69,7 @@
 
 ## 4. CE L2、全片 LLC、显存与时钟
 
-在途限制采用 `cache_inflight_requests`、`local_cache_inflight_requests`、`kvd_inflight_requests`，分别作用于全卡 LLC、每 CE L2、每 KVD 实例。默认各 1,024 项，包含入口排队、等待回填或写回执、等待完成延迟的普通请求，收到本级完成事件后释放。入口队列深度另由既有 `*_queue_depth` 限制。
+在途限制采用 `cache_inflight_requests`、`local_cache_inflight_requests`、`kvd_inflight_requests`，分别作用于全卡 LLC、每 CE L2、每 KVD 实例。当前默认是 ISSUE 11 的临时放宽场景：三个 inflight 和三个 queue depth 均为 1,000,000，标记 `memory_concurrency_policy=relaxed`，不是实测 outstanding 容量。原生细粒度模式包含入口排队、等待回填/写回执及完成延迟，收到本级完成事件后释放；区域模式仅在实际访问的层级预约。有限容量对照须同时设置 inflight 与 queue depth，报告生效最小值。详见 [ISSUE 11 §14](issue/011-tile-region-roofline-model.md#14-复审修复记录2026-12-01)。
 
 对应的 `cache_writeback_bytes`、`local_cache_writeback_bytes`、`kvd_writeback_bytes` 默认各 262,144 B，表示各实例尚未得到下层完成回执的脏数据总量。LLC 的回执来自 HBM。这些容量均为未校准假设，可用 65,536、262,144、1,048,576 B 扫描敏感性。超过预算的单次脏数据按有效范围分段交付，源缓存保留该项直到分段完成。排队与在途回写共用此预算。
 
@@ -82,13 +82,13 @@
 | 编号 | 层级与配置键 | 当前取值与依据 | 如何校验 |
 | --- | --- | --- | --- |
 | KVD-01 | `cus_per_kvd`、`kvd_bytes` | 默认每 CU 一份 64 KiB 的 KVD，容量和分组均为实验假设。实例跨 block 保留缓存状态，共享组限于同一 CE。设 `cus_per_kvd=0` 可对照关闭。 | 固定只读地址，确认 warp 放置后，对比同 CU 跨 WE 与同 CE 跨 CU 的复读；用 ACU 的 KVD 命中与下行 L2 字节区分两级复用。[ISSUE 6](issue/006-ppu15-roofline-transfer-bytes.md#kvd-lru) |
-| KVD-02 | `kvd_bytes_per_cycle`、`kvd_write_bytes_per_cycle`、`kvd_latency_cycles`、`kvd_queue_depth` | 每实例总预算和写上限均为 128 B/核心周期，访问延迟 8 周期，队列 128 项，均待校准。普通全局读分配，store 写穿且仅刷新热行。AIU 从 CE L2 进入。 | 分别测 KVD 热读、冷热 store 和 AIU 的请求计数。跨 CU 一致性、KVD 与 TSM 的容量联动待测。 |
+| KVD-02 | `kvd_bytes_per_cycle`、`kvd_write_bytes_per_cycle`、`kvd_latency_cycles`、`kvd_queue_depth` | 每实例总预算和写上限均为 128 B/核心周期，访问延迟 8 周期；队列暂放宽为 1,000,000 项，仍待校准。普通全局读分配，store 写穿且仅刷新热行。AIU 从 CE L2 进入。 | 分别测 KVD 热读、冷热 store 和 AIU 的请求计数。跨 CU 一致性、KVD 与 TSM 的容量联动待测。 |
 | L2-01 | `local_cache_bytes`、`local_cache_latency_cycles` | 将估计的容量解释为每 CE 1.5 MiB，命中 30 周期为假设 | 单 CE 扫依赖访问工作集，再跨 CE 测相同地址 |
-| L2-02 | `local_cache_bytes_per_cycle`、`local_cache_write_bytes_per_cycle`、`local_cache_queue_depth` | 由 BM 的 L2 面向 L1 的向量流量反推，每 CE 单向读约 1024 B/周期、单向写约 256 B/周期。模型使用 1024 B/周期总预算，写上限 256 B/周期。128 个队列项和混合仲裁均为假设。 | 同 CE 多 CU 扫读写比例，对比实测和模型的并发读写吞吐。[计数器与数据来源](issue/005-ppu15-public-performance-parameters.md#bw-20261126) |
+| L2-02 | `local_cache_bytes_per_cycle`、`local_cache_write_bytes_per_cycle`、`local_cache_queue_depth` | 由 BM 的 L2 面向 L1 的向量流量反推，每 CE 单向读约 1024 B/周期、单向写约 256 B/周期。模型使用 1024 B/周期总预算，写上限 256 B/周期。队列暂放宽为 1,000,000 项；容量和混合仲裁仍为假设。 | 同 CE 多 CU 扫读写比例，对比实测和模型的并发读写吞吐。[计数器与数据来源](issue/005-ppu15-public-performance-parameters.md#bw-20261126) |
 | L2-04 | `local_cache_fabric_read_bytes_per_cycle` | 每 CE 用独立的 256 B/核心周期预算接收 LLC 返回的填充数据。同一 CE 的在途重叠范围只扣一次返回带宽。旧配置省略此键时沿用无独立限制的模式。 | 固定下行字节数，对照同 CE 与跨 CE 的访问。fabric 写预算和混合仲裁待测。[接口速率](issue/005-ppu15-public-performance-parameters.md#bw-20261126) |
 | L2-03 | `local_cache_write_miss` | `write_through`。CE L2 按有效字节把 store 交到 LLC，冷写无需分配本地缓存行。store 等待下层接收及两级缓存延迟。 | 对比冷写、热写、先读后写与 CE → LLC 的写计数 |
 | LLC-01 | `device_cache_bytes`、`device_cache_latency_cycles` | 全片 32 MiB、命中 100 周期，假设。架构图两侧 LLC 合为一个共享资源，Fabric、分片哈希及逐跳延迟待建模 | 选超过 CE L2 的工作集，改变地址分布及跨 CE 的访问组合 |
-| LLC-02 | `device_cache_bytes_per_cycle`、`device_cache_write_bytes_per_cycle`、`cache_queue_depth` | 全卡 LLC fabric 的单向读和单向写在 1.3 GHz 时各约 2.66 TB/s。模型配置总预算和写上限均为 2048 B/周期。混合流量共用该预算和 1024 个队列项仍为假设。 | 扫并发读写比例，核对 LLC fabric 流量、利用率及等待。[计数器与数据来源](issue/005-ppu15-public-performance-parameters.md#bw-20261126) |
+| LLC-02 | `device_cache_bytes_per_cycle`、`device_cache_write_bytes_per_cycle`、`cache_queue_depth` | 全卡 LLC fabric 的单向读和单向写在 1.3 GHz 时各约 2.66 TB/s。模型配置总预算和写上限均为 2048 B/周期。混合流量共用该预算；队列暂放宽为 1,000,000 项，其容量仍待实测。 | 扫并发读写比例，核对 LLC fabric 流量、利用率及等待。[计数器与数据来源](issue/005-ppu15-public-performance-parameters.md#bw-20261126) |
 | LLC-03 | `device_cache_write_miss` | `allocate_written_bytes`。LLC 分别记录有效范围与已写范围，读取未覆盖的数据时只填充缺失范围。驱逐时仅写回脏字节。 | 扫连续覆盖、稀疏写、写后读与容量驱逐，分别对账 kernel 窗口写入和 HBM 回写 |
 | MEM-01 | `cache_line_bytes` | KVD、CE L2 和 LLC 共用 128 B 的索引和容量分组。各级端口按经过的有效字节计服务时间，部分未命中仅向下层请求缺失范围。物理事务粒度待核。 | 扫偏移、步长、小块尺寸和发起 warp 数，对比逻辑字节与各层请求字节 |
 | MEM-02 | `dram_size_bytes` 或 `dram_size_gib`、`dram_bandwidth_gbps` | M890P 运行时容量 154,618,822,656 B（144 GiB），模型读写共享 3,200 GB/s 整卡预算。 | 分别测超 LLC 连续读、写和混合的持续带宽。[原始报告与内网对照](issue/005-ppu15-public-performance-parameters.md#mem-20261126) |
