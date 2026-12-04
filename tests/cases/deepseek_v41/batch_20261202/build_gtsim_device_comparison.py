@@ -24,6 +24,7 @@ function render(){
  <td class="num value">${predicted(c,'ppu17_us',DATA.viewer17)}</td>
  <td class="num value" title="${esc(c.optimization17_mode||'')}">${c.ppu17_optimized_us==null?'—':`${fmt(c.ppu17_optimized_us)}<div class="small muted">较原 1.7 −${c.optimization17_reduction_pct.toFixed(2)}%</div>`}</td>
  <td class="num">${c.speedup==null?'—':`${c.speedup.toFixed(3)}×<div class="small muted">耗时 −${c.time_reduction_pct.toFixed(2)}%</div>`}</td>
+ <td class="num value">${c.a6_optimized_us==null?'—':c.a6_optimized_us.toFixed(4)}</td>
  <td><span class="badge ${c.hardware?.status==='failed'?'warn':''}">${c.hardware?.status==='failed'?'失败':c.hardware?'通过':'待提供'}</span><div class="small muted">${c.ppu15_us==null?'无仿真结果':'两版仿真已完成'}</div></td></tr>`).join('');
 }
 $('group').onchange=render;$('backend').onchange=render;$('search').oninput=render;render();
@@ -98,6 +99,14 @@ def build(base, target, output, hardware_path=None, optimization_path=None):
         row.update(ppu17_optimized_us=None,optimization17_reduction_pct=None,optimization17_mode=None)
     optimization_path=optimization_path or output.parent/'DeepSeek-V4.1-PPU17-tile-optimization.json'
     optimization=attach_optimization(rows,optimization_path)
+    a6_path=output.parent/'DeepSeek-V4.1-A6-optimized.json'
+    if a6_path.exists():
+        a6=json.loads(a6_path.read_text(encoding='utf-8'))
+        if set(a6)!=names or any(not math.isfinite(v) or v<=0 for v in a6.values()):
+            raise ValueError('invalid A6 optimized timings')
+        for row in rows:
+            if row['backend']=='tilelang':
+                row['a6_optimized_us']=a6[row['name']]
     data=dict(cases=rows,viewer15=first['viewer'],viewer17=second['viewer'],
               device_label='PPU 1.5 / PPU 1.7',
               evidence_name=base.name+' 和 '+target.name,
@@ -112,7 +121,7 @@ def build(base, target, output, hardware_path=None, optimization_path=None):
         data['intro_note']=f"{len(rows)} 个用例 · 49 个 TileLang · PPU 1.5 内网实测：{passed} 通过、{failed} 失败"
         data['scenario_note']+=' 实测按用例名与后端关联；原始计时协议及编译日志未随汇总表提供。'
     body='''<div class="card"><div class="toolbar"><select id="group"><option value="">全部分类</option></select><select id="backend"><option value="">全部后端</option><option value="tilelang">TileLang</option><option value="pytorch_model">PyTorch</option></select><input id="search" placeholder="筛选用例 / Shape"><span>显示 <b id="count">0</b> 个用例</span><a class="right" href="'''+data['viewer15']+'''">1.5 流水 ↗</a><a href="'''+data['viewer17']+'''">1.7 流水 ↗</a></div>
-<div class="tablewrap"><table><thead><tr><th>用例 / Shape</th><th>后端</th><th class="num">1.5 热态 / µs</th><th class="num">1.5 冷态 / µs</th><th class="num">1.5 预测 / µs</th><th class="num">1.5 热态误差</th><th class="num">1.5 冷态误差</th><th class="num">1.7 预测 / µs</th><th class="num">1.7 优化后 / µs</th><th class="num">1.7 预测提升</th><th>实测状态</th></tr></thead><tbody id="body"></tbody></table></div></div>
+<div class="tablewrap"><table><thead><tr><th>用例 / Shape</th><th>后端</th><th class="num">1.5 热态 / µs</th><th class="num">1.5 冷态 / µs</th><th class="num">1.5 预测 / µs</th><th class="num">1.5 热态误差</th><th class="num">1.5 冷态误差</th><th class="num">1.7 预测 / µs</th><th class="num">1.7 优化后 / µs</th><th class="num">1.7 预测提升</th><th class="num">A6寻优 / µs</th><th>实测状态</th></tr></thead><tbody id="body"></tbody></table></div></div>
 <p class="intro small">时间单位均为 µs。热态、冷态分别保留原始中位数；冷态比热态快的个别结果也按原表保留。误差 = (PPU 1.5 预测 / 对应实测 − 1) × 100%，负值表示预测偏快。<br>PPU 1.7 加速比 = T15/T17；耗时降低 = (1 − T17/T15) × 100%。新增优化列中的降幅相对原始 PPU 1.7 预测计算；原有“1.7 预测提升”仍比较原始 1.7 与 1.5。优化结果见 <a href="DeepSeek-V4.1-PPU17-tile-optimization.json">优化记录</a>。PPU 1.7 暂无实卡测量。PyTorch 用例仅展示实测，不填入其他实现的仿真值。失败项无耗时、无误差；通过不代表已逐项核验编译产物。<br>数据来源：用户于 2026-12-03 提供的内网实测汇总，见 <a href="DeepSeek-V4.1-PPU15-hardware.json">原始数值与来源记录</a>。流水图仍为 GTSim 生成。</p>'''
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(html_page('DeepSeek V4.1 · PPU 1.5 / 1.7 算子耗时对照',body,data,SCRIPT),encoding='utf-8',newline='\n')
