@@ -1,0 +1,143 @@
+{
+  "expected": 23,
+  "results": [
+    {
+      "case": "attn_prefill_b1_s128_l128_r0",
+      "microseconds": 65.88863779643681,
+      "mode": "baseline",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r0",
+      "microseconds": 60.13744817872544,
+      "mode": "heads32",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r0",
+      "microseconds": 65.88863779643681,
+      "mode": "both",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r0",
+      "microseconds": 64.82236409057091,
+      "mode": "async",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r0",
+      "microseconds": 65.72817159644818,
+      "mode": "prior_best",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_decode_b8_s1_l8192_r1",
+      "microseconds": 44.22358861811534,
+      "mode": "async",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_decode_b8_s1_l8192_r1",
+      "microseconds": 44.324516015466074,
+      "mode": "baseline",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r2",
+      "microseconds": 80.29992144189313,
+      "mode": "baseline",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_decode_b8_s1_l8192_r2",
+      "microseconds": 44.324516015466074,
+      "mode": "both",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_decode_b8_s1_l8192_r2",
+      "microseconds": 44.22358861811534,
+      "mode": "async",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r2",
+      "microseconds": 75.07067717761507,
+      "mode": "heads32",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_decode_b8_s1_l8192_r2",
+      "microseconds": 44.324516015466074,
+      "mode": "baseline",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_decode_b8_s1_l8192_r1",
+      "microseconds": 44.324516015466074,
+      "mode": "both",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r2",
+      "microseconds": 79.43081358535976,
+      "mode": "async",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r2",
+      "microseconds": 80.29992144189313,
+      "mode": "both",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_decode_b8_s1_l8192_r2",
+      "microseconds": 33.71906488026799,
+      "mode": "heads32",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_decode_b8_s1_l8192_r1",
+      "microseconds": 33.71906488026799,
+      "mode": "heads32",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r2",
+      "microseconds": 79.52351446486526,
+      "mode": "prior_best",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r1",
+      "microseconds": 93.53988504877832,
+      "mode": "baseline",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r1",
+      "microseconds": 91.897364820131,
+      "mode": "heads32",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r1",
+      "microseconds": 93.53988504877832,
+      "mode": "both",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r1",
+      "microseconds": 92.70504546395284,
+      "mode": "async",
+      "status": "replayed"
+    },
+    {
+      "case": "attn_prefill_b1_s128_l128_r1",
+      "microseconds": 92.11656432239265,
+      "mode": "prior_best",
+      "status": "replayed"
+    }
+  ]
+}

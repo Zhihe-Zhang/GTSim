@@ -1,0 +1,55 @@
+{
+  "commit": "6ab7e54",
+  "baseline": "f5a83ea",
+  "ctest_passed": 64,
+  "aggregation_differential_cases": 48,
+  "scope": "mHC pre-GEMM complete single CTA",
+  "old": {
+    "extract_seconds": 174.4401200050488,
+    "validate_seconds": 2.4966662519145757,
+    "simulate_seconds": 70.90130049688742,
+    "total_seconds": 247.8380867538508
+  },
+  "new": {
+    "extract_seconds": 15.647354647051543,
+    "validate_seconds": 1.140760756097734,
+    "simulate_seconds": 0.6506019299849868,
+    "total_seconds": 17.438717333134264
+  },
+  "prediction_cycles": [
+    51906.16800000007,
+    51906.16800000007
+  ],
+  "identical_work": true,
+  "identical_memory_stats": true,
+  "identical_physical_service": true,
+  "findings": [
+    {
+      "priority": 1,
+      "file": "scripts/gtsim_region_tile.py",
+      "line": 1031,
+      "kind": "missing predicate producer dependency",
+      "reproduction": "repro_thread_condition.py",
+      "detail": "An explicitly bound per-thread tensor condition chooses the host-known branch but does not attach the condition producer to child controls; r1 ready=0, complete=142.125 before predicate load r0 complete=438.14940625."
+    },
+    {
+      "priority": 2,
+      "file": "scripts/gtsim_region_tile.py",
+      "line": 538,
+      "kind": "logical/thread-domain validation bypass through Bind",
+      "reproduction": "repro_mixed_domain.py",
+      "detail": "Equivalent inline access rejects ambiguous logical/thread participant mapping; introducing a Bind accepts and samples thread zero, reporting only 12 read bytes."
+    }
+  ],
+  "evidence_scope": "Front-end counterexamples modify archived semantic IR and preserve the existing bundle origin structure. They are not newly compiler-exported production kernels; no claim that current official cases trigger these findings.",
+  "new_full_launch": {
+    "extract_seconds": 31.7011240941938,
+    "validate_seconds": 1.346918310970068,
+    "simulate_seconds": 35.949238697998226,
+    "total_seconds": 68.9972811031621,
+    "ctas": 64,
+    "regions": 30976,
+    "cycles": 123777.4100110406,
+    "microseconds": 95.21339231618508
+  }
+}

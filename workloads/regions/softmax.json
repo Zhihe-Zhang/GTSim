@@ -1,0 +1,49 @@
+{
+  "schema": "gtsim.region.v1", "arch": "ppu15", "memory_model": "explicit-service",
+  "provenance": "ISSUE 11 synthetic eight-row stable softmax; explicit register-resident input, not an exported TileLang kernel",
+  "assumptions": ["Rows advance independently; no CTA barrier in this explicit schedule", "Reduction is a 32-lane butterfly per row, with sequential local partial accumulation", "Divisor uses the profile's uncalibrated div cost; input and exponential intermediate stay in registers"],
+  "grid": [1, 1, 1], "lanes": 8,
+  "cta": {"warps": 8, "register_bytes": 131072, "tsm_bytes": 0, "source": "sum of explicit simultaneously live row allocations; conservative"},
+  "allocations": {"row": {"storage": "register", "bytes": 16384, "slots": 1, "lane_stride": 16384}},
+  "views": {
+    "x": {"allocation": "row", "offset": 0, "shape": [1024], "dtype": "float32"},
+    "e": {"allocation": "row", "offset": 4096, "shape": [1024], "dtype": "float32"},
+    "y": {"allocation": "row", "offset": 8192, "shape": [1024], "dtype": "float32"},
+    "max": {"allocation": "row", "offset": 12288, "shape": [1], "dtype": "float32"},
+    "sum": {"allocation": "row", "offset": 12292, "shape": [1], "dtype": "float32"}
+  },
+  "templates": [
+    {"id": "local_max", "view": "x", "chunks": 31, "execution": "stream", "recurrence": "first_result",
+     "evidence": "31 local max updates combine 32 values in each of 32 lanes; no fabricated load",
+     "operations": [{"id": "max", "kind": "vector", "op": "max", "dtype": "float32", "elements": 32}]},
+    {"id": "final_max", "view": "max", "chunks": 5, "execution": "stream", "recurrence": "first_result",
+     "evidence": "dependent exchange plus max; recurrence prevents optimistic peak reduction",
+     "operations": [
+       {"id": "exchange", "kind": "vector", "op": "shuffle_xor", "dtype": "float32", "elements": 32},
+       {"id": "max", "kind": "vector", "op": "max", "dtype": "float32", "elements": 32, "depends": ["exchange"]}]},
+    {"id": "exp", "view": "e", "chunks": 32, "execution": "stream",
+     "evidence": "row max is final at entry; subtract/exp chunks pipeline, exponential intermediate remains in registers",
+     "operations": [
+       {"id": "sub", "kind": "vector", "op": "sub", "dtype": "float32", "elements": 32},
+       {"id": "exp", "kind": "vector", "op": "exp", "dtype": "float32", "elements": 32, "depends": ["sub"]}]},
+    {"id": "local_sum", "view": "e", "chunks": 31, "execution": "stream", "recurrence": "first_result",
+     "evidence": "conservative separate local sum region; exp/sum fusion not asserted",
+     "operations": [{"id": "sum", "kind": "vector", "op": "add", "dtype": "float32", "elements": 32}]},
+    {"id": "final_sum", "view": "sum", "chunks": 5, "execution": "stream", "recurrence": "first_result",
+     "evidence": "dependent exchange plus add; final value consumed by normalization",
+     "operations": [
+       {"id": "exchange", "kind": "vector", "op": "shuffle_xor", "dtype": "float32", "elements": 32},
+       {"id": "sum", "kind": "vector", "op": "add", "dtype": "float32", "elements": 32, "depends": ["exchange"]}]},
+    {"id": "normalize", "view": "y", "chunks": 32, "execution": "stream",
+     "evidence": "each chunk divides by the final sum; output remains in registers",
+     "operations": [{"id": "div", "kind": "vector", "op": "div", "dtype": "float32", "elements": 32}]}
+  ],
+  "phases": [{"id": "rows", "iterations": 1, "window": 1, "boundary_reason": "kernel entry/exit; no cross-row barrier", "regions": [
+    {"id": "a", "template": "local_max", "reads": ["x"], "writes": ["max"], "depends": []},
+    {"id": "b", "template": "final_max", "reads": ["max"], "writes": ["max"], "depends": [{"region": "a", "distance": 0, "lanes": "same", "view": "max", "event": "complete", "reason": "lane partial max ready"}]},
+    {"id": "c", "template": "exp", "reads": ["x", "max"], "writes": ["e"], "depends": [{"region": "b", "distance": 0, "lanes": "same", "view": "max", "event": "complete", "reason": "row final max"}]},
+    {"id": "d", "template": "local_sum", "reads": ["e"], "writes": ["sum"], "depends": [{"region": "c", "distance": 0, "lanes": "same", "view": "e", "event": "complete", "reason": "conservative complete exp boundary"}]},
+    {"id": "e", "template": "final_sum", "reads": ["sum"], "writes": ["sum"], "depends": [{"region": "d", "distance": 0, "lanes": "same", "view": "sum", "event": "complete", "reason": "partial sum"}]},
+    {"id": "f", "template": "normalize", "reads": ["e", "sum"], "writes": ["y"], "depends": [{"region": "e", "distance": 0, "lanes": "same", "view": "sum", "event": "complete", "reason": "row final sum"}]}
+  ]}]
+}

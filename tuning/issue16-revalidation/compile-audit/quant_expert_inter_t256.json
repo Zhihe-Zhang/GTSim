@@ -1,0 +1,60 @@
+{
+  "name": "quant_expert_inter_t256",
+  "status": "complete",
+  "variants": [
+    {
+      "accounting": {
+        "cost_sources": [
+          "cost.abs.*.*.0: uncalibrated_legacy_fallback",
+          "cost.add.*.*.0: uncalibrated_legacy_fallback",
+          "cost.bitwise.*.*.0: uncalibrated_legacy_fallback",
+          "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+          "cost.compare.*.*.0: uncalibrated_compare_fallback",
+          "cost.div.*.*.0: uncalibrated_div_fallback",
+          "cost.max.*.*.0: uncalibrated_legacy_fallback",
+          "cost.min.*.*.0: uncalibrated_legacy_fallback",
+          "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+          "cost.select.*.*.0: uncalibrated_legacy_fallback",
+          "cost.shift.*.*.0: uncalibrated_legacy_fallback",
+          "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+          "cost.sub.*.*.0: uncalibrated_legacy_fallback",
+          "device.cfg explicit service; no cache lookup",
+          "effective-byte cache hierarchy"
+        ],
+        "ctas": 576,
+        "dependency_calibrations": {},
+        "operation_templates": 131,
+        "physical_service_cycles": {
+          "cu:SHFL": 4608.0,
+          "cu:SIMD": 181581.24137931035,
+          "cu:TSM": 27648.0
+        },
+        "regions": 6912,
+        "register_budget": {
+          "capacity_bytes": 524288,
+          "capped": false,
+          "charged_bytes": 5120,
+          "requested_bytes": 5120,
+          "source": "tir_estimate",
+          "spill_modeled": false
+        },
+        "resident_ctas_per_cu": 102,
+        "templates": 12,
+        "work": {
+          "bytes:TSM": 3538944,
+          "executed_elements": 5124096,
+          "executed_flops": 626688,
+          "logical_bytes:read": 1179648,
+          "logical_bytes:write": 608256,
+          "requested_bytes:read": 1179648,
+          "requested_bytes:write": 608256,
+          "useful_elements": 5124096,
+          "useful_flops": 626688
+        }
+      },
+      "bundle_sha256": "809b686d80bc46508feb30d1b838bd71efd426e3dbde0fc0e6e08e5e0c83d1ec",
+      "mode": "baseline",
+      "status": "passed"
+    }
+  ]
+}

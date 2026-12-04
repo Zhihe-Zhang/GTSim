@@ -20,6 +20,8 @@ add_library(gtsim_core STATIC
   src/gpu.cpp
   src/simulator.cpp)
 target_include_directories(gtsim_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+add_library(gtsim_region_cache SHARED src/region_cache.cpp)
+set_target_properties(gtsim_region_cache PROPERTIES PREFIX "")
 
 file(RELATIVE_PATH GTSIM_DATA_FROM_BIN "${CMAKE_INSTALL_FULL_BINDIR}"
      "${CMAKE_INSTALL_FULL_DATADIR}/gtsim/configs")
@@ -66,6 +68,34 @@ if(BUILD_TESTING)
   add_test(NAME fa3_smoke COMMAND gtsim_fa3 1 1 1 128 128)
   find_package(Python3 COMPONENTS Interpreter)
   if(Python3_Interpreter_FOUND)
+    add_test(NAME tile_microarchitecture_basic
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_basic.py $<TARGET_FILE:gtsim_region_cache>)
+    add_test(NAME tile_region_model
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_model.py)
+    add_test(NAME tile_region_aggregate
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_aggregate.py)
+    add_test(NAME tile_region_samples
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_samples.py)
+    add_test(NAME tile_region_domains
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_domains.py)
+    add_test(NAME tile_region_memory
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_memory.py $<TARGET_FILE:gtsim_region_cache>)
+    add_test(NAME tile_region_tir
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_tir.py $<TARGET_FILE:gtsim_ir> $<TARGET_FILE:gtsim_region_cache>)
+    add_test(NAME tile_region_coverage
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_coverage.py)
+    add_test(NAME tile_region_bundle
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_bundle.py)
+    add_test(NAME tile_region_bundle_coverage
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_bundle_coverage.py)
+    add_test(NAME tile_region_frontier
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_frontier.py)
+    add_test(NAME tile_region_semantics
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_semantics.py)
+    add_test(NAME tile_region_state_effects
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_state_effects.py)
+    add_test(NAME tile_region_loop_state
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/region_loop_state.py)
     add_test(NAME tilelang_cta_templates
       COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/cta_templates.py $<TARGET_FILE:gtsim_ir>)
     add_test(NAME memory_retry_fidelity
@@ -115,5 +145,18 @@ install(TARGETS gtsim_core gtsim_gemm gtsim_fa3 gtsim_ir
 install(DIRECTORY configs/ DESTINATION ${CMAKE_INSTALL_DATADIR}/gtsim/configs
   FILES_MATCHING PATTERN "device.cfg")
 install(DIRECTORY include/ DESTINATION include/gtsim)
-install(PROGRAMS scripts/gtsim_tilelang.py scripts/gtsim_launches.py scripts/gtsim_replay.py DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES scripts/gtsim_ranges.py scripts/gtsim_scalar.py scripts/gtsim_cache.py scripts/gtsim_perf.py scripts/gtsim_templates.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(PROGRAMS scripts/gtsim_tilelang.py scripts/gtsim_launches.py scripts/gtsim_replay.py scripts/gtsim_region.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES scripts/gtsim_ranges.py scripts/gtsim_scalar.py scripts/gtsim_cache.py scripts/gtsim_perf.py scripts/gtsim_templates.py scripts/gtsim_region_model.py scripts/gtsim_region_runtime.py scripts/gtsim_region_memory.py scripts/gtsim_region_tir.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES scripts/gtsim_region_events.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES scripts/gtsim_region_frontier.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES scripts/gtsim_region_parameters.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES scripts/gtsim_region_tile.py scripts/gtsim_tile_bundle.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(PROGRAMS scripts/gtsim_tile_export.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES scripts/gtsim_region_pipeline.py scripts/gtsim_region_family.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(PROGRAMS scripts/gtsim_region_audit.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(PROGRAMS scripts/gtsim_region_report.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES scripts/gtsim_region_native.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES scripts/gtsim_region_aggregate.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES scripts/gtsim_region_samples.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES scripts/gtsim_region_admission.py DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS gtsim_region_cache LIBRARY DESTINATION ${CMAKE_INSTALL_BINDIR} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

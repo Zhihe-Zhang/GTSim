@@ -1,0 +1,686 @@
+{
+  "act_fp8": {
+    "source": "repo:tests/cases/deepseek_v41/act_fp8/source/kernel.py",
+    "factory": "act_quant_kernel",
+    "args": [
+      128,
+      32
+    ],
+    "kwargs": {
+      "scale_dtype": "float8_e8m0fnu",
+      "round_scale": true
+    },
+    "bindings": {
+      "M": 32
+    },
+    "binding_api": "symbolic",
+    "simulation": "full launch"
+  },
+  "act_fp8_qdq": {
+    "source": "repo:tests/cases/deepseek_v41/act_fp8_qdq/source/kernel.py",
+    "factory": "act_quant_kernel",
+    "args": [
+      128,
+      32
+    ],
+    "kwargs": {
+      "scale_dtype": "float8_e8m0fnu",
+      "round_scale": true,
+      "inplace": true
+    },
+    "bindings": {
+      "M": 32
+    },
+    "binding_api": "symbolic",
+    "simulation": "full launch"
+  },
+  "act_fp8_hidden": {
+    "source": "repo:tests/cases/deepseek_v41/act_fp8_hidden/source/kernel.py",
+    "factory": "act_quant_kernel",
+    "args": [
+      5120,
+      32
+    ],
+    "kwargs": {
+      "scale_dtype": "float8_e8m0fnu",
+      "round_scale": true
+    },
+    "bindings": {
+      "M": 32
+    },
+    "binding_api": "symbolic",
+    "simulation": "full launch"
+  },
+  "act_fp4_qdq": {
+    "source": "repo:tests/cases/deepseek_v41/act_fp4_qdq/source/kernel.py",
+    "factory": "fp4_quant_kernel",
+    "args": [
+      128,
+      32
+    ],
+    "kwargs": {
+      "scale_dtype": "float8_e8m0fnu",
+      "inplace": true
+    },
+    "bindings": {
+      "M": 32
+    },
+    "binding_api": "symbolic",
+    "simulation": "full launch"
+  },
+  "act_fp4_latent_qdq": {
+    "source": "repo:tests/cases/deepseek_v41/act_fp4_latent_qdq/source/kernel.py",
+    "factory": "fp4_quant_kernel",
+    "args": [
+      128,
+      16
+    ],
+    "kwargs": {
+      "scale_dtype": "float8_e4m3",
+      "inplace": true
+    },
+    "bindings": {
+      "M": 32
+    },
+    "binding_api": "symbolic",
+    "simulation": "full launch"
+  },
+  "gemm_fp8": {
+    "source": "repo:tests/cases/deepseek_v41/gemm_fp8/source/kernel.py",
+    "factory": "fp8_gemm_kernel",
+    "args": [
+      128,
+      128,
+      32
+    ],
+    "kwargs": {
+      "scale_dtype": "float8_e8m0fnu"
+    },
+    "bindings": {
+      "M": 32
+    },
+    "binding_api": "symbolic",
+    "simulation": "full launch"
+  },
+  "gemm_fp4": {
+    "source": "repo:tests/cases/deepseek_v41/gemm_fp4/source/kernel.py",
+    "factory": "fp4_gemm_kernel",
+    "args": [
+      128,
+      128,
+      32
+    ],
+    "kwargs": {
+      "scale_dtype": "float8_e8m0fnu"
+    },
+    "bindings": {
+      "M": 32
+    },
+    "binding_api": "symbolic",
+    "simulation": "full launch"
+  },
+  "gemm_fp4_expert": {
+    "source": "repo:tests/cases/deepseek_v41/gemm_fp4_expert/source/kernel.py",
+    "factory": "fp4_gemm_kernel",
+    "args": [
+      2304,
+      5120,
+      32
+    ],
+    "kwargs": {
+      "scale_dtype": "float8_e8m0fnu"
+    },
+    "bindings": {
+      "M": 32
+    },
+    "binding_api": "symbolic",
+    "simulation": "full launch"
+  },
+  "sparse_window": {
+    "source": "repo:tests/cases/deepseek_v41/sparse_window/source/kernel.py",
+    "factory": "sparse_attn_kernel",
+    "args": [
+      64,
+      512
+    ],
+    "kwargs": {},
+    "bindings": {
+      "b": 1,
+      "m": 1,
+      "n": 1024,
+      "topk": 128
+    },
+    "binding_api": "symbolic",
+    "simulation": "full launch"
+  },
+  "sparse_compressed": {
+    "source": "repo:tests/cases/deepseek_v41/sparse_compressed/source/kernel.py",
+    "factory": "sparse_attn_kernel",
+    "args": [
+      64,
+      512
+    ],
+    "kwargs": {},
+    "bindings": {
+      "b": 1,
+      "m": 1,
+      "n": 1024,
+      "topk": 640
+    },
+    "binding_api": "symbolic",
+    "simulation": "full launch"
+  },
+  "sparse_dynamic": {
+    "source": "repo:tests/cases/deepseek_v41/sparse_dynamic/source/kernel.py",
+    "factory": "sparse_attn_kernel",
+    "args": [
+      64,
+      512
+    ],
+    "kwargs": {},
+    "bindings": {
+      "b": 1,
+      "m": 1,
+      "n": 1024,
+      "topk": 70
+    },
+    "binding_api": "symbolic",
+    "simulation": "full launch"
+  },
+  "mhc_sinkhorn": {
+    "source": "repo:tests/cases/deepseek_v41/mhc_sinkhorn/source/kernel.py",
+    "factory": "hc_split_sinkhorn_kernel",
+    "args": [
+      4,
+      20,
+      1e-06
+    ],
+    "kwargs": {},
+    "bindings": {
+      "n": 1
+    },
+    "binding_api": "symbolic",
+    "simulation": "full launch"
+  },
+  "mhc_dynamic": {
+    "source": "repo:tests/cases/deepseek_v41/mhc_dynamic/source/kernel.py",
+    "factory": "hc_split_sinkhorn_kernel",
+    "args": [
+      4,
+      20,
+      1e-06
+    ],
+    "kwargs": {},
+    "bindings": {
+      "n": 1
+    },
+    "binding_api": "symbolic",
+    "simulation": "full launch"
+  },
+  "mhc_post": {
+    "source": "compiler:examples/deepseek_mhc/example_mhc_post.py",
+    "factory": "mhc_post_tilelang",
+    "args": [],
+    "kwargs": {
+      "hc": 4,
+      "hidden": 2560
+    },
+    "bindings": {
+      "num_tokens": 4096
+    },
+    "binding_api": "dynamic",
+    "simulation": "one CTA, complete loops"
+  },
+  "mhc_pre_gemm": {
+    "source": "compiler:examples/deepseek_mhc/example_mhc_pre.py",
+    "factory": "mhc_pre_gemm_sqrsum_tilelang",
+    "args": [],
+    "kwargs": {
+      "hc_mult3": 24,
+      "hc_hidden_size": 16384
+    },
+    "bindings": {
+      "num_tokens": 2048
+    },
+    "binding_api": "dynamic",
+    "simulation": "one CTA, complete loops"
+  },
+  "mhc_pre_fuse": {
+    "source": "compiler:examples/deepseek_mhc/example_mhc_pre.py",
+    "factory": "mhc_pre_big_fuse_tilelang",
+    "args": [],
+    "kwargs": {
+      "hidden_size": 4096,
+      "rms_eps": 1e-06,
+      "hc_pre_eps": 1e-06,
+      "hc_sinkhorn_eps": 1e-06,
+      "hc_post_mult_value": 1.0,
+      "sinkhorn_repeat": 10,
+      "n_splits": 1,
+      "hc_mult": 4
+    },
+    "bindings": {
+      "num_tokens": 2048
+    },
+    "binding_api": "dynamic",
+    "simulation": "one CTA, complete loops"
+  },
+  "mha_fwd_bhsd": {
+    "source": "compiler:examples/flash_attention/example_mha_fwd_bhsd.py",
+    "factory": "flashattn",
+    "args": [],
+    "kwargs": {
+      "batch": 1,
+      "heads": 32,
+      "seq_q": 256,
+      "seq_kv": 256,
+      "dim": 64,
+      "is_causal": false,
+      "block_M": 128,
+      "block_N": 128,
+      "num_stages": 2,
+      "threads": 256
+    },
+    "bindings": {},
+    "binding_api": "dynamic",
+    "simulation": "one CTA, complete loops"
+  },
+  "mha_fwd_bshd": {
+    "source": "compiler:examples/flash_attention/example_mha_fwd_bshd.py",
+    "factory": "flashattn",
+    "args": [],
+    "kwargs": {
+      "batch": 1,
+      "heads": 32,
+      "seq_len": 256,
+      "dim": 128,
+      "is_causal": false,
+      "block_M": 128,
+      "block_N": 128,
+      "num_stages": 1,
+      "threads": 128
+    },
+    "bindings": {},
+    "binding_api": "dynamic",
+    "simulation": "one CTA, complete loops"
+  },
+  "gemm_splitk": {
+    "source": "compiler:examples/gemm_splitk/example_tilelang_gemm_splitk.py",
+    "factory": "matmul",
+    "args": [],
+    "kwargs": {
+      "block_M": 128,
+      "block_N": 128,
+      "block_K": 32,
+      "split_k": 4
+    },
+    "bindings": {},
+    "binding_api": "dynamic",
+    "simulation": "one CTA, complete loops",
+    "const": [
+      4096,
+      4096,
+      4096
+    ]
+  },
+  "gemm_splitk_vec": {
+    "source": "compiler:examples/gemm_splitk/example_tilelang_gemm_splitk_vectorize_atomicadd.py",
+    "factory": "matmul",
+    "args": [],
+    "kwargs": {
+      "block_M": 128,
+      "block_N": 128,
+      "block_K": 32,
+      "split_k": 4
+    },
+    "bindings": {},
+    "binding_api": "dynamic",
+    "simulation": "one CTA, complete loops",
+    "const": [
+      4096,
+      4096,
+      4096
+    ]
+  },
+  "mha_inference_ppu": {
+    "source": "compiler:examples/ppu/flash_decoding/example_mha_inference.py",
+    "factory": "flashattn",
+    "args": [],
+    "kwargs": {
+      "batch": 1,
+      "heads": 32,
+      "seqlen_q": 128,
+      "seqlen_kv": 2048,
+      "dim": 128,
+      "is_causal": false,
+      "block_M": 128,
+      "block_N": 64
+    },
+    "bindings": {},
+    "binding_api": "dynamic",
+    "simulation": "one CTA, complete loops",
+    "kernels": [
+      "flashattn_mha_inference_kernel"
+    ]
+  },
+  "gqa_fwd_bshd": {
+    "source": "compiler:examples/flash_attention/example_gqa_fwd_bshd.py",
+    "factory": "flashattn",
+    "args": [],
+    "kwargs": {
+      "batch": 1,
+      "heads": 16,
+      "seq_len": 1024,
+      "dim": 128,
+      "is_causal": false,
+      "groups": 16,
+      "block_M": 64,
+      "block_N": 64,
+      "num_stages": 2,
+      "threads": 128
+    },
+    "simulation": "one CTA, complete loops"
+  },
+  "mha_sink_fwd_bhsd": {
+    "source": "compiler:examples/attention_sink/example_mha_sink_fwd_bhsd.py",
+    "factory": "flashattn",
+    "args": [],
+    "kwargs": {
+      "batch": 1,
+      "heads": 32,
+      "seq_q": 256,
+      "seq_kv": 256,
+      "dim": 128,
+      "block_M": 128,
+      "block_N": 128,
+      "num_stages": 2,
+      "threads": 256
+    },
+    "simulation": "one CTA, complete loops"
+  },
+  "mha_sink_fwd_bhsd_sliding_window": {
+    "source": "compiler:examples/attention_sink/example_mha_sink_fwd_bhsd.py",
+    "factory": "flashattn",
+    "args": [],
+    "kwargs": {
+      "batch": 1,
+      "heads": 32,
+      "seq_q": 256,
+      "seq_kv": 256,
+      "dim": 128,
+      "window_size": 128,
+      "block_M": 128,
+      "block_N": 128,
+      "num_stages": 2,
+      "threads": 256
+    },
+    "simulation": "one CTA, complete loops"
+  },
+  "gqa_bwd": {
+    "source": "compiler:examples/flash_attention/example_gqa_bwd.py",
+    "factory": "flashattn_bwd_split",
+    "args": [],
+    "kwargs": {
+      "batch": 1,
+      "heads": 32,
+      "seq_len": 256,
+      "dim_qk": 192,
+      "dim_v": 128,
+      "is_causal": false,
+      "groups": 16,
+      "block_M": 128,
+      "block_N": 32,
+      "threads": 256,
+      "num_stages": 2
+    },
+    "simulation": "one CTA, complete loops"
+  },
+  "gqa_bwd_tma_reduce_varlen": {
+    "source": "compiler:examples/flash_attention/example_gqa_bwd_tma_reduce_varlen.py",
+    "factory": "flashattn_bwd_split",
+    "args": [],
+    "kwargs": {
+      "batch": 1,
+      "total_q": 256,
+      "total_kv": 256,
+      "N_CTX": 256,
+      "heads": 32,
+      "max_seq_len": 256,
+      "dim_qk": 192,
+      "dim_v": 128,
+      "is_causal": false,
+      "groups": 16,
+      "block_M": 128,
+      "block_N": 32,
+      "threads": 256,
+      "num_stages": 2
+    },
+    "simulation": "one CTA, complete loops"
+  },
+  "mha_bwd_bhsd": {
+    "source": "compiler:examples/flash_attention/example_mha_bwd_bhsd.py",
+    "factory": "flashattn_bwd",
+    "args": [],
+    "kwargs": {
+      "batch": 1,
+      "heads": 16,
+      "seq_len": 512,
+      "dim": 64,
+      "is_causal": false,
+      "block_M": 64,
+      "block_N": 64
+    },
+    "simulation": "one CTA, complete loops"
+  },
+  "mha_bwd_bshd": {
+    "source": "compiler:examples/flash_attention/example_mha_bwd_bshd.py",
+    "factory": "flashattn_bwd",
+    "args": [],
+    "kwargs": {
+      "batch": 1,
+      "heads": 16,
+      "seq_len": 512,
+      "dim": 64,
+      "is_causal": false,
+      "block_M": 64,
+      "block_N": 64
+    },
+    "simulation": "one CTA, complete loops"
+  },
+  "gqa_decode": {
+    "source": "compiler:examples/flash_decoding/example_gqa_decode.py",
+    "factory": "flashattn",
+    "args": [],
+    "kwargs": {
+      "batch": 1,
+      "heads": 32,
+      "groups": 8,
+      "seqlen_kv": 8192,
+      "dim": 128,
+      "block_N": 128,
+      "block_H": 64,
+      "num_split": 1,
+      "num_stages": 0,
+      "threads": 128
+    },
+    "simulation": "one CTA, complete loops"
+  },
+  "gqa_decode_ppu": {
+    "source": "compiler:examples/ppu/flash_decoding/example_gqa_decode.py",
+    "factory": "flashattn",
+    "args": [],
+    "kwargs": {
+      "batch": 1,
+      "heads": 32,
+      "groups": 8,
+      "seqlen_kv": 8192,
+      "dim": 128,
+      "block_N": 128,
+      "block_H": 64,
+      "num_split": 1,
+      "num_stages": 0,
+      "threads": 128
+    },
+    "simulation": "one CTA, complete loops"
+  },
+  "mha_inference_generic": {
+    "source": "compiler:examples/flash_decoding/example_mha_inference.py",
+    "factory": "flashattn",
+    "args": [],
+    "kwargs": {
+      "batch": 1,
+      "heads": 32,
+      "seqlen_q": 128,
+      "seqlen_kv": 2048,
+      "dim": 128,
+      "is_causal": false,
+      "block_M": 128,
+      "block_N": 64
+    },
+    "simulation": "one CTA, complete loops",
+    "kernels": [
+      "flashattn_mha_inference_kernel",
+      "flashattn_mha_inference_kernel_1"
+    ]
+  },
+  "masked": {
+    "source": "probe",
+    "factory": "masked",
+    "args": [],
+    "kwargs": {},
+    "simulation": "full launch"
+  },
+  "accumulating": {
+    "source": "probe",
+    "factory": "accumulating",
+    "args": [],
+    "kwargs": {},
+    "simulation": "full launch"
+  },
+  "atomic_collision": {
+    "source": "probe",
+    "factory": "atomic_collision",
+    "args": [],
+    "kwargs": {},
+    "simulation": "full launch"
+  },
+  "indexed_loop": {
+    "source": "probe",
+    "factory": "indexed_loop",
+    "args": [],
+    "kwargs": {},
+    "simulation": "full launch"
+  },
+  "bound_parallel": {
+    "source": "probe",
+    "factory": "bound_parallel",
+    "args": [],
+    "kwargs": {},
+    "simulation": "full launch"
+  },
+  "bound_inline": {
+    "source": "probe",
+    "factory": "bound_parallel",
+    "args": [],
+    "kwargs": {
+      "inline": true
+    },
+    "simulation": "full launch"
+  },
+  "atomic_thread_same": {
+    "source": "probe",
+    "factory": "threaded_atomic",
+    "args": [],
+    "kwargs": {
+      "logical": false,
+      "participants": 128,
+      "targets": 1,
+      "iterations": 1
+    },
+    "simulation": "full launch"
+  },
+  "atomic_thread_unique": {
+    "source": "probe",
+    "factory": "threaded_atomic",
+    "args": [],
+    "kwargs": {
+      "logical": false,
+      "participants": 128,
+      "targets": 128,
+      "iterations": 1
+    },
+    "simulation": "full launch"
+  },
+  "atomic_thread_partial": {
+    "source": "probe",
+    "factory": "threaded_atomic",
+    "args": [],
+    "kwargs": {
+      "logical": false,
+      "participants": 37,
+      "targets": 8,
+      "iterations": 2
+    },
+    "simulation": "full launch"
+  },
+  "atomic_thread_single": {
+    "source": "probe",
+    "factory": "threaded_atomic",
+    "args": [],
+    "kwargs": {
+      "logical": false,
+      "participants": 1,
+      "targets": 1,
+      "iterations": 1
+    },
+    "simulation": "full launch"
+  },
+  "atomic_logical_same": {
+    "source": "probe",
+    "factory": "threaded_atomic",
+    "args": [],
+    "kwargs": {
+      "logical": true,
+      "participants": 128,
+      "targets": 1,
+      "iterations": 1
+    },
+    "simulation": "full launch"
+  },
+  "atomic_logical_unique": {
+    "source": "probe",
+    "factory": "threaded_atomic",
+    "args": [],
+    "kwargs": {
+      "logical": true,
+      "participants": 128,
+      "targets": 128,
+      "iterations": 1
+    },
+    "simulation": "full launch"
+  },
+  "atomic_logical_partial": {
+    "source": "probe",
+    "factory": "threaded_atomic",
+    "args": [],
+    "kwargs": {
+      "logical": true,
+      "participants": 37,
+      "targets": 8,
+      "iterations": 2
+    },
+    "simulation": "full launch"
+  },
+  "atomic_logical_single": {
+    "source": "probe",
+    "factory": "threaded_atomic",
+    "args": [],
+    "kwargs": {
+      "logical": true,
+      "participants": 1,
+      "targets": 1,
+      "iterations": 1
+    },
+    "simulation": "full launch"
+  }
+}

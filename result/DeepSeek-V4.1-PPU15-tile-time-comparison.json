@@ -39,7 +39,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 57.99938154938457,
       "optimization17_reduction_pct": 5.215462838236162,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 61.190763057058604,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/q_a_t32/result.json"
     },
     {
       "name": "q_b_t32",
@@ -80,7 +82,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 35.25564279048448,
       "optimization17_reduction_pct": 7.748706825709062,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 38.21696322877098,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/q_b_t32/result.json"
     },
     {
       "name": "window_kv_t32",
@@ -121,7 +125,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 57.9770401647691,
       "optimization17_reduction_pct": 5.227205122331046,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 61.17477092408728,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/window_kv_t32/result.json"
     },
     {
       "name": "o_b_t32",
@@ -162,7 +168,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 92.43675829771959,
       "optimization17_reduction_pct": 4.95153670266294,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 97.25223858543893,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/o_b_t32/result.json"
     },
     {
       "name": "index_q_t32",
@@ -203,7 +211,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 15.515348254314091,
       "optimization17_reduction_pct": 5.2313859766310316,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 16.37182142443084,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/index_q_t32/result.json"
     },
     {
       "name": "expert_gate_t32",
@@ -244,7 +254,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 58.08163907422453,
       "optimization17_reduction_pct": 5.257288552826644,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 61.3045987253697,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/expert_gate_t32/result.json"
     },
     {
       "name": "expert_up_t32",
@@ -285,7 +297,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 58.08163907422453,
       "optimization17_reduction_pct": 5.257288552826644,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 61.3045987253697,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/expert_up_t32/result.json"
     },
     {
       "name": "expert_down_t32",
@@ -326,7 +340,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 26.9635652452698,
       "optimization17_reduction_pct": 4.983741063845271,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 28.377843484016466,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/expert_down_t32/result.json"
     },
     {
       "name": "shared_gate_t32",
@@ -367,7 +383,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 58.03813565715712,
       "optimization17_reduction_pct": 5.189818456267625,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 61.215087569879095,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/shared_gate_t32/result.json"
     },
     {
       "name": "shared_up_t32",
@@ -408,7 +426,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 58.03813565715712,
       "optimization17_reduction_pct": 5.189818456267625,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 61.215087569879095,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/shared_up_t32/result.json"
     },
     {
       "name": "shared_down_t32",
@@ -449,7 +469,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 26.97061271581448,
       "optimization17_reduction_pct": 5.05828920178214,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 28.407548683355664,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/shared_down_t32/result.json"
     },
     {
       "name": "quant_hidden_t32",
@@ -489,9 +511,11 @@
       "time_reduction_pct": 3.2245651383139062,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 2.1098831181844986,
-      "optimization17_reduction_pct": 4.409853833297683,
-      "optimization17_mode": "DSL / both+pack16"
+      "ppu17_optimized_us": 2.1238866693918816,
+      "optimization17_reduction_pct": 2.8849313837924884,
+      "optimization17_mode": "DSL_path_model / both",
+      "ppu17_corrected_baseline_us": 2.186979528156794,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/quant_hidden_t32/result.json"
     },
     {
       "name": "quant_q_latent_t32",
@@ -532,8 +556,10 @@
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 1.2929936575302095,
-      "optimization17_reduction_pct": 7.745659241865299,
-      "optimization17_mode": "DSL / both+pack16"
+      "optimization17_reduction_pct": 4.325821428259569,
+      "optimization17_mode": "DSL_path_model / both",
+      "ppu17_corrected_baseline_us": 1.3514551959917478,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/quant_q_latent_t32/result.json"
     },
     {
       "name": "quant_expert_inter_t32",
@@ -573,9 +599,11 @@
       "time_reduction_pct": 2.232711642206875,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 1.331471401119953,
-      "optimization17_reduction_pct": 7.538694597631612,
-      "optimization17_mode": "DSL / both+pack16"
+      "ppu17_optimized_us": 1.3326372665045685,
+      "optimization17_reduction_pct": 4.202543935257186,
+      "optimization17_mode": "DSL_path_model / both",
+      "ppu17_corrected_baseline_us": 1.3910988049661068,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/quant_expert_inter_t32/result.json"
     },
     {
       "name": "quant_o_latent_t32",
@@ -615,9 +643,11 @@
       "time_reduction_pct": 4.080472623181619,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 2.6528179212954517,
-      "optimization17_reduction_pct": 3.7563944302057006,
-      "optimization17_mode": "DSL / both+pack16"
+      "ppu17_optimized_us": 2.670304892143276,
+      "optimization17_reduction_pct": 2.302803196895209,
+      "optimization17_mode": "DSL_path_model / both",
+      "ppu17_corrected_baseline_us": 2.733246172379855,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/quant_o_latent_t32/result.json"
     },
     {
       "name": "qdq_kv_fp8_t32",
@@ -658,8 +688,10 @@
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 1.0088299864426762,
-      "optimization17_reduction_pct": 15.46911061808487,
-      "optimization17_mode": "DSL / both+pack16"
+      "optimization17_reduction_pct": 12.303750314680272,
+      "optimization17_mode": "DSL_path_model / both-r2",
+      "ppu17_corrected_baseline_us": 1.150368447981138,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/qdq_kv_fp8_t32/result.json"
     },
     {
       "name": "qdq_o_fp8_t32",
@@ -699,9 +731,11 @@
       "time_reduction_pct": 7.314991775685453,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 8.630199093786992,
-      "optimization17_reduction_pct": 3.7084643936094897,
-      "optimization17_mode": "DSL / both+pack16"
+      "ppu17_optimized_us": 8.72442251548676,
+      "optimization17_reduction_pct": 3.966389752845967,
+      "optimization17_mode": "DSL_path_model / both-r2",
+      "ppu17_corrected_baseline_us": 9.084759484761022,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/qdq_o_fp8_t32/result.json"
     },
     {
       "name": "qdq_index_fp4_t32",
@@ -742,8 +776,10 @@
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 0.9982662941349839,
-      "optimization17_reduction_pct": 15.607257085122638,
-      "optimization17_mode": "DSL / both+pack16"
+      "optimization17_reduction_pct": 12.417781276481389,
+      "optimization17_mode": "DSL_path_model / both-r2",
+      "ppu17_corrected_baseline_us": 1.1398047556734454,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/qdq_index_fp4_t32/result.json"
     },
     {
       "name": "qdq_latent_fp4_t32",
@@ -784,8 +820,10 @@
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 0.8570253993516064,
-      "optimization17_reduction_pct": 15.732153798912618,
-      "optimization17_mode": "DSL / both+pack16"
+      "optimization17_reduction_pct": 12.005057738814207,
+      "optimization17_mode": "DSL_path_model / both-r2",
+      "ppu17_corrected_baseline_us": 0.9739484762746833,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/qdq_latent_fp4_t32/result.json"
     },
     {
       "name": "sinkhorn_t32",
@@ -824,9 +862,11 @@
       "time_reduction_pct": 0.2903839016216603,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 1.347891411582677,
-      "optimization17_reduction_pct": 10.187037415140388,
-      "optimization17_mode": "DSL / async+pack16"
+      "ppu17_optimized_us": 1.3771221808134462,
+      "optimization17_reduction_pct": 0.4863789343047209,
+      "optimization17_mode": "DSL_path_model / async",
+      "ppu17_corrected_baseline_us": 1.3838529500442156,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/sinkhorn_t32/result.json"
     },
     {
       "name": "q_a_t256",
@@ -867,7 +907,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 58.66804650480843,
       "optimization17_reduction_pct": 4.955413017464694,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 61.72686774428178,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/q_a_t256/result.json"
     },
     {
       "name": "q_b_t256",
@@ -906,9 +948,11 @@
       "time_reduction_pct": 22.47960683974064,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 167.35635676008556,
-      "optimization17_reduction_pct": 5.490552515517266,
-      "optimization17_mode": "DSL / async+pack16"
+      "ppu17_optimized_us": 168.11608914280598,
+      "optimization17_reduction_pct": 5.061516600079008,
+      "optimization17_mode": "DSL_path_model / async",
+      "ppu17_corrected_baseline_us": 177.0789706368386,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/q_b_t256/result.json"
     },
     {
       "name": "window_kv_t256",
@@ -949,7 +993,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 58.191296589860116,
       "optimization17_reduction_pct": 5.02455238788505,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 61.26983136475085,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/window_kv_t256/result.json"
     },
     {
       "name": "o_b_t256",
@@ -988,9 +1034,11 @@
       "time_reduction_pct": 26.942679470009388,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 218.43815768982708,
-      "optimization17_reduction_pct": 19.19546468322615,
-      "optimization17_mode": "DSL / async+pack16"
+      "ppu17_optimized_us": 222.34441397860996,
+      "optimization17_reduction_pct": 17.750464287775426,
+      "optimization17_mode": "source / stages4-panel4",
+      "ppu17_corrected_baseline_us": 270.32908095256687,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/o_b_t256/result.json"
     },
     {
       "name": "index_q_t256",
@@ -1029,9 +1077,11 @@
       "time_reduction_pct": 2.8618881180944467,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 31.37324333293405,
-      "optimization17_reduction_pct": 19.3730203376144,
-      "optimization17_mode": "DSL / async+pack16"
+      "ppu17_optimized_us": 31.547005096458413,
+      "optimization17_reduction_pct": 18.926465098645128,
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 38.911594436881046,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/index_q_t256/result.json"
     },
     {
       "name": "expert_gate_t256",
@@ -1072,7 +1122,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 100.645798483571,
       "optimization17_reduction_pct": 1.4083537849381322,
-      "optimization17_mode": "source / bn256"
+      "optimization17_mode": "source / bn256",
+      "ppu17_corrected_baseline_us": 102.08349525276039,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/expert_gate_t256/result.json"
     },
     {
       "name": "expert_up_t256",
@@ -1113,7 +1165,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 100.645798483571,
       "optimization17_reduction_pct": 1.4083537849381322,
-      "optimization17_mode": "source / bn256"
+      "optimization17_mode": "source / bn256",
+      "ppu17_corrected_baseline_us": 102.08349525276039,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/expert_up_t256/result.json"
     },
     {
       "name": "expert_down_t256",
@@ -1154,7 +1208,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 83.2114829805206,
       "optimization17_reduction_pct": 17.771772235463978,
-      "optimization17_mode": "source / bn64-panel4"
+      "optimization17_mode": "source / bn64-panel4",
+      "ppu17_corrected_baseline_us": 101.19576359933255,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/expert_down_t256/result.json"
     },
     {
       "name": "shared_gate_t256",
@@ -1195,7 +1251,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 60.82523697479325,
       "optimization17_reduction_pct": 4.4670059142365215,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 63.66935063313121,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/shared_gate_t256/result.json"
     },
     {
       "name": "shared_up_t256",
@@ -1236,7 +1294,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 60.82523697479325,
       "optimization17_reduction_pct": 4.4670059142365215,
-      "optimization17_mode": "source / bn64"
+      "optimization17_mode": "source / bn64",
+      "ppu17_corrected_baseline_us": 63.66935063313121,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/shared_up_t256/result.json"
     },
     {
       "name": "shared_down_t256",
@@ -1277,7 +1337,9 @@
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 65.39213763909886,
       "optimization17_reduction_pct": 11.260660851767113,
-      "optimization17_mode": "source / stages4-panel16"
+      "optimization17_mode": "source / stages4-panel16",
+      "ppu17_corrected_baseline_us": 73.69013367325832,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/shared_down_t256/result.json"
     },
     {
       "name": "quant_hidden_t256",
@@ -1317,9 +1379,11 @@
       "time_reduction_pct": 5.675978320533992,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 9.597594154622035,
-      "optimization17_reduction_pct": 1.5310638554327904,
-      "optimization17_mode": "DSL / both+pack16"
+      "ppu17_optimized_us": 9.660029709814497,
+      "optimization17_reduction_pct": 1.0607589213943336,
+      "optimization17_mode": "DSL_path_model / both",
+      "ppu17_corrected_baseline_us": 9.763597946076578,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/quant_hidden_t256/result.json"
     },
     {
       "name": "quant_q_latent_t256",
@@ -1359,9 +1423,11 @@
       "time_reduction_pct": 4.2812878830298935,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 3.1731716886291306,
-      "optimization17_reduction_pct": 3.257475620640893,
-      "optimization17_mode": "DSL / both+pack16"
+      "ppu17_optimized_us": 3.190779149961564,
+      "optimization17_reduction_pct": 2.2538050625948935,
+      "optimization17_mode": "DSL_path_model / both",
+      "ppu17_corrected_baseline_us": 3.264351264010718,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/quant_q_latent_t256/result.json"
     },
     {
       "name": "quant_expert_inter_t256",
@@ -1401,9 +1467,11 @@
       "time_reduction_pct": 5.1027311840782685,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 4.791497537501215,
-      "optimization17_reduction_pct": 2.4329234250317855,
-      "optimization17_mode": "DSL / both+pack16"
+      "ppu17_optimized_us": 4.82069161916931,
+      "optimization17_reduction_pct": 1.8813621888043475,
+      "optimization17_mode": "DSL_path_model / both",
+      "ppu17_corrected_baseline_us": 4.913125300868428,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/quant_expert_inter_t256/result.json"
     },
     {
       "name": "quant_o_latent_t256",
@@ -1443,9 +1511,11 @@
       "time_reduction_pct": 5.846511122981257,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 14.888408520058432,
-      "optimization17_reduction_pct": 1.4280561641370926,
-      "optimization17_mode": "DSL / both+pack16"
+      "ppu17_optimized_us": 14.968960391273974,
+      "optimization17_reduction_pct": 1.1077056245507477,
+      "optimization17_mode": "DSL_path_model / both",
+      "ppu17_corrected_baseline_us": 15.136629689714358,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/quant_o_latent_t256/result.json"
     },
     {
       "name": "qdq_kv_fp8_t256",
@@ -1485,9 +1555,11 @@
       "time_reduction_pct": 4.1706871933397505,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 1.889379978362315,
-      "optimization17_reduction_pct": 9.21161473930211,
-      "optimization17_mode": "DSL / both+pack16"
+      "ppu17_optimized_us": 1.9018831446957145,
+      "optimization17_reduction_pct": 9.158844088052142,
+      "optimization17_mode": "DSL_path_model / both-r2",
+      "ppu17_corrected_baseline_us": 2.0936360018791547,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/qdq_kv_fp8_t256/result.json"
     },
     {
       "name": "qdq_o_fp8_t256",
@@ -1527,9 +1599,11 @@
       "time_reduction_pct": 6.5911387750906325,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 59.24624059720914,
-      "optimization17_reduction_pct": 0.44292347076668737,
-      "optimization17_mode": "DSL / both-r2"
+      "ppu17_optimized_us": 59.6316883284984,
+      "optimization17_reduction_pct": 1.6610264099483074,
+      "optimization17_mode": "DSL_path_model / both-r2",
+      "ppu17_corrected_baseline_us": 60.6389167504296,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/qdq_o_fp8_t256/result.json"
     },
     {
       "name": "qdq_index_fp4_t256",
@@ -1570,8 +1644,10 @@
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
       "ppu17_optimized_us": 1.0229149095195993,
-      "optimization17_reduction_pct": 15.288675200288381,
-      "optimization17_mode": "DSL / both+pack16"
+      "optimization17_reduction_pct": 12.154927372476498,
+      "optimization17_mode": "DSL_path_model / both-r2",
+      "ppu17_corrected_baseline_us": 1.164453371058061,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/qdq_index_fp4_t256/result.json"
     },
     {
       "name": "qdq_latent_fp4_t256",
@@ -1611,9 +1687,11 @@
       "time_reduction_pct": 4.177765658013167,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 1.76961875393897,
-      "optimization17_reduction_pct": 12.947293834794394,
-      "optimization17_mode": "DSL / both+pack16"
+      "ppu17_optimized_us": 1.787068507868185,
+      "optimization17_reduction_pct": 7.13075710792308,
+      "optimization17_mode": "DSL_path_model / both-r2",
+      "ppu17_corrected_baseline_us": 1.924284566360611,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/qdq_latent_fp4_t256/result.json"
     },
     {
       "name": "sinkhorn_t256",
@@ -1652,9 +1730,11 @@
       "time_reduction_pct": 0.3629828249007483,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 2.0253298150396177,
-      "optimization17_reduction_pct": 28.22613250507394,
-      "optimization17_mode": "DSL / async+pack16"
+      "ppu17_optimized_us": 2.080256989215541,
+      "optimization17_reduction_pct": 0.3225111984242801,
+      "optimization17_mode": "DSL_path_model / async",
+      "ppu17_corrected_baseline_us": 2.086987758446274,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/sinkhorn_t256/result.json"
     },
     {
       "name": "attn_prefill_b1_s128_l128_r0",
@@ -1703,9 +1783,11 @@
       "time_reduction_pct": 2.734931557871756,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 93.39281836308227,
-      "optimization17_reduction_pct": 4.36111793630819,
-      "optimization17_mode": "source / heads32"
+      "ppu17_optimized_us": 60.13744817872544,
+      "optimization17_reduction_pct": 8.728651570365875,
+      "optimization17_mode": "source / heads32",
+      "ppu17_corrected_baseline_us": 65.88863779643681,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/attn_prefill_b1_s128_l128_r0/result.json"
     },
     {
       "name": "attn_prefill_b1_s128_l128_r1",
@@ -1754,9 +1836,11 @@
       "time_reduction_pct": 2.1637361889361384,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 155.1680626518016,
-      "optimization17_reduction_pct": 1.208143984120713,
-      "optimization17_mode": "source / heads32"
+      "ppu17_optimized_us": 91.897364820131,
+      "optimization17_reduction_pct": 1.7559570741302322,
+      "optimization17_mode": "source / heads32",
+      "ppu17_corrected_baseline_us": 93.53988504877832,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/attn_prefill_b1_s128_l128_r1/result.json"
     },
     {
       "name": "attn_prefill_b1_s128_l128_r2",
@@ -1805,9 +1889,11 @@
       "time_reduction_pct": 2.2105309144936247,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 122.74552202638937,
-      "optimization17_reduction_pct": 4.06326770636386,
-      "optimization17_mode": "source / heads32"
+      "ppu17_optimized_us": 75.07067717761507,
+      "optimization17_reduction_pct": 6.512141195632514,
+      "optimization17_mode": "source / heads32",
+      "ppu17_corrected_baseline_us": 80.29992144189313,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/attn_prefill_b1_s128_l128_r2/result.json"
     },
     {
       "name": "attn_decode_b1_s1_l8192_r0",
@@ -1856,9 +1942,11 @@
       "time_reduction_pct": 0.949589397896744,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 18.221093735123606,
-      "optimization17_reduction_pct": 23.957632103399508,
-      "optimization17_mode": "source / heads32"
+      "ppu17_optimized_us": 10.4723689709033,
+      "optimization17_reduction_pct": 34.63367404581443,
+      "optimization17_mode": "source / heads32",
+      "ppu17_corrected_baseline_us": 16.021045726576787,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/attn_decode_b1_s1_l8192_r0/result.json"
     },
     {
       "name": "attn_decode_b1_s1_l8192_r1",
@@ -1907,9 +1995,11 @@
       "time_reduction_pct": 1.5390011084839283,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 71.51514319878451,
-      "optimization17_reduction_pct": 13.987106924510783,
-      "optimization17_mode": "source / heads32"
+      "ppu17_optimized_us": 32.77151937768183,
+      "optimization17_reduction_pct": 24.56099354264385,
+      "optimization17_mode": "source / heads32",
+      "ppu17_corrected_baseline_us": 43.441080306653795,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/attn_decode_b1_s1_l8192_r1/result.json"
     },
     {
       "name": "attn_decode_b1_s1_l8192_r2",
@@ -1958,9 +2048,11 @@
       "time_reduction_pct": 1.5390011084839283,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 71.51514319878451,
-      "optimization17_reduction_pct": 13.987106924510783,
-      "optimization17_mode": "source / heads32"
+      "ppu17_optimized_us": 32.77151937768183,
+      "optimization17_reduction_pct": 24.56099354264385,
+      "optimization17_mode": "source / heads32",
+      "ppu17_corrected_baseline_us": 43.441080306653795,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/attn_decode_b1_s1_l8192_r2/result.json"
     },
     {
       "name": "attn_decode_b8_s1_l8192_r0",
@@ -2009,9 +2101,11 @@
       "time_reduction_pct": 1.4871070548723053,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 18.906495237709777,
-      "optimization17_reduction_pct": 23.634247787941142,
-      "optimization17_mode": "source / heads32"
+      "ppu17_optimized_us": 11.157770473489471,
+      "optimization17_reduction_pct": 33.652232514656035,
+      "optimization17_mode": "source / heads32",
+      "ppu17_corrected_baseline_us": 16.81710010205572,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/attn_decode_b8_s1_l8192_r0/result.json"
     },
     {
       "name": "attn_decode_b8_s1_l8192_r1",
@@ -2060,9 +2154,11 @@
       "time_reduction_pct": 1.7768586779424944,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 72.46268870137072,
-      "optimization17_reduction_pct": 13.763756807343041,
-      "optimization17_mode": "source / heads32"
+      "ppu17_optimized_us": 33.71906488026799,
+      "optimization17_reduction_pct": 23.926828961871895,
+      "optimization17_mode": "source / heads32",
+      "ppu17_corrected_baseline_us": 44.324516015466074,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/attn_decode_b8_s1_l8192_r1/result.json"
     },
     {
       "name": "attn_decode_b8_s1_l8192_r2",
@@ -2111,9 +2207,11 @@
       "time_reduction_pct": 1.7768586779424944,
       "profile15_sha256": "36cdaf694890f7c74c5614154d3d7eb5816f7ef9d5a3c408d322e32c3f834064",
       "profile17_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-      "ppu17_optimized_us": 72.46268870137072,
-      "optimization17_reduction_pct": 13.763756807343041,
-      "optimization17_mode": "source / heads32"
+      "ppu17_optimized_us": 33.71906488026799,
+      "optimization17_reduction_pct": 23.926828961871895,
+      "optimization17_mode": "source / heads32",
+      "ppu17_corrected_baseline_us": 44.324516015466074,
+      "optimization17_evidence": "tuning/issue16-revalidation/runs/attn_decode_b8_s1_l8192_r2/result.json"
     },
     {
       "name": "rmsnorm_hidden_t32",
@@ -3808,29 +3906,25 @@
   "viewer17": "DeepSeek-V4.1-PPU17-tile-traces.html",
   "device_label": "PPU 1.5 / PPU 1.7",
   "evidence_name": "DeepSeek-V4.1-PPU15-tile-data 和 DeepSeek-V4.1-PPU17-tile-data",
-  "scenario_note": "原始 1.5 / 1.7 预测使用同一 TileLang IR、Shape、静态索引和 GTSim 实现。PPU 1.7 未提供的参数继承 PPU 1.5；下面的性能提升是预测值。 1.7 优化后列采用固定硬件参数下的分块与调度寻优结果，49 项最佳方案均独立复跑一致。 实测按用例名与后端关联；原始计时协议及编译日志未随汇总表提供。",
+  "scenario_note": "ISSUE 16：按下层 IR 的实际归约执行组修正基线；无新编译布局证据的 DSL pack* 候选不参与选优。优化降幅相对修正后的 1.7 基线计算。历史 1.5/1.7 预测和实测保留，历史预测比不代表修正后跨设备比较。源码候选使用各自冻结的编译 bundle；DSL 搬运路径候选仅表示模型方案。未提供 PPU 1.7 实机/PASM 验证。流水链接仍为原版本历史图，不对应本次修正基线。",
   "optimization17_metadata": {
+    "issue": 16,
     "cases": 49,
     "planned": 49,
     "pending": [],
     "improved": 49,
+    "winners_rechecked": 49,
+    "profile_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
     "candidate_statuses": {
-      "simulated": 371,
-      "identical_schedule": 114,
+      "simulated": 240,
+      "unverified_execution_mapping": 245,
       "rejected": 17
     },
-    "winners_rechecked": 49,
-    "pending_combinations": [],
-    "profile_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
-    "source_provenance": {
-      "repository_commit": "261208dae2fdc9aab35b8badbb00b775d05a3b7e",
-      "methods_commit": "82bd357827866b59e47a24268823fbdc1ae88b8e",
-      "engine_identical_to": "e6a53c68e4355699142ff54a9f8f242a942fef71",
-      "previous_remote": "/home/wch/work/ppu/ppu17-tune49-20261203",
-      "profile_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a"
-    },
-    "source_report": "tuning/ppu17-expanded-20261203/report.json",
-    "source_report_sha256": "9e70911ef884de6c5c76bbe3dc18572f730fcc0bad5103857497a30dd69980fc",
+    "source_report": "tuning/issue16-revalidation/summary.json",
+    "provenance": "tuning/issue16-revalidation/provenance.json",
+    "historical_summary": "result/history/issue16-before/DeepSeek-V4.1-PPU17-tile-optimization.json.gz",
+    "historical_commit": "ee1e9be",
+    "scope_note": "ISSUE 16：按下层 IR 的实际归约执行组修正基线；无新编译布局证据的 DSL pack* 候选不参与选优。优化降幅相对修正后的 1.7 基线计算。历史 1.5/1.7 预测和实测保留，历史预测比不代表修正后跨设备比较。源码候选使用各自冻结的编译 bundle；DSL 搬运路径候选仅表示模型方案。未提供 PPU 1.7 实机/PASM 验证。流水链接仍为原版本历史图，不对应本次修正基线。",
     "source_file": "DeepSeek-V4.1-PPU17-tile-optimization.json"
   },
   "hardware_metadata": {
@@ -3852,5 +3946,6 @@
       "Keep supplied values even where cold timing is lower than hot timing."
     ]
   },
-  "intro_note": "85 个用例 · 49 个 TileLang · PPU 1.5 内网实测：84 通过、1 失败"
+  "intro_note": "85 个用例 · 49 个 TileLang · PPU 1.5 内网实测：84 通过、1 失败",
+  "issue16_note": "ISSUE 16：按下层 IR 的实际归约执行组修正基线；无新编译布局证据的 DSL pack* 候选不参与选优。优化降幅相对修正后的 1.7 基线计算。历史 1.5/1.7 预测和实测保留，历史预测比不代表修正后跨设备比较。源码候选使用各自冻结的编译 bundle；DSL 搬运路径候选仅表示模型方案。未提供 PPU 1.7 实机/PASM 验证。流水链接仍为原版本历史图，不对应本次修正基线。"
 }

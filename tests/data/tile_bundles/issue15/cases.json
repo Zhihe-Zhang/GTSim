@@ -1,0 +1,135 @@
+{
+  "thread_bound": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "thread_condition",
+    "args": [],
+    "kwargs": {},
+    "expected": "accepted"
+  },
+  "thread_inline": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "thread_condition",
+    "args": [],
+    "kwargs": {
+      "inline": true
+    },
+    "expected": "accepted"
+  },
+  "thread_compute": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "thread_condition",
+    "args": [],
+    "kwargs": {
+      "nested": true
+    },
+    "expected": "accepted"
+  },
+  "thread_atomic": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "thread_condition",
+    "args": [],
+    "kwargs": {
+      "nested": true,
+      "operation": "atomic"
+    },
+    "expected": "accepted"
+  },
+  "thread_static": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "thread_condition",
+    "args": [],
+    "kwargs": {
+      "static": true
+    },
+    "expected": "accepted"
+  },
+  "mixed_bind": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "mixed_binding",
+    "args": [],
+    "kwargs": {
+      "inline": false,
+      "explicit": false
+    },
+    "expected": "rejected: mixed logical/thread domain"
+  },
+  "mixed_inline": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "mixed_binding",
+    "args": [],
+    "kwargs": {
+      "inline": true,
+      "explicit": false
+    },
+    "expected": "rejected: mixed logical/thread domain"
+  },
+  "explicit_bind": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "mixed_binding",
+    "args": [],
+    "kwargs": {
+      "inline": false,
+      "explicit": true
+    },
+    "expected": "accepted"
+  },
+  "explicit_inline": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "mixed_binding",
+    "args": [],
+    "kwargs": {
+      "inline": true,
+      "explicit": true
+    },
+    "expected": "accepted"
+  },
+  "logical_condition_bind": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "parallel_condition",
+    "args": [],
+    "kwargs": {
+      "mixed": false,
+      "inline": false
+    },
+    "expected": "accepted"
+  },
+  "logical_condition_inline": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "parallel_condition",
+    "args": [],
+    "kwargs": {
+      "mixed": false,
+      "inline": true
+    },
+    "expected": "accepted"
+  },
+  "mixed_condition_bind": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "parallel_condition",
+    "args": [],
+    "kwargs": {
+      "mixed": true,
+      "inline": false
+    },
+    "expected": "rejected: mixed logical/thread domain"
+  },
+  "mixed_condition_inline": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "parallel_condition",
+    "args": [],
+    "kwargs": {
+      "mixed": true,
+      "inline": true
+    },
+    "expected": "rejected: mixed logical/thread domain"
+  },
+  "mixed_atomic": {
+    "source": "repo:tests/data/tile_bundles/coverage/probes.py",
+    "factory": "mixed_binding",
+    "args": [],
+    "kwargs": {
+      "atomic": true
+    },
+    "expected": "rejected: mixed logical/thread domain"
+  }
+}

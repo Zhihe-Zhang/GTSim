@@ -1,0 +1,241 @@
+{
+  "name": "index_q_t256",
+  "status": "complete",
+  "variants": [
+    {
+      "accounting": {
+        "cost_sources": [
+          "cost.add.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+          "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+          "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+          "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+          "device.cfg explicit service; no cache lookup",
+          "effective-byte cache hierarchy",
+          "tile_peak.cube.float8_e4m3.float32: user_ppu17_card_peak_39cu_1300mhz_assumption"
+        ],
+        "ctas": 256,
+        "dependency_calibrations": {},
+        "operation_templates": 66,
+        "physical_service_cycles": {
+          "cu:CUBE": 53371.28478117645,
+          "cu:SIMD": 847159.9080459771,
+          "cu:TSM": 851968.0
+        },
+        "regions": 72704,
+        "register_budget": {
+          "capacity_bytes": 524288,
+          "capped": false,
+          "charged_bytes": 76288,
+          "requested_bytes": 76288,
+          "source": "tir_estimate",
+          "spill_modeled": false
+        },
+        "resident_ctas_per_cu": 6,
+        "templates": 32,
+        "work": {
+          "bytes:TSM": 109051904,
+          "executed_elements": 172556288,
+          "executed_flops": 2810183680,
+          "fragments": 163840,
+          "logical_bytes:read": 52797440,
+          "logical_bytes:write": 2097152,
+          "requested_bytes:read": 52797440,
+          "requested_bytes:write": 2097152,
+          "useful_elements": 172556288,
+          "useful_flops": 2810183680
+        }
+      },
+      "bundle_sha256": "af8f0164b1c6b9de414e61913ce995d2b99e8e3eca84955f3c2e52f3243c998d",
+      "mode": "baseline",
+      "status": "passed"
+    },
+    {
+      "accounting": {
+        "cost_sources": [
+          "cost.add.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+          "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+          "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+          "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+          "device.cfg explicit service; no cache lookup",
+          "effective-byte cache hierarchy",
+          "tile_peak.cube.float8_e4m3.float32: user_ppu17_card_peak_39cu_1300mhz_assumption"
+        ],
+        "ctas": 128,
+        "dependency_calibrations": {},
+        "operation_templates": 74,
+        "physical_service_cycles": {
+          "cu:CUBE": 53371.28478117645,
+          "cu:SIMD": 845879.9080459771,
+          "cu:TSM": 770048.0
+        },
+        "regions": 36352,
+        "register_budget": {
+          "capacity_bytes": 524288,
+          "capped": false,
+          "charged_bytes": 141824,
+          "requested_bytes": 141824,
+          "source": "tir_estimate",
+          "spill_modeled": false
+        },
+        "resident_ctas_per_cu": 3,
+        "templates": 32,
+        "work": {
+          "bytes:TSM": 98566144,
+          "executed_elements": 172392448,
+          "executed_flops": 2810183680,
+          "fragments": 163840,
+          "logical_bytes:read": 47390720,
+          "logical_bytes:write": 2097152,
+          "requested_bytes:read": 47390720,
+          "requested_bytes:write": 2097152,
+          "useful_elements": 172392448,
+          "useful_flops": 2810183680
+        }
+      },
+      "bundle_sha256": "d6ddf1a378a0dcb9512619a9776f0f851f2c2eb6610764e74c85465e2c8936e2",
+      "mode": "bn256",
+      "status": "passed"
+    },
+    {
+      "accounting": {
+        "cost_sources": [
+          "cost.add.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+          "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+          "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+          "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+          "device.cfg explicit service; no cache lookup",
+          "effective-byte cache hierarchy",
+          "tile_peak.cube.float8_e4m3.float32: user_ppu17_card_peak_39cu_1300mhz_assumption"
+        ],
+        "ctas": 512,
+        "dependency_calibrations": {},
+        "operation_templates": 66,
+        "physical_service_cycles": {
+          "cu:CUBE": 53371.28478117645,
+          "cu:SIMD": 849719.9080459771,
+          "cu:TSM": 1015808.0
+        },
+        "regions": 145408,
+        "register_budget": {
+          "capacity_bytes": 524288,
+          "capped": false,
+          "charged_bytes": 40448,
+          "requested_bytes": 40448,
+          "source": "tir_estimate",
+          "spill_modeled": false
+        },
+        "resident_ctas_per_cu": 12,
+        "templates": 32,
+        "work": {
+          "bytes:TSM": 130023424,
+          "executed_elements": 172883968,
+          "executed_flops": 2810183680,
+          "fragments": 163840,
+          "logical_bytes:read": 63610880,
+          "logical_bytes:write": 2097152,
+          "requested_bytes:read": 63610880,
+          "requested_bytes:write": 2097152,
+          "useful_elements": 172883968,
+          "useful_flops": 2810183680
+        }
+      },
+      "bundle_sha256": "fc6eb2b76e7738fc47540bd19f720aa770e1178fb1ac099ce1a955ad7b293920",
+      "mode": "bn64",
+      "status": "passed"
+    },
+    {
+      "accounting": {
+        "cost_sources": [
+          "cost.add.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+          "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+          "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+          "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+          "device.cfg explicit service; no cache lookup",
+          "effective-byte cache hierarchy",
+          "tile_peak.cube.float8_e4m3.float32: user_ppu17_card_peak_39cu_1300mhz_assumption"
+        ],
+        "ctas": 512,
+        "dependency_calibrations": {},
+        "operation_templates": 66,
+        "physical_service_cycles": {
+          "cu:CUBE": 53371.28478117645,
+          "cu:SIMD": 849719.9080459771,
+          "cu:TSM": 1015808.0
+        },
+        "regions": 145408,
+        "register_budget": {
+          "capacity_bytes": 524288,
+          "capped": false,
+          "charged_bytes": 40448,
+          "requested_bytes": 40448,
+          "source": "tir_estimate",
+          "spill_modeled": false
+        },
+        "resident_ctas_per_cu": 12,
+        "templates": 32,
+        "work": {
+          "bytes:TSM": 130023424,
+          "executed_elements": 172883968,
+          "executed_flops": 2810183680,
+          "fragments": 163840,
+          "logical_bytes:read": 63610880,
+          "logical_bytes:write": 2097152,
+          "requested_bytes:read": 63610880,
+          "requested_bytes:write": 2097152,
+          "useful_elements": 172883968,
+          "useful_flops": 2810183680
+        }
+      },
+      "bundle_sha256": "fc6eb2b76e7738fc47540bd19f720aa770e1178fb1ac099ce1a955ad7b293920",
+      "mode": "bn64-panel4",
+      "status": "passed"
+    },
+    {
+      "accounting": {
+        "cost_sources": [
+          "cost.add.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+          "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+          "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+          "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+          "device.cfg explicit service; no cache lookup",
+          "effective-byte cache hierarchy",
+          "tile_peak.cube.float8_e4m3.float32: user_ppu17_card_peak_39cu_1300mhz_assumption"
+        ],
+        "ctas": 256,
+        "dependency_calibrations": {},
+        "operation_templates": 126,
+        "physical_service_cycles": {
+          "cu:CUBE": 53371.284781176444,
+          "cu:SIMD": 847159.9080459774,
+          "cu:TSM": 851968.0
+        },
+        "regions": 72704,
+        "register_budget": {
+          "capacity_bytes": 524288,
+          "capped": false,
+          "charged_bytes": 98816,
+          "requested_bytes": 98816,
+          "source": "tir_estimate",
+          "spill_modeled": false
+        },
+        "resident_ctas_per_cu": 5,
+        "templates": 60,
+        "work": {
+          "bytes:TSM": 109051904,
+          "executed_elements": 172556288,
+          "executed_flops": 2810183680,
+          "fragments": 163840,
+          "logical_bytes:read": 52797440,
+          "logical_bytes:write": 2097152,
+          "requested_bytes:read": 52797440,
+          "requested_bytes:write": 2097152,
+          "useful_elements": 172556288,
+          "useful_flops": 2810183680
+        }
+      },
+      "bundle_sha256": "37ec998ca76952a433fa8ecde00fe9ca53229265274eca273db9e0ee8e7e05f7",
+      "mode": "stages4",
+      "status": "passed"
+    }
+  ]
+}
