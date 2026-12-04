@@ -161,6 +161,14 @@ memory 的 `repeat` 只计重数，不为独立读添加完成依赖。重复读
 - `vector` 读取 `cost.OP.INPUT.OUTPUT.0`，按与原生端相同的精确项/通配项优先级查表；
   服务为补齐元素数/rate；显式输入默认 **logical grain**，device TIR 提取使用 **lowered grain**。`elements` 是每块的有效元素数，
   每块独立向 grain 补齐；不能用任意切块改变真实执行粒度。不同 dtype 仍映射到同一 SIMD/SFU/SHFL。
+  可选 `rounding_groups` 显式保留不同物理执行组的取整边界，必须是正整数列表且总和等于
+  `elements`。服务量为 `sum(ceil(n / grain) * grain for n in rounding_groups) / rate`；
+  未提供时等价于 `[elements]`。把 `[4]`、`[12]` 两个独立执行操作合并为一个语法节点时，
+  应保留 `[4, 12]`，不能擅自改为 `[16]`。独立读写范围不足以证明能共用一次执行。
+  语义归约由 device IR 的调用位置、内部迭代、静态掩码和 Fragment 布局补充执行分组：
+  同一 shuffle 指令覆盖的多个逻辑输出只计一次参与线程工作量，各 warp 单独取整；
+  重复承载有效值的线程仍计入参与量。逻辑归约算术与输出范围保持独立，跨 warp 的 TSM
+  交换、屏障边界和 workspace 复用依赖保留。无法证明映射时明确报错，不按输出数猜测。
 - `cube` 读取 `cube.INPUT.OUTPUT` 的 m/n/k、II、L。服务为
   `ceil(M/m)*ceil(N/n)*ceil(K/k)*II`，报告有效/补齐 FLOPs 和分型数。
   MN 独立累加器不足时，还用 `(depth-1)*max(MN_frag*II,L)+MN_frag*II`

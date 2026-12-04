@@ -1,0 +1,4273 @@
+{
+  "schema": "gtsim.region.v2",
+  "arch": "ppu15",
+  "memory_model": "effective-byte-hierarchy",
+  "request_quantum_bytes": 1,
+  "provenance": "dual-stage semantic tile IR for hc_split_sinkhorn_kernel_; compiler-carried origin association",
+  "assumptions": [
+    "Tile arithmetic is charged once from semantic domains; lower reduction communication is a supplement, not duplicate arithmetic.",
+    "Logical pointwise streaming is a microarchitecture exploration approximation, not a claim about emitted instruction scheduling.",
+    "Each semantic memory expression charges its effective-byte union; packed sub-byte values and broadcasts do not multiply physical bytes by scalar consumer count.",
+    "Fill/reducer initialization evaluates its scalar value once per semantic invocation, then broadcasts; explicit Let-bound values are reused, separate expression occurrences are not implicitly CSE'd.",
+    "sum of final device local array allocations times thread count; scalar register liveness/spill not inferred",
+    "Whole-row reduction completion and physical workspace reuse are preserved; unsupported semantic/physical mappings reject prediction."
+  ],
+  "grid": [
+    256,
+    1,
+    1
+  ],
+  "launch_origin": [
+    0,
+    0,
+    0
+  ],
+  "swizzle": 0,
+  "lanes": 1,
+  "cta": {
+    "warps": 2,
+    "register_bytes": 1024,
+    "register_budget_kind": "tir_estimate",
+    "tsm_bytes": 96,
+    "source": "sum of final device local array allocations times thread count; scalar register liveness/spill not inferred"
+  },
+  "allocations": {
+    "buffer183": {
+      "storage": "register",
+      "bytes": 64,
+      "slots": 1,
+      "lane_stride": 0
+    },
+    "buffer241": {
+      "storage": "register",
+      "bytes": 16,
+      "slots": 1,
+      "lane_stride": 0
+    },
+    "buffer220": {
+      "storage": "register",
+      "bytes": 16,
+      "slots": 1,
+      "lane_stride": 0
+    },
+    "buffer269": {
+      "storage": "register",
+      "bytes": 16,
+      "slots": 1,
+      "lane_stride": 0
+    },
+    "physical146": {
+      "storage": "tsm",
+      "bytes": 96,
+      "slots": 1,
+      "lane_stride": 0
+    },
+    "global0": {
+      "storage": "global",
+      "bytes": 24576,
+      "slots": 1,
+      "lane_stride": 0
+    },
+    "global3": {
+      "storage": "global",
+      "bytes": 4096,
+      "slots": 1,
+      "lane_stride": 0
+    },
+    "global1": {
+      "storage": "global",
+      "bytes": 12,
+      "slots": 1,
+      "lane_stride": 0
+    },
+    "global2": {
+      "storage": "global",
+      "bytes": 96,
+      "slots": 1,
+      "lane_stride": 0
+    },
+    "global4": {
+      "storage": "global",
+      "bytes": 4096,
+      "slots": 1,
+      "lane_stride": 0
+    },
+    "global5": {
+      "storage": "global",
+      "bytes": 16384,
+      "slots": 1,
+      "lane_stride": 0
+    }
+  },
+  "views": {
+    "v0": {
+      "allocation": "physical146",
+      "offset": 0,
+      "shape": [
+        96
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          96
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v1": {
+      "allocation": "global0",
+      "offset": 0,
+      "shape": [
+        96
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          96
+        ]
+      ],
+      "shift": [
+        96,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v2": {
+      "allocation": "global3",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          16
+        ]
+      ],
+      "shift": [
+        16,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v3": {
+      "allocation": "physical146",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          16
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v4": {
+      "allocation": "global1",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v5": {
+      "allocation": "global2",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          16
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v6": {
+      "allocation": "global4",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          16
+        ]
+      ],
+      "shift": [
+        16,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v7": {
+      "allocation": "physical146",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          16,
+          32
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v8": {
+      "allocation": "global1",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          4,
+          8
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v9": {
+      "allocation": "global2",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          16,
+          32
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v10": {
+      "allocation": "buffer183",
+      "offset": 0,
+      "shape": [
+        64
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          64
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v11": {
+      "allocation": "physical146",
+      "offset": 0,
+      "shape": [
+        64
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          32,
+          96
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v12": {
+      "allocation": "global1",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          8,
+          12
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v13": {
+      "allocation": "global2",
+      "offset": 0,
+      "shape": [
+        64
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          32,
+          96
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v14": {
+      "allocation": "buffer269",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          16
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v15": {
+      "allocation": "buffer183",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          16
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v16": {
+      "allocation": "buffer269",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v17": {
+      "allocation": "buffer183",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          16,
+          32
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v18": {
+      "allocation": "buffer269",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          4,
+          8
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v19": {
+      "allocation": "buffer183",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          32,
+          48
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v20": {
+      "allocation": "buffer269",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          8,
+          12
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v21": {
+      "allocation": "buffer183",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          48,
+          64
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v22": {
+      "allocation": "buffer269",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          12,
+          16
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v23": {
+      "allocation": "buffer269",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          16
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v24": {
+      "allocation": "buffer241",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          16
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v25": {
+      "allocation": "buffer241",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v26": {
+      "allocation": "buffer241",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          4,
+          8
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v27": {
+      "allocation": "buffer241",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          8,
+          12
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v28": {
+      "allocation": "buffer241",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          12,
+          16
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v29": {
+      "allocation": "buffer241",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          16
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v30": {
+      "allocation": "buffer220",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          16
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v31": {
+      "allocation": "buffer183",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          32,
+          36
+        ],
+        [
+          48,
+          52
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v32": {
+      "allocation": "buffer220",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v33": {
+      "allocation": "buffer183",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          4,
+          8
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          36,
+          40
+        ],
+        [
+          52,
+          56
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v34": {
+      "allocation": "buffer220",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          4,
+          8
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v35": {
+      "allocation": "buffer183",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          8,
+          12
+        ],
+        [
+          24,
+          28
+        ],
+        [
+          40,
+          44
+        ],
+        [
+          56,
+          60
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v36": {
+      "allocation": "buffer220",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          8,
+          12
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v37": {
+      "allocation": "buffer183",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          12,
+          16
+        ],
+        [
+          28,
+          32
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          60,
+          64
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v38": {
+      "allocation": "buffer220",
+      "offset": 0,
+      "shape": [
+        4
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          12,
+          16
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v39": {
+      "allocation": "buffer220",
+      "offset": 0,
+      "shape": [
+        16
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          16
+        ]
+      ],
+      "shift": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v40": {
+      "allocation": "global5",
+      "offset": 0,
+      "shape": [
+        64
+      ],
+      "dtype": "uint8",
+      "ranges": [
+        [
+          0,
+          64
+        ]
+      ],
+      "shift": [
+        64,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "templates": [
+    {
+      "id": "r0",
+      "view": "v0",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op0; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "memory",
+          "depends": [],
+          "access": "read",
+          "allocation": "global0",
+          "ranges": [
+            [
+              0,
+              96
+            ]
+          ],
+          "shift": [
+            96,
+            0,
+            0,
+            0,
+            0
+          ],
+          "path": "kvd",
+          "request_bytes": 1,
+          "repeat": 1,
+          "logical_bytes": 96
+        },
+        {
+          "id": "o1",
+          "kind": "port",
+          "depends": [
+            "o0"
+          ],
+          "port": "TSM",
+          "bytes": 96
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "view": "v2",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op1; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "port",
+          "depends": [],
+          "port": "TSM",
+          "bytes": 16
+        },
+        {
+          "id": "o1",
+          "kind": "memory",
+          "depends": [],
+          "access": "read",
+          "allocation": "global1",
+          "ranges": [
+            [
+              0,
+              4
+            ]
+          ],
+          "shift": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "path": "kvd",
+          "request_bytes": 1,
+          "repeat": 1,
+          "logical_bytes": 4
+        },
+        {
+          "id": "o2",
+          "kind": "vector",
+          "depends": [
+            "o0",
+            "o1"
+          ],
+          "op": "mul",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o3",
+          "kind": "memory",
+          "depends": [],
+          "access": "read",
+          "allocation": "global2",
+          "ranges": [
+            [
+              0,
+              16
+            ]
+          ],
+          "shift": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "path": "kvd",
+          "request_bytes": 1,
+          "repeat": 1,
+          "logical_bytes": 16
+        },
+        {
+          "id": "o4",
+          "kind": "vector",
+          "depends": [
+            "o2",
+            "o3"
+          ],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o5",
+          "kind": "vector",
+          "depends": [
+            "o4"
+          ],
+          "op": "sub",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o6",
+          "kind": "vector",
+          "depends": [
+            "o5"
+          ],
+          "op": "exp",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o7",
+          "kind": "vector",
+          "depends": [
+            "o6"
+          ],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o8",
+          "kind": "vector",
+          "depends": [
+            "o7"
+          ],
+          "op": "div",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o9",
+          "kind": "vector",
+          "depends": [
+            "o8"
+          ],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o10",
+          "kind": "memory",
+          "depends": [
+            "o9"
+          ],
+          "access": "write",
+          "allocation": "global3",
+          "ranges": [
+            [
+              0,
+              16
+            ]
+          ],
+          "shift": [
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          "path": "kvd",
+          "request_bytes": 1,
+          "repeat": 1,
+          "logical_bytes": 16
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "view": "v6",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op2; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "port",
+          "depends": [],
+          "port": "TSM",
+          "bytes": 16
+        },
+        {
+          "id": "o1",
+          "kind": "memory",
+          "depends": [],
+          "access": "read",
+          "allocation": "global1",
+          "ranges": [
+            [
+              4,
+              8
+            ]
+          ],
+          "shift": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "path": "kvd",
+          "request_bytes": 1,
+          "repeat": 1,
+          "logical_bytes": 4
+        },
+        {
+          "id": "o2",
+          "kind": "vector",
+          "depends": [
+            "o0",
+            "o1"
+          ],
+          "op": "mul",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o3",
+          "kind": "memory",
+          "depends": [],
+          "access": "read",
+          "allocation": "global2",
+          "ranges": [
+            [
+              16,
+              32
+            ]
+          ],
+          "shift": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "path": "kvd",
+          "request_bytes": 1,
+          "repeat": 1,
+          "logical_bytes": 16
+        },
+        {
+          "id": "o4",
+          "kind": "vector",
+          "depends": [
+            "o2",
+            "o3"
+          ],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o5",
+          "kind": "vector",
+          "depends": [
+            "o4"
+          ],
+          "op": "sub",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o6",
+          "kind": "vector",
+          "depends": [
+            "o5"
+          ],
+          "op": "exp",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o7",
+          "kind": "vector",
+          "depends": [
+            "o6"
+          ],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o8",
+          "kind": "vector",
+          "depends": [
+            "o7"
+          ],
+          "op": "div",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o9",
+          "kind": "vector",
+          "depends": [
+            "o8"
+          ],
+          "op": "mul",
+          "dtype": "float32",
+          "elements": 4,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o10",
+          "kind": "memory",
+          "depends": [
+            "o9"
+          ],
+          "access": "write",
+          "allocation": "global4",
+          "ranges": [
+            [
+              0,
+              16
+            ]
+          ],
+          "shift": [
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          "path": "kvd",
+          "request_bytes": 1,
+          "repeat": 1,
+          "logical_bytes": 16
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "view": "v10",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op3; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "port",
+          "depends": [],
+          "port": "TSM",
+          "bytes": 64
+        },
+        {
+          "id": "o1",
+          "kind": "memory",
+          "depends": [],
+          "access": "read",
+          "allocation": "global1",
+          "ranges": [
+            [
+              8,
+              12
+            ]
+          ],
+          "shift": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "path": "kvd",
+          "request_bytes": 1,
+          "repeat": 1,
+          "logical_bytes": 4
+        },
+        {
+          "id": "o2",
+          "kind": "vector",
+          "depends": [
+            "o0",
+            "o1"
+          ],
+          "op": "mul",
+          "dtype": "float32",
+          "elements": 16,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o3",
+          "kind": "memory",
+          "depends": [],
+          "access": "read",
+          "allocation": "global2",
+          "ranges": [
+            [
+              32,
+              96
+            ]
+          ],
+          "shift": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "path": "kvd",
+          "request_bytes": 1,
+          "repeat": 1,
+          "logical_bytes": 64
+        },
+        {
+          "id": "o4",
+          "kind": "vector",
+          "depends": [
+            "o2",
+            "o3"
+          ],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 16,
+          "grain_mode": "logical"
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "view": "v16",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op4; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "vector",
+          "depends": [],
+          "op": "max",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o1",
+          "kind": "vector",
+          "depends": [],
+          "op": "max",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o2",
+          "kind": "vector",
+          "depends": [],
+          "op": "max",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o3",
+          "kind": "vector",
+          "depends": [],
+          "op": "max",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o4",
+          "kind": "vector",
+          "depends": [
+            "o0",
+            "o1",
+            "o2",
+            "o3"
+          ],
+          "op": "shuffle_xor",
+          "dtype": "float32",
+          "elements": 64,
+          "rounding_groups": [
+            32,
+            32
+          ],
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o5",
+          "kind": "vector",
+          "depends": [
+            "o4"
+          ],
+          "op": "shuffle_xor",
+          "dtype": "float32",
+          "elements": 64,
+          "rounding_groups": [
+            32,
+            32
+          ],
+          "grain_mode": "logical"
+        }
+      ]
+    },
+    {
+      "id": "r5",
+      "view": "v10",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op5; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "vector",
+          "depends": [],
+          "op": "sub",
+          "dtype": "float32",
+          "elements": 16,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o1",
+          "kind": "vector",
+          "depends": [
+            "o0"
+          ],
+          "op": "exp",
+          "dtype": "float32",
+          "elements": 16,
+          "grain_mode": "logical"
+        }
+      ]
+    },
+    {
+      "id": "r6",
+      "view": "v25",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op6; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o1",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o2",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o3",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o4",
+          "kind": "vector",
+          "depends": [
+            "o0",
+            "o1",
+            "o2",
+            "o3"
+          ],
+          "op": "shuffle_xor",
+          "dtype": "float32",
+          "elements": 64,
+          "rounding_groups": [
+            32,
+            32
+          ],
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o5",
+          "kind": "vector",
+          "depends": [
+            "o4"
+          ],
+          "op": "shuffle_xor",
+          "dtype": "float32",
+          "elements": 64,
+          "rounding_groups": [
+            32,
+            32
+          ],
+          "grain_mode": "logical"
+        }
+      ]
+    },
+    {
+      "id": "r7",
+      "view": "v10",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op7; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "vector",
+          "depends": [],
+          "op": "div",
+          "dtype": "float32",
+          "elements": 16,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o1",
+          "kind": "vector",
+          "depends": [
+            "o0"
+          ],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 16,
+          "grain_mode": "logical"
+        }
+      ]
+    },
+    {
+      "id": "r8",
+      "view": "v32",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op8; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o1",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o2",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o3",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o4",
+          "kind": "vector",
+          "depends": [
+            "o0",
+            "o1",
+            "o2",
+            "o3"
+          ],
+          "op": "shuffle_xor",
+          "dtype": "float32",
+          "elements": 64,
+          "rounding_groups": [
+            32,
+            32
+          ],
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o5",
+          "kind": "vector",
+          "depends": [
+            "o4"
+          ],
+          "op": "shuffle_xor",
+          "dtype": "float32",
+          "elements": 64,
+          "rounding_groups": [
+            32,
+            32
+          ],
+          "grain_mode": "logical"
+        }
+      ]
+    },
+    {
+      "id": "r9",
+      "view": "v10",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op9; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 16,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o1",
+          "kind": "vector",
+          "depends": [
+            "o0"
+          ],
+          "op": "div",
+          "dtype": "float32",
+          "elements": 16,
+          "grain_mode": "logical"
+        }
+      ]
+    },
+    {
+      "id": "r10",
+      "view": "v25",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op10; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o1",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o2",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o3",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o4",
+          "kind": "vector",
+          "depends": [
+            "o0",
+            "o1",
+            "o2",
+            "o3"
+          ],
+          "op": "shuffle_xor",
+          "dtype": "float32",
+          "elements": 64,
+          "rounding_groups": [
+            32,
+            32
+          ],
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o5",
+          "kind": "vector",
+          "depends": [
+            "o4"
+          ],
+          "op": "shuffle_xor",
+          "dtype": "float32",
+          "elements": 64,
+          "rounding_groups": [
+            32,
+            32
+          ],
+          "grain_mode": "logical"
+        }
+      ]
+    },
+    {
+      "id": "r11",
+      "view": "v10",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op11; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 16,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o1",
+          "kind": "vector",
+          "depends": [
+            "o0"
+          ],
+          "op": "div",
+          "dtype": "float32",
+          "elements": 16,
+          "grain_mode": "logical"
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "view": "v32",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op12; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o1",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o2",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o3",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 3,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o4",
+          "kind": "vector",
+          "depends": [
+            "o0",
+            "o1",
+            "o2",
+            "o3"
+          ],
+          "op": "shuffle_xor",
+          "dtype": "float32",
+          "elements": 64,
+          "rounding_groups": [
+            32,
+            32
+          ],
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o5",
+          "kind": "vector",
+          "depends": [
+            "o4"
+          ],
+          "op": "shuffle_xor",
+          "dtype": "float32",
+          "elements": 64,
+          "rounding_groups": [
+            32,
+            32
+          ],
+          "grain_mode": "logical"
+        }
+      ]
+    },
+    {
+      "id": "r13",
+      "view": "v10",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op13; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "vector",
+          "depends": [],
+          "op": "add",
+          "dtype": "float32",
+          "elements": 16,
+          "grain_mode": "logical"
+        },
+        {
+          "id": "o1",
+          "kind": "vector",
+          "depends": [
+            "o0"
+          ],
+          "op": "div",
+          "dtype": "float32",
+          "elements": 16,
+          "grain_mode": "logical"
+        }
+      ]
+    },
+    {
+      "id": "r14",
+      "view": "v40",
+      "chunks": 1,
+      "execution": "dag",
+      "evidence": "semantic origin op14; logical tile domain, physical supplement by compiler-carried ID",
+      "operations": [
+        {
+          "id": "o0",
+          "kind": "memory",
+          "depends": [],
+          "access": "write",
+          "allocation": "global5",
+          "ranges": [
+            [
+              0,
+              64
+            ]
+          ],
+          "shift": [
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "path": "kvd",
+          "request_bytes": 1,
+          "repeat": 1,
+          "logical_bytes": 64
+        }
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "id": "p0",
+      "iterations": 1,
+      "window": 1,
+      "regions": [
+        {
+          "id": "r0",
+          "template": "r0",
+          "reads": [
+            "v1"
+          ],
+          "writes": [
+            "v0"
+          ],
+          "depends": []
+        },
+        {
+          "id": "r1",
+          "template": "r1",
+          "reads": [
+            "v3",
+            "v4",
+            "v5"
+          ],
+          "writes": [
+            "v2"
+          ],
+          "depends": [
+            {
+              "region": "r0",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v2",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "template": "r2",
+          "reads": [
+            "v7",
+            "v8",
+            "v9"
+          ],
+          "writes": [
+            "v6"
+          ],
+          "depends": [
+            {
+              "region": "r0",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v6",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "template": "r3",
+          "reads": [
+            "v11",
+            "v12",
+            "v13"
+          ],
+          "writes": [
+            "v10"
+          ],
+          "depends": [
+            {
+              "region": "r0",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v10",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            }
+          ]
+        },
+        {
+          "id": "r4",
+          "template": "r4",
+          "reads": [
+            "v15",
+            "v17",
+            "v19",
+            "v21"
+          ],
+          "writes": [
+            "v16",
+            "v18",
+            "v20",
+            "v22"
+          ],
+          "depends": [
+            {
+              "region": "r3",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v16",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            }
+          ]
+        },
+        {
+          "id": "r5",
+          "template": "r5",
+          "reads": [
+            "v10",
+            "v23"
+          ],
+          "writes": [
+            "v10"
+          ],
+          "depends": [
+            {
+              "region": "r3",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v10",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            },
+            {
+              "region": "r4",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v10",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            }
+          ]
+        },
+        {
+          "id": "r6",
+          "template": "r6",
+          "reads": [
+            "v15",
+            "v17",
+            "v19",
+            "v21"
+          ],
+          "writes": [
+            "v25",
+            "v26",
+            "v27",
+            "v28"
+          ],
+          "depends": [
+            {
+              "region": "r5",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v25",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            }
+          ]
+        },
+        {
+          "id": "r7",
+          "template": "r7",
+          "reads": [
+            "v10",
+            "v29"
+          ],
+          "writes": [
+            "v10"
+          ],
+          "depends": [
+            {
+              "region": "r5",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v10",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            },
+            {
+              "region": "r6",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v10",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            }
+          ]
+        },
+        {
+          "id": "r8",
+          "template": "r8",
+          "reads": [
+            "v31",
+            "v33",
+            "v35",
+            "v37"
+          ],
+          "writes": [
+            "v32",
+            "v34",
+            "v36",
+            "v38"
+          ],
+          "depends": [
+            {
+              "region": "r7",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v32",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            }
+          ]
+        },
+        {
+          "id": "r9",
+          "template": "r9",
+          "reads": [
+            "v10",
+            "v39"
+          ],
+          "writes": [
+            "v10"
+          ],
+          "depends": [
+            {
+              "region": "r7",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v10",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            },
+            {
+              "region": "r8",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v10",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            }
+          ]
+        }
+      ],
+      "boundary_reason": "conservative structured sequential loop/statement boundary; no inferred software pipeline"
+    },
+    {
+      "id": "p1",
+      "iterations": 19,
+      "window": 4,
+      "regions": [
+        {
+          "id": "r10",
+          "template": "r10",
+          "reads": [
+            "v15",
+            "v17",
+            "v19",
+            "v21"
+          ],
+          "writes": [
+            "v25",
+            "v26",
+            "v27",
+            "v28"
+          ],
+          "depends": [
+            {
+              "region": "r10",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v25",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            },
+            {
+              "region": "r11",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v25",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            },
+            {
+              "region": "r13",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v25",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            },
+            {
+              "region": "r12",
+              "distance": 1,
+              "lanes": "all",
+              "event": "complete",
+              "view": "v25",
+              "reason": "preceding iteration's explicit synchronization",
+              "initial": "ready"
+            }
+          ]
+        },
+        {
+          "id": "r11",
+          "template": "r11",
+          "reads": [
+            "v10",
+            "v29"
+          ],
+          "writes": [
+            "v10"
+          ],
+          "depends": [
+            {
+              "region": "r10",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v10",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            },
+            {
+              "region": "r10",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v10",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            },
+            {
+              "region": "r11",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v10",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            },
+            {
+              "region": "r12",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v10",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            },
+            {
+              "region": "r13",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v10",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            }
+          ]
+        },
+        {
+          "id": "r12",
+          "template": "r12",
+          "reads": [
+            "v31",
+            "v33",
+            "v35",
+            "v37"
+          ],
+          "writes": [
+            "v32",
+            "v34",
+            "v36",
+            "v38"
+          ],
+          "depends": [
+            {
+              "region": "r11",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v32",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            },
+            {
+              "region": "r11",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v32",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            },
+            {
+              "region": "r12",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v32",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            },
+            {
+              "region": "r13",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v32",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            }
+          ]
+        },
+        {
+          "id": "r13",
+          "template": "r13",
+          "reads": [
+            "v10",
+            "v39"
+          ],
+          "writes": [
+            "v10"
+          ],
+          "depends": [
+            {
+              "region": "r11",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v10",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            },
+            {
+              "region": "r12",
+              "distance": 0,
+              "lanes": "same",
+              "view": "v10",
+              "event": "complete",
+              "reason": "range RAW/WAR/WAW or preceding barrier"
+            },
+            {
+              "region": "r10",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v10",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            },
+            {
+              "region": "r11",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v10",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            },
+            {
+              "region": "r12",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v10",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            },
+            {
+              "region": "r13",
+              "distance": 1,
+              "lanes": "same",
+              "event": "complete",
+              "view": "v10",
+              "reason": "translated loop RAW/WAR/WAW; release before physical buffer reuse",
+              "initial": "ready"
+            }
+          ]
+        }
+      ],
+      "boundary_reason": "dependency-ready iteration domains; host batches impose no admission limit",
+      "window_kind": "software"
+    },
+    {
+      "id": "p2",
+      "iterations": 1,
+      "window": 1,
+      "regions": [
+        {
+          "id": "r14",
+          "template": "r14",
+          "reads": [
+            "v10"
+          ],
+          "writes": [
+            "v40"
+          ],
+          "depends": []
+        }
+      ],
+      "boundary_reason": "conservative structured sequential loop/statement boundary; no inferred software pipeline"
+    }
+  ],
+  "analysis": {
+    "frontend": "dual-stage-tile-ir-v1",
+    "source_objects": 891,
+    "warp_nodes_created": 0,
+    "reasons": [],
+    "region_templates": 15,
+    "temporary_register_bound_bytes": 0,
+    "register_sample_cache": {
+      "hits": 0,
+      "misses": 5
+    },
+    "region_origins": {
+      "r0": "op0",
+      "r1": "op1",
+      "r2": "op2",
+      "r3": "op3",
+      "r4": "op4",
+      "r5": "op5",
+      "r6": "op6",
+      "r7": "op7",
+      "r8": "op8",
+      "r9": "op9",
+      "r10": "op10",
+      "r11": "op11",
+      "r12": "op12",
+      "r13": "op13",
+      "r14": "op14"
+    },
+    "boundaries": [
+      {
+        "region": "r4",
+        "category": "algorithm",
+        "reason": "reduction output waits for its full semantic reduction axis"
+      },
+      {
+        "region": "r6",
+        "category": "algorithm",
+        "reason": "reduction output waits for its full semantic reduction axis"
+      },
+      {
+        "region": "r8",
+        "category": "algorithm",
+        "reason": "reduction output waits for its full semantic reduction axis"
+      },
+      {
+        "region": "r10",
+        "category": "algorithm",
+        "reason": "reduction output waits for its full semantic reduction axis"
+      },
+      {
+        "region": "r12",
+        "category": "algorithm",
+        "reason": "reduction output waits for its full semantic reduction axis"
+      },
+      {
+        "region": "r0",
+        "category": "analysis",
+        "reason": "r0: complete boundary (memory, synchronization, reduction or unproved partition)"
+      },
+      {
+        "region": "r1",
+        "category": "analysis",
+        "reason": "r1: complete boundary (memory, synchronization, reduction or unproved partition)"
+      },
+      {
+        "region": "r2",
+        "category": "analysis",
+        "reason": "r2: complete boundary (memory, synchronization, reduction or unproved partition)"
+      },
+      {
+        "region": "r3",
+        "category": "analysis",
+        "reason": "r3: complete boundary (memory, synchronization, reduction or unproved partition)"
+      },
+      {
+        "region": "r5",
+        "category": "analysis",
+        "reason": "r5: complete boundary (memory, synchronization, reduction or unproved partition)"
+      },
+      {
+        "region": "r7",
+        "category": "analysis",
+        "reason": "r7: complete boundary (memory, synchronization, reduction or unproved partition)"
+      },
+      {
+        "region": "r9",
+        "category": "analysis",
+        "reason": "r9: complete boundary (memory, synchronization, reduction or unproved partition)"
+      },
+      {
+        "region": "r11",
+        "category": "analysis",
+        "reason": "r11: complete boundary (memory, synchronization, reduction or unproved partition)"
+      },
+      {
+        "region": "r13",
+        "category": "analysis",
+        "reason": "r13: complete boundary (memory, synchronization, reduction or unproved partition)"
+      },
+      {
+        "region": "r14",
+        "category": "analysis",
+        "reason": "r14: complete boundary (memory, synchronization, reduction or unproved partition)"
+      }
+    ],
+    "reduction_execution_groups": [
+      {
+        "origin": "op4",
+        "region": "r4",
+        "outputs": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "calls": [
+          {
+            "call": 0,
+            "node": 383,
+            "instance": [],
+            "order": [
+              0,
+              2,
+              0
+            ],
+            "threads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31
+            ],
+            "outputs": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "output_threads": {
+              "0": [
+                0,
+                1,
+                2,
+                3,
+                16,
+                17,
+                18,
+                19
+              ],
+              "1": [
+                4,
+                5,
+                6,
+                7,
+                20,
+                21,
+                22,
+                23
+              ],
+              "2": [
+                8,
+                9,
+                10,
+                11,
+                24,
+                25,
+                26,
+                27
+              ],
+              "3": [
+                12,
+                13,
+                14,
+                15,
+                28,
+                29,
+                30,
+                31
+              ]
+            },
+            "span": 4,
+            "stride": 1,
+            "offset": 0,
+            "dtype": "float32"
+          },
+          {
+            "call": 0,
+            "node": 383,
+            "instance": [],
+            "order": [
+              0,
+              2,
+              0
+            ],
+            "threads": [
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ],
+            "outputs": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "output_threads": {
+              "0": [
+                32,
+                33,
+                34,
+                35,
+                48,
+                49,
+                50,
+                51
+              ],
+              "1": [
+                36,
+                37,
+                38,
+                39,
+                52,
+                53,
+                54,
+                55
+              ],
+              "2": [
+                40,
+                41,
+                42,
+                43,
+                56,
+                57,
+                58,
+                59
+              ],
+              "3": [
+                44,
+                45,
+                46,
+                47,
+                60,
+                61,
+                62,
+                63
+              ]
+            },
+            "span": 4,
+            "stride": 1,
+            "offset": 0,
+            "dtype": "float32"
+          }
+        ]
+      },
+      {
+        "origin": "op6",
+        "region": "r6",
+        "outputs": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "calls": [
+          {
+            "call": 0,
+            "node": 434,
+            "instance": [],
+            "order": [
+              0,
+              2,
+              0
+            ],
+            "threads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31
+            ],
+            "outputs": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "output_threads": {
+              "0": [
+                0,
+                1,
+                2,
+                3,
+                16,
+                17,
+                18,
+                19
+              ],
+              "1": [
+                4,
+                5,
+                6,
+                7,
+                20,
+                21,
+                22,
+                23
+              ],
+              "2": [
+                8,
+                9,
+                10,
+                11,
+                24,
+                25,
+                26,
+                27
+              ],
+              "3": [
+                12,
+                13,
+                14,
+                15,
+                28,
+                29,
+                30,
+                31
+              ]
+            },
+            "span": 4,
+            "stride": 1,
+            "offset": 0,
+            "dtype": "float32"
+          },
+          {
+            "call": 0,
+            "node": 434,
+            "instance": [],
+            "order": [
+              0,
+              2,
+              0
+            ],
+            "threads": [
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ],
+            "outputs": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "output_threads": {
+              "0": [
+                32,
+                33,
+                34,
+                35,
+                48,
+                49,
+                50,
+                51
+              ],
+              "1": [
+                36,
+                37,
+                38,
+                39,
+                52,
+                53,
+                54,
+                55
+              ],
+              "2": [
+                40,
+                41,
+                42,
+                43,
+                56,
+                57,
+                58,
+                59
+              ],
+              "3": [
+                44,
+                45,
+                46,
+                47,
+                60,
+                61,
+                62,
+                63
+              ]
+            },
+            "span": 4,
+            "stride": 1,
+            "offset": 0,
+            "dtype": "float32"
+          }
+        ]
+      },
+      {
+        "origin": "op8",
+        "region": "r8",
+        "outputs": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "calls": [
+          {
+            "call": 0,
+            "node": 483,
+            "instance": [],
+            "order": [
+              0,
+              2,
+              0
+            ],
+            "threads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31
+            ],
+            "outputs": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "output_threads": {
+              "0": [
+                0,
+                4,
+                8,
+                12,
+                16,
+                20,
+                24,
+                28
+              ],
+              "1": [
+                1,
+                5,
+                9,
+                13,
+                17,
+                21,
+                25,
+                29
+              ],
+              "2": [
+                2,
+                6,
+                10,
+                14,
+                18,
+                22,
+                26,
+                30
+              ],
+              "3": [
+                3,
+                7,
+                11,
+                15,
+                19,
+                23,
+                27,
+                31
+              ]
+            },
+            "span": 16,
+            "stride": 4,
+            "offset": 0,
+            "dtype": "float32"
+          },
+          {
+            "call": 0,
+            "node": 483,
+            "instance": [],
+            "order": [
+              0,
+              2,
+              0
+            ],
+            "threads": [
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ],
+            "outputs": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "output_threads": {
+              "0": [
+                32,
+                36,
+                40,
+                44,
+                48,
+                52,
+                56,
+                60
+              ],
+              "1": [
+                33,
+                37,
+                41,
+                45,
+                49,
+                53,
+                57,
+                61
+              ],
+              "2": [
+                34,
+                38,
+                42,
+                46,
+                50,
+                54,
+                58,
+                62
+              ],
+              "3": [
+                35,
+                39,
+                43,
+                47,
+                51,
+                55,
+                59,
+                63
+              ]
+            },
+            "span": 16,
+            "stride": 4,
+            "offset": 0,
+            "dtype": "float32"
+          }
+        ]
+      },
+      {
+        "origin": "op10",
+        "region": "r10",
+        "outputs": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "calls": [
+          {
+            "call": 0,
+            "node": 537,
+            "instance": [],
+            "order": [
+              0,
+              2,
+              0
+            ],
+            "threads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31
+            ],
+            "outputs": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "output_threads": {
+              "0": [
+                0,
+                1,
+                2,
+                3,
+                16,
+                17,
+                18,
+                19
+              ],
+              "1": [
+                4,
+                5,
+                6,
+                7,
+                20,
+                21,
+                22,
+                23
+              ],
+              "2": [
+                8,
+                9,
+                10,
+                11,
+                24,
+                25,
+                26,
+                27
+              ],
+              "3": [
+                12,
+                13,
+                14,
+                15,
+                28,
+                29,
+                30,
+                31
+              ]
+            },
+            "span": 4,
+            "stride": 1,
+            "offset": 0,
+            "dtype": "float32"
+          },
+          {
+            "call": 0,
+            "node": 537,
+            "instance": [],
+            "order": [
+              0,
+              2,
+              0
+            ],
+            "threads": [
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ],
+            "outputs": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "output_threads": {
+              "0": [
+                32,
+                33,
+                34,
+                35,
+                48,
+                49,
+                50,
+                51
+              ],
+              "1": [
+                36,
+                37,
+                38,
+                39,
+                52,
+                53,
+                54,
+                55
+              ],
+              "2": [
+                40,
+                41,
+                42,
+                43,
+                56,
+                57,
+                58,
+                59
+              ],
+              "3": [
+                44,
+                45,
+                46,
+                47,
+                60,
+                61,
+                62,
+                63
+              ]
+            },
+            "span": 4,
+            "stride": 1,
+            "offset": 0,
+            "dtype": "float32"
+          }
+        ]
+      },
+      {
+        "origin": "op12",
+        "region": "r12",
+        "outputs": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "calls": [
+          {
+            "call": 0,
+            "node": 585,
+            "instance": [],
+            "order": [
+              0,
+              2,
+              0
+            ],
+            "threads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31
+            ],
+            "outputs": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "output_threads": {
+              "0": [
+                0,
+                4,
+                8,
+                12,
+                16,
+                20,
+                24,
+                28
+              ],
+              "1": [
+                1,
+                5,
+                9,
+                13,
+                17,
+                21,
+                25,
+                29
+              ],
+              "2": [
+                2,
+                6,
+                10,
+                14,
+                18,
+                22,
+                26,
+                30
+              ],
+              "3": [
+                3,
+                7,
+                11,
+                15,
+                19,
+                23,
+                27,
+                31
+              ]
+            },
+            "span": 16,
+            "stride": 4,
+            "offset": 0,
+            "dtype": "float32"
+          },
+          {
+            "call": 0,
+            "node": 585,
+            "instance": [],
+            "order": [
+              0,
+              2,
+              0
+            ],
+            "threads": [
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ],
+            "outputs": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "output_threads": {
+              "0": [
+                32,
+                36,
+                40,
+                44,
+                48,
+                52,
+                56,
+                60
+              ],
+              "1": [
+                33,
+                37,
+                41,
+                45,
+                49,
+                53,
+                57,
+                61
+              ],
+              "2": [
+                34,
+                38,
+                42,
+                46,
+                50,
+                54,
+                58,
+                62
+              ],
+              "3": [
+                35,
+                39,
+                43,
+                47,
+                51,
+                55,
+                59,
+                63
+              ]
+            },
+            "span": 16,
+            "stride": 4,
+            "offset": 0,
+            "dtype": "float32"
+          }
+        ]
+      }
+    ],
+    "implementation": {
+      "register_bytes": 1024,
+      "tsm_bytes": 96,
+      "threads": 64,
+      "buffer_mapping": {
+        "buf6": {
+          "allocation": "physical146",
+          "offset": 0
+        },
+        "buf7": {
+          "allocation": "physical159",
+          "offset": 0
+        }
+      },
+      "register_source": "sum of final device local array allocations times thread count; scalar register liveness/spill not inferred",
+      "allocations": {
+        "physical146": {
+          "bytes": 96,
+          "scope": "shared.dyn",
+          "node": 154
+        },
+        "physical159": {
+          "bytes": 4,
+          "scope": "local",
+          "node": 167
+        },
+        "physical171": {
+          "bytes": 4,
+          "scope": "local",
+          "node": 179
+        },
+        "physical183": {
+          "bytes": 4,
+          "scope": "local",
+          "node": 191
+        },
+        "physical195": {
+          "bytes": 4,
+          "scope": "local",
+          "node": 203
+        }
+      },
+      "operations": {
+        "op0": {
+          "device_nodes": [
+            263
+          ],
+          "calls": [],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": null,
+          "local_arithmetic": false
+        },
+        "op1": {
+          "device_nodes": [
+            291
+          ],
+          "calls": [
+            "tirx.sigmoid"
+          ],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": null,
+          "local_arithmetic": false
+        },
+        "op2": {
+          "device_nodes": [
+            329
+          ],
+          "calls": [
+            "tirx.sigmoid"
+          ],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": null,
+          "local_arithmetic": false
+        },
+        "op3": {
+          "device_nodes": [
+            355
+          ],
+          "calls": [],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": null,
+          "local_arithmetic": false
+        },
+        "op4": {
+          "device_nodes": [
+            389
+          ],
+          "calls": [
+            "tirx.call_extern:tl::AllReduce<tl::MaxOp, 4, 1, 0>::run"
+          ],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": {
+            "op": "Max",
+            "span": 4,
+            "stride": 1,
+            "offset": 0,
+            "node": 383
+          },
+          "local_arithmetic": false
+        },
+        "op5": {
+          "device_nodes": [
+            408
+          ],
+          "calls": [
+            "tirx.exp"
+          ],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": null,
+          "local_arithmetic": false
+        },
+        "op6": {
+          "device_nodes": [
+            440
+          ],
+          "calls": [
+            "tirx.call_extern:tl::AllReduce<tl::SumOp, 4, 1, 0>::run"
+          ],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": {
+            "op": "Sum",
+            "span": 4,
+            "stride": 1,
+            "offset": 0,
+            "node": 434
+          },
+          "local_arithmetic": false
+        },
+        "op7": {
+          "device_nodes": [
+            457
+          ],
+          "calls": [],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": null,
+          "local_arithmetic": true
+        },
+        "op8": {
+          "device_nodes": [
+            489
+          ],
+          "calls": [
+            "tirx.call_extern:tl::AllReduce<tl::SumOp, 16, 4, 0>::run"
+          ],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": {
+            "op": "Sum",
+            "span": 16,
+            "stride": 4,
+            "offset": 0,
+            "node": 483
+          },
+          "local_arithmetic": false
+        },
+        "op9": {
+          "device_nodes": [
+            506
+          ],
+          "calls": [],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": null,
+          "local_arithmetic": true
+        },
+        "op10": {
+          "device_nodes": [
+            543
+          ],
+          "calls": [
+            "tirx.call_extern:tl::AllReduce<tl::SumOp, 4, 1, 0>::run"
+          ],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": {
+            "op": "Sum",
+            "span": 4,
+            "stride": 1,
+            "offset": 0,
+            "node": 537
+          },
+          "local_arithmetic": false
+        },
+        "op11": {
+          "device_nodes": [
+            560
+          ],
+          "calls": [],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": null,
+          "local_arithmetic": true
+        },
+        "op12": {
+          "device_nodes": [
+            591
+          ],
+          "calls": [
+            "tirx.call_extern:tl::AllReduce<tl::SumOp, 16, 4, 0>::run"
+          ],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": {
+            "op": "Sum",
+            "span": 16,
+            "stride": 4,
+            "offset": 0,
+            "node": 585
+          },
+          "local_arithmetic": false
+        },
+        "op13": {
+          "device_nodes": [
+            608
+          ],
+          "calls": [],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": null,
+          "local_arithmetic": true
+        },
+        "op14": {
+          "device_nodes": [
+            632
+          ],
+          "calls": [],
+          "aiu": false,
+          "other_async": false,
+          "matrix_types": [],
+          "reduction": null,
+          "local_arithmetic": false
+        }
+      },
+      "semantic_register_bytes": 112
+    },
+    "layout_nodes": {
+      "191": 216,
+      "227": 237,
+      "248": 265,
+      "276": 293
+    },
+    "streaming_regions": [],
+    "conservative_boundaries": [
+      "r0: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r1: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r2: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r3: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r4: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r5: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r6: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r7: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r8: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r9: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r10: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r11: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r12: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r13: complete boundary (memory, synchronization, reduction or unproved partition)",
+      "r14: complete boundary (memory, synchronization, reduction or unproved partition)"
+    ],
+    "pipeline_status": "proved partitions with explicitly reported conservative boundaries",
+    "origin_associations": {
+      "semantic": {
+        "op0": [
+          380
+        ],
+        "op1": [
+          408
+        ],
+        "op2": [
+          454
+        ],
+        "op3": [
+          501
+        ],
+        "op4": [
+          539
+        ],
+        "op5": [
+          564
+        ],
+        "op6": [
+          599
+        ],
+        "op7": [
+          622
+        ],
+        "op8": [
+          656
+        ],
+        "op9": [
+          679
+        ],
+        "op10": [
+          719
+        ],
+        "op11": [
+          742
+        ],
+        "op12": [
+          776
+        ],
+        "op13": [
+          799
+        ],
+        "op14": [
+          835
+        ]
+      },
+      "materialized": {
+        "op0": [
+          380
+        ],
+        "op1": [
+          408
+        ],
+        "op2": [
+          454
+        ],
+        "op3": [
+          501
+        ],
+        "op4": [
+          539
+        ],
+        "op5": [
+          564
+        ],
+        "op6": [
+          599
+        ],
+        "op7": [
+          622
+        ],
+        "op8": [
+          656
+        ],
+        "op9": [
+          679
+        ],
+        "op10": [
+          719
+        ],
+        "op11": [
+          742
+        ],
+        "op12": [
+          776
+        ],
+        "op13": [
+          799
+        ],
+        "op14": [
+          835
+        ]
+      },
+      "tile_lowered": {
+        "op0": [
+          382
+        ],
+        "op1": [
+          413
+        ],
+        "op2": [
+          451
+        ],
+        "op3": [
+          483
+        ],
+        "op4": [
+          524
+        ],
+        "op5": [
+          544
+        ],
+        "op6": [
+          582
+        ],
+        "op7": [
+          600
+        ],
+        "op8": [
+          638
+        ],
+        "op9": [
+          656
+        ],
+        "op10": [
+          699
+        ],
+        "op11": [
+          717
+        ],
+        "op12": [
+          754
+        ],
+        "op13": [
+          772
+        ],
+        "op14": [
+          810
+        ]
+      },
+      "device": {
+        "op0": [
+          263
+        ],
+        "op1": [
+          291
+        ],
+        "op2": [
+          329
+        ],
+        "op3": [
+          355
+        ],
+        "op4": [
+          389
+        ],
+        "op5": [
+          408
+        ],
+        "op6": [
+          440
+        ],
+        "op7": [
+          457
+        ],
+        "op8": [
+          489
+        ],
+        "op9": [
+          506
+        ],
+        "op10": [
+          543
+        ],
+        "op11": [
+          560
+        ],
+        "op12": [
+          591
+        ],
+        "op13": [
+          608
+        ],
+        "op14": [
+          632
+        ]
+      }
+    },
+    "bundle_sha256": "026d612d7fe726c84e5d46b0b730d0a2176ca02dc7a6a9f496e6a574d90ee958",
+    "compiler_provenance": {
+      "compiler_commit": "cd65f13dbffffef1d72fed6620c74886cb1ab877",
+      "compiler_files": {
+        "tilelang/ppu/pipeline.py": "8da2be0e73c3814da77363b5b24a1db878ca8ade6394a789e2f7f30dc773b17d",
+        "tilelang/engine/lower.py": "9954e8854ee8ccb1d94a822bcb7657bf3ba401a09b2fb2a352274da5f0f11dd9"
+      },
+      "target": "ppu_15",
+      "pass_configs": {
+        "tl.disable_warp_specialized": true,
+        "tl.disable_tma_lower": true
+      },
+      "bindings": {
+        "name": "sinkhorn_t256",
+        "family": "hc_split_sinkhorn_kernel",
+        "shapes": {
+          "n": 256,
+          "hc": 4
+        },
+        "options": {
+          "iters": 20,
+          "eps": 1e-06
+        },
+        "group": "mhc",
+        "source_symbol": "hc_split_sinkhorn",
+        "backend": "tilelang",
+        "shape_origin": "official model widths; benchmark-selected batch/tokens/context; TP=1",
+        "input_origin": "deterministic synthetic inputs; no model weights required"
+      },
+      "kernel": "hc_split_sinkhorn_kernel_",
+      "passes": [
+        "pass_fn",
+        "pass_fn",
+        "pass_fn",
+        "tirx.BindTarget",
+        "tl.MaterializeKernelLaunch",
+        "tl.AddWrapperForSingleBufStore",
+        "tl.LegalizeNegativeIndex",
+        "tl.InjectAssumes",
+        "tl.Simplify",
+        "tl.CanonicalizeLegacyReducer",
+        "tl.VerifyReducerEpoch",
+        "tl.VerifyBufferInit",
+        "tl.IfStmtBinding",
+        "tl.UnrollLoop",
+        "tl.Simplify",
+        "tl.PipelinePlanning",
+        "tl.InjectSoftwarePipeline",
+        "tl.Simplify",
+        "tl.AnnotateChainedGemm",
+        "tl.ppu.LayoutInference",
+        "attach_origins",
+        "sequential",
+        "tl.ReducerPlanAndMaterialize",
+        "tl.ppu.LowerTileOp",
+        "tl.VerifyReducerConsumed",
+        "tl.LowerL2Persistent",
+        "tl.DecoupleTypeCast",
+        "tl.LegalizeVectorizedLoop",
+        "tl.LegalizeSafeMemoryAccess",
+        "tl.LowerAccessPtr",
+        "tl.Simplify",
+        "tl.ReorderAIULoads",
+        "tl.InjectAIUSyncBarrier",
+        "tl.HoistNonRestrictParams",
+        "tl.PlanAndUpdateBufferAllocationLocation",
+        "tl.HoistGlobalBufferAllocations",
+        "tl.LowerOpaqueBlock",
+        "tl.Simplify",
+        "tirx.NarrowDataType",
+        "tl.FlattenBuffer",
+        "tl.ConfigIndexBitwidth",
+        "tirx.Simplify",
+        "tl.VectorizeLoop",
+        "tir.StorageRewrite",
+        "tl.LoopUnswitching",
+        "tl.UnrollLoop",
+        "s_tir.RenormalizeSplitPattern",
+        "tirx.Simplify",
+        "tl.PackSubwordWarpShuffle",
+        "tirx.Simplify",
+        "tirx.RemoveNoOp",
+        "s_tir.InsertHoistIfThenElse",
+        "tirx.Simplify",
+        "tirx.RemoveNoOp",
+        "s_tir.HoistIfThenElse",
+        "tirx.VerifyMemory",
+        "tirx.AnnotateEntryFunc",
+        "s_tir.InferFragment",
+        "tl.LowerThreadAllreduce",
+        "tl.LowerLDGSTG",
+        "tl.LowerL2PersistentCache",
+        "tl.AnnotateDeviceRegions",
+        "tirx.ConvertSSA",
+        "tl.SplitHostDevice",
+        "tl.MarkPpuSyncCalls",
+        "tl.AnnotateReadOnlyParams",
+        "_AlignAIUSharedMemory",
+        "tl.MergeSharedMemoryAllocations",
+        "tl.ThreadSync",
+        "tl.ThreadSync",
+        "tl.MergeIfStmt",
+        "tl.ppu.InjectPpuUniform",
+        "tl.MakePackedAPI",
+        "tl.Simplify",
+        "tl.LowerDeviceKernelLaunch",
+        "tl.PersistThreadblock",
+        "tirx.Filter",
+        "tirx.Filter"
+      ],
+      "origin_protocol": "compiler-carried-attr-v1"
+    },
+    "export_seconds": 4.961400319007225
+  }
+}

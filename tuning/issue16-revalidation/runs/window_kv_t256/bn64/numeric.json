@@ -1,0 +1,1 @@
+{"all_k_groups":160,"all_n_columns":512,"compared_outputs":1536,"comparison":"exact BF16 after source-ordered FP32 scaled partials","mismatches":0,"numeric_status":"passed","sampled_m_rows":[0,128,255],"scope":"Representative M rows including boundaries, all N columns and K groups; full M address coverage checked separately; bounded exactly representable inputs","seed":820}

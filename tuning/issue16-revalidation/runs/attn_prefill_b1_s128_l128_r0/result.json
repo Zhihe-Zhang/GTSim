@@ -1,0 +1,204 @@
+{
+  "baseline_us": 65.88863779643681,
+  "best_us": 60.13744817872544,
+  "corrected_accounting": {
+    "cost_sources": [
+      "AllReduce shared-stage post-store barrier",
+      "AllReduce shared-stage pre-store barrier",
+      "cost.add.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+      "cost.compare.*.*.0: uncalibrated_compare_fallback",
+      "cost.div.*.*.0: uncalibrated_div_fallback",
+      "cost.exp.float32.*.0: user_exp_rate_grain1_assumption",
+      "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+      "cost.max.*.*.0: uncalibrated_legacy_fallback",
+      "cost.move.*.*.0: uncalibrated_legacy_fallback",
+      "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "cost.select.*.*.0: uncalibrated_legacy_fallback",
+      "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+      "cost.sub.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "device.cfg explicit service; no cache lookup",
+      "effective-byte cache hierarchy",
+      "tile_peak.cube.bfloat16.float32: bf16_equal_fp16_peak_assumption"
+    ],
+    "ctas": 128,
+    "dependency_calibrations": {},
+    "operation_templates": 223288,
+    "physical_service_cycles": {
+      "cu:CUBE": 262144.0,
+      "cu:SFU": 67072.0,
+      "cu:SHFL": 16384.0,
+      "cu:SIMD": 1324582.2528735653,
+      "cu:TSM": 770048.0
+    },
+    "regions": 53504,
+    "register_budget": {
+      "capacity_bytes": 524288,
+      "capped": false,
+      "charged_bytes": 251904,
+      "requested_bytes": 251904,
+      "source": "per-domain TIR estimate",
+      "spill_modeled": false
+    },
+    "resident_ctas_per_cu": 1,
+    "template_variants": 128,
+    "templates": 53504,
+    "work": {
+      "bytes:TSM": 98566144.0,
+      "executed_elements": 47288320.0,
+      "executed_flops": 2163781632.0,
+      "fragments": 262144.0,
+      "logical_bytes:read": 16941056.0,
+      "logical_bytes:write": 8388608.0,
+      "requested_bytes:read": 16941056.0,
+      "requested_bytes:write": 8388608.0,
+      "useful_elements": 47288320.0,
+      "useful_flops": 2163781632.0
+    }
+  },
+  "historical_baseline_us": 97.65151614893016,
+  "historical_best_us": 93.39281836308227,
+  "mode": "heads32",
+  "name": "attn_prefill_b1_s128_l128_r0",
+  "origin": "source",
+  "original_accounting": null,
+  "original_pack_accounting": null,
+  "recheck_equal": true,
+  "saving_percent": 8.728651570365875,
+  "status": "complete",
+  "variants": [
+    {
+      "eligible": true,
+      "microseconds": 65.88863779643681,
+      "mode": "baseline",
+      "origin": "corrected_adaptor",
+      "receipt_basis": "verified_prepared_replay",
+      "status": "simulated",
+      "wall_seconds": 41.77213104593102
+    },
+    {
+      "eligible": true,
+      "microseconds": 65.72817159644818,
+      "mode": "prior_best",
+      "origin": "cta_order",
+      "receipt_basis": "verified_prepared_replay",
+      "status": "simulated",
+      "wall_seconds": 42.194491517031565
+    },
+    {
+      "eligible": true,
+      "microseconds": 64.82236409057091,
+      "mode": "async",
+      "origin": "DSL_path_model",
+      "receipt_basis": "verified_prepared_replay",
+      "status": "simulated",
+      "wall_seconds": 55.2122489400208
+    },
+    {
+      "eligible": false,
+      "historical": {
+        "edits": 12416,
+        "fingerprint": "9e78888c74ead2d8c6de0227523b1608998bf7f7ccc99a836bd5163064a90912",
+        "microseconds": 116.35075346582713,
+        "mode": "pack4",
+        "origin": "DSL",
+        "status": "simulated",
+        "wall_seconds": 211.2080536490539
+      },
+      "mode": "pack4",
+      "origin": "DSL",
+      "reason": "Independence does not prove common instruction/rounding domains; requires a new compiled layout, not elements multiplication.",
+      "status": "unverified_execution_mapping"
+    },
+    {
+      "eligible": false,
+      "historical": {
+        "edits": 3200,
+        "fingerprint": "a8ecd497586ec27da873a9b4dc7b330c02177ec2f5fc1d7a5d1c57e020c02985",
+        "microseconds": 116.64168105224738,
+        "mode": "pack16",
+        "origin": "DSL",
+        "status": "simulated",
+        "wall_seconds": 181.6546473109629
+      },
+      "mode": "pack16",
+      "origin": "DSL",
+      "reason": "Independence does not prove common instruction/rounding domains; requires a new compiled layout, not elements multiplication.",
+      "status": "unverified_execution_mapping"
+    },
+    {
+      "eligible": false,
+      "historical": {
+        "edits": 896,
+        "fingerprint": "b9df981657581905202b142f3fa3ddda937b3dc33a551072f4e6f86ea673190f",
+        "microseconds": 118.05190340839758,
+        "mode": "pack64",
+        "origin": "DSL",
+        "status": "simulated",
+        "wall_seconds": 173.01379650097806
+      },
+      "mode": "pack64",
+      "origin": "DSL",
+      "reason": "Independence does not prove common instruction/rounding domains; requires a new compiled layout, not elements multiplication.",
+      "status": "unverified_execution_mapping"
+    },
+    {
+      "eligible": true,
+      "microseconds": 65.88863779643681,
+      "mode": "both",
+      "origin": "DSL_path_model",
+      "receipt_basis": "verified_prepared_replay",
+      "status": "simulated",
+      "wall_seconds": 58.39780224801507
+    },
+    {
+      "eligible": false,
+      "historical": {
+        "edits": 3328,
+        "fingerprint": "dbd168afb3dd235d74d4e9391055f3975617d18c1757fac4e6c07035a8b2c2c6",
+        "microseconds": 116.25958120107256,
+        "mode": "async+pack16",
+        "origin": "DSL",
+        "status": "simulated",
+        "wall_seconds": 182.33558254898526
+      },
+      "mode": "async+pack16",
+      "origin": "DSL",
+      "reason": "Independence does not prove common instruction/rounding domains; requires a new compiled layout, not elements multiplication.",
+      "status": "unverified_execution_mapping"
+    },
+    {
+      "eligible": false,
+      "historical": {
+        "edits": 3200,
+        "equivalent_to": "pack16",
+        "mode": "both+pack16",
+        "origin": "DSL",
+        "status": "identical_schedule"
+      },
+      "mode": "both+pack16",
+      "origin": "DSL",
+      "reason": "Independence does not prove common instruction/rounding domains; requires a new compiled layout, not elements multiplication.",
+      "status": "unverified_execution_mapping"
+    },
+    {
+      "eligible": true,
+      "microseconds": 60.13744817872544,
+      "mode": "heads32",
+      "origin": "source",
+      "receipt_basis": "verified_prepared_replay",
+      "status": "simulated",
+      "wall_seconds": 27.483816056046635
+    },
+    {
+      "eligible": false,
+      "error": "CalledProcessError(1, ['/home/wch/work/ptoas-llvm19/mhc-vmi-env-5vnG5I/bin/python', '/home/wch/work/ppu/ppu17-expanded-20261203/source_candidates.py', 'attn_prefill_b1_s128_l128_r0', 'heads16', '/home/wch/work/ppu/ppu17-expanded-20261203/source-runs/attn_prefill_b1_s128_l128_r0/heads16'])",
+      "mode": "heads16",
+      "origin": "source",
+      "status": "rejected",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/wch/work/ppu/ppu17-expanded-20261203/run_sources.py\", line 38, in evaluate\n    subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=1200)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wch/work/ptoas-llvm19/miniforge3/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['/home/wch/work/ptoas-llvm19/mhc-vmi-env-5vnG5I/bin/python', '/home/wch/work/ppu/ppu17-expanded-20261203/source_candidates.py', 'attn_prefill_b1_s128_l128_r0', 'heads16', '/home/wch/work/ppu/ppu17-expanded-20261203/source-runs/attn_prefill_b1_s128_l128_r0/heads16']' returned non-zero exit status 1.\n",
+      "wall_seconds": 6.926528828917071
+    }
+  ],
+  "wall_seconds": 522.9917819290422
+}

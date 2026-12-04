@@ -227,6 +227,7 @@ def main():
                 "gtsim_region_memory.py",
                 "gtsim_region_tir.py",
                 "gtsim_region_tile.py",
+                "gtsim_reduction_groups.py",
                 "gtsim_tile_bundle.py",
                 "gtsim_tile_export.py",
                 "gtsim_region_pipeline.py",

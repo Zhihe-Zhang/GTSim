@@ -289,6 +289,7 @@ def operation(raw, profile):
             "repeat",
             "logical_bytes",
             "conversion_pack",
+            "rounding_groups",
         ),
         ("id", "kind"),
     )
@@ -365,7 +366,8 @@ def operation(raw, profile):
     if kind == "vector":
         fields(
             raw,
-            common | {"op", "dtype", "output_dtype", "elements", "grain_mode", "conversion_pack"},
+            common
+            | {"op", "dtype", "output_dtype", "elements", "grain_mode", "conversion_pack", "rounding_groups"},
             ("op", "dtype", "elements"),
         )
         dtype = raw["dtype"]
@@ -379,7 +381,13 @@ def operation(raw, profile):
         require(raw.get("grain_mode", "logical") in ("logical", "lowered"), "invalid vector granularity mode")
         if raw.get("grain_mode") == "lowered":
             grain = lowered
-        executed = ((elements + grain - 1) // grain) * grain
+        groups = raw.get("rounding_groups", [elements])
+        require(isinstance(groups, list) and groups, "rounding_groups must be nonempty")
+        require(
+            sum(integer(n, "rounding group", 1) for n in groups) == elements,
+            "rounding_groups must partition the operation elements",
+        )
+        executed = sum(((n + grain - 1) // grain) * grain for n in groups)
         tail = profile.dependency(key, 1 / rate, tail)
         return Operation(
             name,

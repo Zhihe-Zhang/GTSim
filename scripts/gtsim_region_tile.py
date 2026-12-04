@@ -18,6 +18,7 @@ from gtsim_tilelang import ELEMENT_BITS, INTEGER_TYPES, dtype_shape
 from gtsim_tile_bundle import validate, select_kernel, prepare_semantic, implementation_summary
 from gtsim_scalar import ScalarEvaluator
 from gtsim_region_samples import RegisterSamples
+from gtsim_reduction_groups import ReductionGroups
 
 
 class TileExtractor(Extractor):
@@ -44,6 +45,12 @@ class TileExtractor(Extractor):
             deepcopy(prepared.implementation) if prepared else implementation_summary(lower, associations)
         )
         self.origin = None
+        self.reduction_groups = (
+            prepared.reduction_groups
+            if prepared
+            else ReductionGroups(semantic, lower, associations, self.implementation)
+        )
+        self.reduction_audits = []
         self.region_origins = {}
         self.boundaries = []
         self.reducers = {}
@@ -675,76 +682,116 @@ class TileExtractor(Extractor):
         if physical is None and self.details()["local_arithmetic"]:
             physical = {"stages": []}  # Proven local-only lowered reduction: no communication to supplement.
         require(physical is not None, "reduction missing lower communication evidence")
-        # Keep each independent output row explicit. Later physical workspace
-        # edges order rows which the lowered implementation stores at the same
-        # address. The semantic axis never becomes a whole-tile reduction.
+        # Keep logical rows and arithmetic separate, joining their completion
+        # only when device call/warp evidence proves shared communication.
+        # Workspace WAW edges retain physical lifetime reuse between groups.
         row_axes = [i for i in range(len(shape)) if i != axis]
         require(len(row_axes) <= 1, "multi-axis output reduction partition not yet proved")
-        for row in range(outputs):
-            src = self.tile_view(args[0], env, row_axes[0], row)[0] if row_axes else source
-            dst = self.tile_view(args[1], env, 0, row)[0] if row_axes else destination
-            operations = []
-            deps = self.traffic(operations, src)
-            reads = {src}
-            if dtype != out:
-                deps = [
-                    self.add_operation(
-                        operations,
-                        "vector",
-                        deps,
-                        op="cast",
-                        dtype=dtype,
-                        output_dtype=out,
-                        elements=shape[axis],
-                    )
-                ]
-            if mode.startswith("abs"):
-                deps = [
-                    self.add_operation(operations, "vector", deps, op="abs", dtype=out, elements=shape[axis])
-                ]
-            combine = {"sum": "add", "abssum": "add", "max": "max", "absmax": "max", "min": "min"}[mode]
-            op = self.add_operation(
-                operations,
-                "vector",
-                deps,
-                op=combine,
-                dtype=out,
-                elements=shape[axis] - 1,
-            )
-            deps = self.reduction_communication(operations, physical, [op], 1)
-            if not clear:
-                reads.add(dst)
-                deps += self.traffic(operations, dst)
-                deps = [self.add_operation(operations, "vector", deps, op=combine, dtype=out, elements=1)]
-            self.traffic(operations, dst, True, deps)
-            self.emit_reduction(ref, operations, reads, {dst}, physical)
-
-    def reduction_communication(self, operations, physical, depends, rows):
-        """Supplement communication only: arithmetic belongs to semantic work."""
-        if "stages" in physical:
-            deps = list(depends)
-            for stage in physical["stages"]:
-                deps = self.reduction_communication(operations, stage, deps, rows)
-            return deps
-        span, stride = physical["span"], physical["stride"]
-        require(
-            span > 0 and span & (span - 1) == 0 and stride > 0 and stride & (stride - 1) == 0,
-            "unsupported reduction participation geometry",
+        output_buffer = self.ir.data(self.ir.call(args[1])[1][0])["buffer"]
+        groups = (
+            self.reduction_groups.groups(self.origin, output_buffer)
+            if physical.get("span") or physical.get("stages")
+            else []
         )
-        distance = span // 2
-        deps = list(depends)
-        while distance >= stride:
-            if distance >= 32:
-                require("allocation" in physical, "missing cross-warp workspace")
-                store = self.add_operation(operations, "port", deps, port="TSM", bytes=span * 4 * rows)
-                deps = [self.add_operation(operations, "port", [store], port="TSM", bytes=span * 4 * rows)]
-            else:
-                deps = [
-                    self.add_operation(
-                        operations, "vector", deps, op="shuffle_xor", dtype="float32", elements=span * rows
+        if not groups:
+            groups = [dict(outputs=[row], calls=[]) for row in range(outputs)]
+        require(
+            sorted(row for g in groups for row in g["outputs"]) == list(range(outputs)),
+            f"{self.origin}: reduction execution groups do not cover the logical output domain",
+        )
+        for group in groups:
+            operations, reads, writes, arithmetic = [], set(), set(), []
+            for row in group["outputs"]:
+                src = self.tile_view(args[0], env, row_axes[0], row)[0] if row_axes else source
+                dst = self.tile_view(args[1], env, 0, row)[0] if row_axes else destination
+                deps = self.traffic(operations, src)
+                reads.add(src)
+                writes.add(dst)
+                if dtype != out:
+                    deps = [
+                        self.add_operation(
+                            operations,
+                            "vector",
+                            deps,
+                            op="cast",
+                            dtype=dtype,
+                            output_dtype=out,
+                            elements=shape[axis],
+                        )
+                    ]
+                if mode.startswith("abs"):
+                    deps = [
+                        self.add_operation(
+                            operations, "vector", deps, op="abs", dtype=out, elements=shape[axis]
+                        )
+                    ]
+                combine = {"sum": "add", "abssum": "add", "max": "max", "absmax": "max", "min": "min"}[mode]
+                if shape[axis] > 1:
+                    deps = [
+                        self.add_operation(
+                            operations, "vector", deps, op=combine, dtype=out, elements=shape[axis] - 1
+                        )
+                    ]
+                arithmetic.extend(deps)
+            deps = self.group_communication(operations, group["calls"], arithmetic)
+            for dst in sorted(writes):
+                final = list(deps)
+                if not clear:
+                    reads.add(dst)
+                    final += self.traffic(operations, dst)
+                    final = [
+                        self.add_operation(operations, "vector", final, op=combine, dtype=out, elements=1)
+                    ]
+                self.traffic(operations, dst, True, final)
+            self.emit_reduction(ref, operations, reads, writes, dict(stages=group["calls"]))
+            self.reduction_audits.append(dict(origin=self.origin, region=self.templates[-1]["id"], **group))
+
+    def group_communication(self, operations, calls, depends):
+        """One service per actual call/iteration/warp; no per-output rounding."""
+        deps = list(dict.fromkeys(depends))
+        batches = {}
+        for call in calls:
+            key = (call["call"], call["node"], tuple(tuple(x) for x in call["instance"]))
+            if key not in batches:
+                batches[key] = dict(call, threads=[])
+            batches[key]["threads"].extend(call["threads"])
+        for call in batches.values():
+            participants = call["threads"]
+            warps = defaultdict(int)
+            for thread in participants:
+                warps[thread // 32] += 1
+            distance = call["span"] // 2
+            while distance >= call["stride"]:
+                if distance >= 32:
+                    require("allocation" in call, "missing cross-warp workspace")
+                    size = len(participants) * ELEMENT_BITS[call["dtype"]] // 8
+                    before = self.add_operation(
+                        operations, "delay", deps, cycles=0, source="AllReduce shared-stage pre-store barrier"
                     )
-                ]
-            distance //= 2
+                    store = self.add_operation(operations, "port", [before], port="TSM", bytes=size)
+                    ready = self.add_operation(
+                        operations,
+                        "delay",
+                        [store],
+                        cycles=0,
+                        source="AllReduce shared-stage post-store barrier",
+                    )
+                    deps = [self.add_operation(operations, "port", [ready], port="TSM", bytes=size)]
+                else:
+                    words = (ELEMENT_BITS[call["dtype"]] + 31) // 32
+                    for _ in range(words):
+                        deps = [
+                            self.add_operation(
+                                operations,
+                                "vector",
+                                deps,
+                                op="shuffle_xor",
+                                dtype="float32",
+                                elements=len(participants),
+                                rounding_groups=list(warps.values()),
+                            )
+                        ]
+                distance //= 2
         return deps
 
     def emit_reduction(self, ref, operations, reads, writes, physical):
@@ -903,7 +950,15 @@ class TileExtractor(Extractor):
             require(dtype == out and n == count, "reducer finalize shape mismatch")
             physical = self.details()["reduction"]
             require(physical is not None, "reducer finalization requires communication evidence")
-            deps = self.reduction_communication(ops, physical, [], count)
+            output_buffer = ir.data(ir.call(args[1])[1][0])["buffer"]
+            groups = self.reduction_groups.groups(self.origin, output_buffer)
+            require(
+                sorted(row for group in groups for row in group["outputs"]) == list(range(count)),
+                f"{self.origin}: finalize execution groups do not cover output domain",
+            )
+            calls = [call for group in groups for call in group["calls"]]
+            calls.sort(key=lambda call: (call["order"], call["threads"][0]))
+            deps = self.group_communication(ops, calls, [])
             _, region_args = ir.call(args[0])
             ptr = ir.data(ir.data(region_args[0])["buffer"])["data"]
             require(ptr in self.reducer_seeds, f"semantic origin {self.origin}: finalize without init")
@@ -924,6 +979,9 @@ class TileExtractor(Extractor):
             moved = self.add_operation(ops, "vector", deps, op="move", dtype=dtype, elements=count)
             self.traffic(ops, dst, True, [moved])
             self.emit_reduction(ref, ops, {src}, {dst}, physical)
+            self.reduction_audits.extend(
+                dict(origin=self.origin, region=self.templates[-1]["id"], **g) for g in groups
+            )
             return
         elif name == "tirx.ptx_commit_group":
             require(not args, f"semantic origin {self.origin}: unsupported commit parameters")
@@ -1106,6 +1164,7 @@ class TileExtractor(Extractor):
             frontend="dual-stage-tile-ir-v1",
             region_origins=self.region_origins,
             boundaries=self.boundaries,
+            reduction_execution_groups=self.reduction_audits,
             implementation=physical,
             layout_nodes={str(k): v for k, v in self.layouts.items()},
         )
@@ -1131,6 +1190,7 @@ class BundleCompiler:
         self.semantic, self.device, self.origins = select_kernel(stages, self.associations, kernel)
         self.envelope = prepare_semantic(self.semantic, self.device)
         self.implementation = implementation_summary(self.device, self.origins)
+        self.reduction_groups = ReductionGroups(self.semantic, self.device, self.origins, self.implementation)
         self.shared_layouts = {}
 
     def compile(self, coordinates=None, concrete_loops=False):

@@ -1,0 +1,10 @@
+{
+  "issue": 16,
+  "files": {
+    "DeepSeek-V4.1-PPU15-tile-time-comparison.html.gz": "76d5c66af59c811d85ec6bf70c1c7ea7393d53efea62d31c5380654a2700e0f1",
+    "DeepSeek-V4.1-PPU15-tile-time-comparison.json.gz": "a13863da3e1549990077d17260824f732e2d568c47c0cb6eef14f6153aff4ff4",
+    "DeepSeek-V4.1-PPU17-tile-optimization.json.gz": "c9fbac80b8e8f98cb35bd8d9fbc0e0f884184b44c005d1f4ec1bf91e906379e1",
+    "DeepSeek-V4.1-PPU17-tile-time-comparison.html.gz": "53903f4ae0cce0a89766ef19288a79602ad24a0037df11043c61fbde49adaf86"
+  },
+  "hardware_unchanged": true
+}

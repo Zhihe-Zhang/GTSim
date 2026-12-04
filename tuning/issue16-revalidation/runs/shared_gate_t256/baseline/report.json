@@ -1,0 +1,1158 @@
+{
+  "accounting": {
+    "cost_sources": [
+      "cost.add.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+      "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+      "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "device.cfg explicit service; no cache lookup",
+      "effective-byte cache hierarchy",
+      "tile_peak.cube.float8_e4m3.float32: user_ppu17_card_peak_39cu_1300mhz_assumption"
+    ],
+    "ctas": 144,
+    "dependency_calibrations": {},
+    "operation_templates": 66,
+    "physical_service_cycles": {
+      "cu:CUBE": 120085.39075764701,
+      "cu:SIMD": 1864637.7931034488,
+      "cu:TSM": 1861632.0
+    },
+    "regions": 161856,
+    "register_budget": {
+      "capacity_bytes": 524288,
+      "capped": false,
+      "charged_bytes": 76288,
+      "requested_bytes": 76288,
+      "source": "tir_estimate",
+      "spill_modeled": false
+    },
+    "resident_ctas_per_cu": 6,
+    "templates": 32,
+    "work": {
+      "bytes:TSM": 238288896,
+      "executed_elements": 382943232,
+      "executed_flops": 6322913280,
+      "fragments": 368640,
+      "logical_bytes:read": 118794240,
+      "logical_bytes:write": 1179648,
+      "requested_bytes:read": 118794240,
+      "requested_bytes:write": 1179648,
+      "useful_elements": 382943232,
+      "useful_flops": 6322913280
+    }
+  },
+  "base_dsl_sha256": "22633f01e6c9fdee4976dd8e541b10a16cd82b1d1495b0c32f1dc17909027cdf",
+  "cache_library_sha256": "b5a81003061812e05ec623e2f06b257e8e7a12fd242751ca18d6f261c51097a2",
+  "candidate_origin": "corrected_adaptor",
+  "cold_cache": true,
+  "completed_regions": 161856,
+  "compute_cycles": 82214.56542307057,
+  "cycles": 82770.15582307057,
+  "drain_cycles": 555.590400000001,
+  "effective_parameters": {
+    "assumptions": [
+      "Storage increments are explicit unmeasured assumptions, not summed hit measurements.",
+      "SHFL remains a separate CU exchange resource; its work is not also charged as TSM bytes.",
+      "No request/queue/command or warp-slot admission limits; only register and TSM CTA capacity.",
+      "Register overcapacity charges one full CU and excludes spill behavior.",
+      "Explicit TSM/global transfers retain byte service; no extra register-port or scoreboard cost."
+    ],
+    "cache_initial_state": "cold",
+    "cache_policies": {
+      "final_drain": true,
+      "llc_write": "allocate-written-bytes",
+      "local_write": "write-through",
+      "replacement": "effective-byte LRU"
+    },
+    "capacities": {
+      "HBM": {
+        "parameter": "dram_size_bytes",
+        "scope": "device",
+        "source": "shared device profile; see parameter provenance document",
+        "unit": "B",
+        "value": 231928233984
+      },
+      "KVD": {
+        "parameter": "kvd_bytes",
+        "scope": "CU",
+        "source": "shared device profile; see parameter provenance document",
+        "unit": "B",
+        "value": 65536
+      },
+      "L2": {
+        "parameter": "local_cache_bytes",
+        "scope": "CE",
+        "source": "shared device profile; see parameter provenance document",
+        "unit": "B",
+        "value": 1572864
+      },
+      "LLC": {
+        "parameter": "device_cache_bytes",
+        "scope": "device",
+        "source": "shared device profile; see parameter provenance document",
+        "unit": "B",
+        "value": 33554432
+      },
+      "TSM": {
+        "parameter": "shared_bytes_per_cu",
+        "scope": "CU",
+        "source": "shared device profile; see parameter provenance document",
+        "unit": "B",
+        "value": 262144
+      },
+      "register": {
+        "parameter": "register_bytes_per_cu",
+        "scope": "CU",
+        "source": "shared device profile; see parameter provenance document",
+        "unit": "B",
+        "value": 524288
+      }
+    },
+    "clock_mhz": 1300.0,
+    "inactive_fields": [
+      "atomic_tail_cycles",
+      "block_schedule_latency_cycles",
+      "cache_inflight_requests",
+      "cache_queue_depth",
+      "cache_writeback_bytes",
+      "copy_bytes_per_cycle",
+      "copy_command_instances_per_cu",
+      "copy_command_interval_cycles",
+      "copy_setup_cycles",
+      "cta_barrier_result_latency_cycles",
+      "dependency.cost.fma.float32.*.0",
+      "dependency.cost.shuffle_xor.float32.*.0",
+      "dependency.cube.bfloat16.float32",
+      "kvd_inflight_requests",
+      "kvd_queue_depth",
+      "kvd_writeback_bytes",
+      "load_store_batch_bytes",
+      "load_store_tail_cycles",
+      "load_store_width_bytes",
+      "local_cache_inflight_requests",
+      "local_cache_queue_depth",
+      "local_cache_writeback_bytes",
+      "matrix_instances_per_cu",
+      "max_blocks_per_cu",
+      "memory_concurrency_policy",
+      "sfu_tail_cycles",
+      "shared_queue_depth",
+      "shared_requests_per_cycle",
+      "startup_delay_cycles",
+      "vector_tail_cycles",
+      "warp_slots_per_cu"
+    ],
+    "inactive_subfields": [
+      "cube.*: II, L, operand-read",
+      "cost.*: tail",
+      "region delay/drain overrides"
+    ],
+    "model": "tile-microarchitecture-basic-v1",
+    "paths": {
+      "CE_RETURN": {
+        "bandwidths": [
+          {
+            "resource": "ce:RETURN",
+            "unit": "B/cycle",
+            "value": 256.0
+          }
+        ],
+        "destination": "CE",
+        "latency": {
+          "excludes_service": true,
+          "kind": "incremental",
+          "parameter": "fabric_latency_cycles",
+          "source": "unmeasured_incremental_stage_assumptions",
+          "unit": "cycle",
+          "value": 0.0
+        },
+        "sharing": "directional ceiling",
+        "source": "fabric"
+      },
+      "HBM": {
+        "bandwidths": [
+          {
+            "resource": "device:HBM",
+            "unit": "B/cycle",
+            "value": 4615.384615384615
+          }
+        ],
+        "destination": "LLC",
+        "latency": {
+          "excludes_service": true,
+          "kind": "incremental",
+          "parameter": "dram_latency_cycles",
+          "source": "unmeasured_incremental_stage_assumptions",
+          "unit": "cycle",
+          "value": 300.0
+        },
+        "sharing": "read/write shared",
+        "source": "HBM"
+      },
+      "KVD": {
+        "bandwidths": [
+          {
+            "resource": "cu:KVD",
+            "unit": "B/cycle",
+            "value": 128.0
+          }
+        ],
+        "destination": "tile consumer",
+        "latency": {
+          "excludes_service": true,
+          "kind": "incremental",
+          "parameter": "kvd_latency_cycles",
+          "source": "unmeasured_incremental_stage_assumptions",
+          "unit": "cycle",
+          "value": 8.0
+        },
+        "sharing": "read/write shared",
+        "source": "CU KVD"
+      },
+      "L2": {
+        "bandwidths": [
+          {
+            "resource": "ce:L2",
+            "unit": "B/cycle",
+            "value": 1024.0
+          }
+        ],
+        "destination": "CU",
+        "latency": {
+          "excludes_service": true,
+          "kind": "incremental",
+          "parameter": "local_cache_latency_cycles",
+          "source": "unmeasured_incremental_stage_assumptions",
+          "unit": "cycle",
+          "value": 30.0
+        },
+        "sharing": "read/write shared",
+        "source": "CE L2"
+      },
+      "L2_WRITE": {
+        "bandwidths": [
+          {
+            "resource": "ce:L2",
+            "unit": "B/cycle",
+            "value": 1024.0
+          },
+          {
+            "resource": "ce:L2_WRITE",
+            "unit": "B/cycle",
+            "value": 256.0
+          }
+        ],
+        "destination": "CE L2",
+        "latency": {
+          "excludes_service": true,
+          "kind": "incremental",
+          "parameter": "local_cache_latency_cycles",
+          "source": "unmeasured_incremental_stage_assumptions",
+          "unit": "cycle",
+          "value": 30.0
+        },
+        "sharing": "directional ceiling",
+        "source": "CU"
+      },
+      "LLC": {
+        "bandwidths": [
+          {
+            "resource": "device:LLC",
+            "unit": "B/cycle",
+            "value": 2048.0
+          }
+        ],
+        "destination": "fabric",
+        "latency": {
+          "excludes_service": true,
+          "kind": "incremental",
+          "parameter": "device_cache_latency_cycles",
+          "source": "unmeasured_incremental_stage_assumptions",
+          "unit": "cycle",
+          "value": 100.0
+        },
+        "sharing": "read/write shared",
+        "source": "LLC"
+      },
+      "TSM": {
+        "bandwidths": [
+          {
+            "resource": "cu:TSM",
+            "unit": "B/cycle",
+            "value": 128.0
+          }
+        ],
+        "destination": "tile consumer",
+        "latency": {
+          "excludes_service": true,
+          "kind": "incremental",
+          "parameter": "shared_latency_cycles",
+          "source": "unmeasured_incremental_stage_assumptions",
+          "unit": "cycle",
+          "value": 30.0
+        },
+        "sharing": "read/write shared",
+        "source": "TSM"
+      }
+    },
+    "peaks": {
+      "atomic_elements_per_cycle": {
+        "resource": "ATOMIC",
+        "scope": "device",
+        "source": "llc_rmw_borrow_vector_add_unmeasured",
+        "unit": "FP32 RMW/cycle",
+        "value": 128.0
+      },
+      "cost.abs.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.add.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.add.bfloat16.*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 523.0
+      },
+      "cost.add.custom[tfloat32].*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 261.0
+      },
+      "cost.add.float16.*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 256,
+        "lowered_grain": 32,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "user_ppu17_53t_fma_rounded_rate_39cu_1300mhz",
+        "unit": "element-op/cycle",
+        "value": 523.0
+      },
+      "cost.add.float32.*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 261.0
+      },
+      "cost.add.float64.*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 65.0
+      },
+      "cost.bitwise.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.cast.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_conversion_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.cast.bfloat16.custom[tfloat32].0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "tf32_conversion_borrow_fp32_assumption",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.cast.custom[tfloat32].float32.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "tf32_conversion_borrow_fp32_assumption",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.clear.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.compare.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_compare_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.div.*.*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_div_fallback",
+        "unit": "element-op/cycle",
+        "value": 4.0
+      },
+      "cost.exp.float16.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SFU",
+        "scope": "CU",
+        "source": "user_exp_rate_grain1_assumption",
+        "unit": "element-op/cycle",
+        "value": 16.0
+      },
+      "cost.exp.float32.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SFU",
+        "scope": "CU",
+        "source": "user_exp_rate_grain1_assumption",
+        "unit": "element-op/cycle",
+        "value": 16.0
+      },
+      "cost.exp2.float16.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SFU",
+        "scope": "CU",
+        "source": "exp2_equal_exp_assumption",
+        "unit": "element-op/cycle",
+        "value": 16.0
+      },
+      "cost.exp2.float32.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SFU",
+        "scope": "CU",
+        "source": "exp2_equal_exp_assumption",
+        "unit": "element-op/cycle",
+        "value": 16.0
+      },
+      "cost.fill.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.fma.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.fma.bfloat16.*.0": {
+        "flops_per_element": 2,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 523.0
+      },
+      "cost.fma.custom[tfloat32].*.0": {
+        "flops_per_element": 2,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 261.0
+      },
+      "cost.fma.float16.*.0": {
+        "flops_per_element": 2,
+        "logical_grain": 256,
+        "lowered_grain": 32,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "user_ppu17_53t_fma_rounded_rate_39cu_1300mhz",
+        "unit": "element-op/cycle",
+        "value": 523.0
+      },
+      "cost.fma.float32.*.0": {
+        "flops_per_element": 2,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 261.0
+      },
+      "cost.fma.float64.*.0": {
+        "flops_per_element": 2,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 65.0
+      },
+      "cost.idiv.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.imod.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.log2.float16.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SFU",
+        "scope": "CU",
+        "source": "log2_borrow_exp_assumption",
+        "unit": "element-op/cycle",
+        "value": 16.0
+      },
+      "cost.log2.float32.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SFU",
+        "scope": "CU",
+        "source": "log2_borrow_exp_assumption",
+        "unit": "element-op/cycle",
+        "value": 16.0
+      },
+      "cost.max.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.min.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.move.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.mul.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.mul.bfloat16.*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 523.0
+      },
+      "cost.mul.custom[tfloat32].*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 261.0
+      },
+      "cost.mul.float16.*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 256,
+        "lowered_grain": 32,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "user_ppu17_53t_fma_rounded_rate_39cu_1300mhz",
+        "unit": "element-op/cycle",
+        "value": 523.0
+      },
+      "cost.mul.float32.*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 261.0
+      },
+      "cost.mul.float64.*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 65.0
+      },
+      "cost.rsqrt.float16.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SFU",
+        "scope": "CU",
+        "source": "rsqrt_borrow_exp_assumption",
+        "unit": "element-op/cycle",
+        "value": 16.0
+      },
+      "cost.rsqrt.float32.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SFU",
+        "scope": "CU",
+        "source": "rsqrt_borrow_exp_assumption",
+        "unit": "element-op/cycle",
+        "value": 16.0
+      },
+      "cost.select.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.shift.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.shuffle_xor.float32.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 32,
+        "lowered_grain": 32,
+        "resource": "SHFL",
+        "scope": "CU",
+        "source": "verified_bfly_chain6_1300mhz",
+        "unit": "element-op/cycle",
+        "value": 32.0
+      },
+      "cost.sub.*.*.0": {
+        "flops_per_element": 0,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "uncalibrated_legacy_fallback",
+        "unit": "element-op/cycle",
+        "value": 128.0
+      },
+      "cost.sub.bfloat16.*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 523.0
+      },
+      "cost.sub.custom[tfloat32].*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 261.0
+      },
+      "cost.sub.float16.*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 256,
+        "lowered_grain": 32,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "user_ppu17_53t_fma_rounded_rate_39cu_1300mhz",
+        "unit": "element-op/cycle",
+        "value": 523.0
+      },
+      "cost.sub.float32.*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 261.0
+      },
+      "cost.sub.float64.*.0": {
+        "flops_per_element": 1,
+        "logical_grain": 1,
+        "lowered_grain": 1,
+        "resource": "SIMD",
+        "scope": "CU",
+        "source": "ppu17_fp16_scaled_dtype_assumption_integer_rate",
+        "unit": "element-op/cycle",
+        "value": 65.0
+      },
+      "tile_peak.cube.bfloat16.float32": {
+        "equivalent_ii": 1.0,
+        "resource": "CUBE",
+        "scope": "CU",
+        "shape_mnk": [
+          16,
+          16,
+          16
+        ],
+        "source": "bf16_equal_fp16_peak_assumption",
+        "unit": "FLOP/cycle",
+        "value": 8192.0
+      },
+      "tile_peak.cube.custom[tfloat32].float32": {
+        "equivalent_ii": 1.0,
+        "resource": "CUBE",
+        "scope": "CU",
+        "shape_mnk": [
+          16,
+          16,
+          8
+        ],
+        "source": "tf32_borrow_fp32_peak_assumption",
+        "unit": "FLOP/cycle",
+        "value": 4096.0
+      },
+      "tile_peak.cube.float16.float32": {
+        "equivalent_ii": 0.4886287058823537,
+        "resource": "CUBE",
+        "scope": "CU",
+        "shape_mnk": [
+          16,
+          16,
+          16
+        ],
+        "source": "user_ppu17_card_peak_39cu_1300mhz_assumption",
+        "unit": "FLOP/cycle",
+        "value": 16765.2859960552
+      },
+      "tile_peak.cube.float32.float32": {
+        "equivalent_ii": 1.0,
+        "resource": "CUBE",
+        "scope": "CU",
+        "shape_mnk": [
+          16,
+          16,
+          8
+        ],
+        "source": "user_shape_peak_assumption",
+        "unit": "FLOP/cycle",
+        "value": 4096.0
+      },
+      "tile_peak.cube.float4_e2m1fn.float32": {
+        "equivalent_ii": 0.3257524705882364,
+        "resource": "CUBE",
+        "scope": "CU",
+        "shape_mnk": [
+          16,
+          16,
+          64
+        ],
+        "source": "user_ppu17_card_peak_39cu_1300mhz_assumption",
+        "unit": "FLOP/cycle",
+        "value": 100591.715976331
+      },
+      "tile_peak.cube.float8_e4m3.float32": {
+        "equivalent_ii": 0.3257524705882352,
+        "resource": "CUBE",
+        "scope": "CU",
+        "shape_mnk": [
+          16,
+          16,
+          32
+        ],
+        "source": "user_ppu17_card_peak_39cu_1300mhz_assumption",
+        "unit": "FLOP/cycle",
+        "value": 50295.8579881657
+      }
+    },
+    "topology": {
+      "cus": 39,
+      "cus_per_ce": 4,
+      "cus_per_kvd": 1,
+      "fabric": "equal CE / equal ready direction",
+      "fabric_write_cap_B_per_cycle": 0.0,
+      "zero_write_cap_means": "no additional CE write ceiling"
+    }
+  },
+  "events": 988175,
+  "execution_equivalence": {
+    "accounting_sha256": "4c0941c74f8d18ce36588936f1897191cda424431c80ab567ed4684c06b6eaa8",
+    "execution_sha256": "0cdefce9feb79516b115b0c77a0881a200dc681aa7e9a7f7e40535663fba84a5",
+    "runtime_sha256": {
+      "gtsim_cache.py": "40e1ecd1831fa18747055a14fa2a85794bb026b36485c2f1d387d25490fba7f6",
+      "gtsim_perf.py": "6335a7675e3b9622c17d1d2ada5f76776896664a8f271cf11f9f13d7f1f18f2b",
+      "gtsim_ranges.py": "f2dec730d856ef21cca4fd50059e1271bcc296b3ad0b2f020dfc5018d8d80e02",
+      "gtsim_region_aggregate.py": "2bf16fc708e7edf22a294b8b9eff77c60272ef11a8cc605827376f060891079a",
+      "gtsim_region_family.py": "ee6eec230adefcc0a17fc35ea1e172b4e086a1b18dbd1640834cf196cfd7392a",
+      "gtsim_region_memory.py": "ddaeed9efe2f1f603b8f91e180dbdcbc898ceec210e3d819419b7e5b5da442f6",
+      "gtsim_region_native.py": "b4db1683f288088fe141b05644865c24524cbfab85c0b6b65c39a4b8a80087b9",
+      "gtsim_region_pipeline.py": "219e0ec9c07b107ed2fb35cdb258028624574cbfb36099a41a3fbe69b231d04c",
+      "gtsim_region_runtime.py": "c81e6aea845ea764fedca391adbdfa5a37908e23cb12b87c59e3e7d6b31f96a1",
+      "gtsim_region_samples.py": "831c736e4f07075309df86849c0b103c8bcd7a7c63c6fd5311e85e1b30af7ce1",
+      "gtsim_region_tir.py": "f842e5ad3958516a3f2e3408291c5676bd92cbd1cb4183b171cc1ee2cecaf1cb",
+      "gtsim_scalar.py": "d26277f11bbd61408324345e5aaad4aa0bf076a321ffb25c56bdb150dc5f1c5f",
+      "gtsim_templates.py": "9edd3663476b3a41e1e8018c902d070cae70c0c70373ade3389a4e5ef4be0970",
+      "gtsim_tile_bundle.py": "08eaf00dd73edf54e9d841c97e45fac71110b67da102e2197b9112ac1832e649",
+      "gtsim_tile_export.py": "e87ae040de4cde532795977be2741e20e060b284590a82ce023b9c342915ff58",
+      "gtsim_tilelang.py": "e31edb619148efc91d62397b9057503f96efe935a3ce8a13cf46cc7e2b2578dd"
+    }
+  },
+  "historical_receipt": "/home/wch/work/ppu/ppu17-expanded-20261203/runs/shared_gate_t256/candidates/baseline/report.json",
+  "launch_overhead": false,
+  "memory_configuration": {
+    "limits": {
+      "KVD": {
+        "effective": null,
+        "inflight": null,
+        "queue": null
+      },
+      "L2": {
+        "effective": null,
+        "inflight": null,
+        "queue": null
+      },
+      "LLC": {
+        "effective": null,
+        "inflight": null,
+        "queue": null
+      }
+    },
+    "policy": "unlimited",
+    "profile": "/home/wch/work/ppu/ppu17-tune49-20261203/profile/device.cfg",
+    "profile_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
+    "source": "ISSUE 13: no request/queue credits"
+  },
+  "memory_stats": {
+    "KVD:hit_bytes": 0,
+    "KVD:miss_bytes": 118794240,
+    "L2:hit_bytes": 8692552,
+    "L2:miss_bytes": 110101688,
+    "LLC:hit_bytes": 49081436,
+    "LLC:miss_bytes": 61020252,
+    "admission_chunks": 269551,
+    "bytes:HBM:read": 61020252,
+    "bytes:KVD:read": 118794240,
+    "bytes:KVD:write": 1179648,
+    "bytes:L2:read": 118794240,
+    "bytes:L2_WRITE:write": 1179648,
+    "bytes:LLC:read": 110101688,
+    "bytes:LLC:write": 1179648,
+    "completed_bytes": 119973888,
+    "final_writeback_bytes": 1179648,
+    "logical_submitted_bytes": 119973888,
+    "request_lifetime_cycles": 31561420.170020808,
+    "requests": 92304,
+    "source_requests": 119973888,
+    "submitted_bytes": 119973888
+  },
+  "microseconds": 63.66935063313121,
+  "model": "tile-microarchitecture-basic-v1",
+  "peak_active": {
+    "ctas": 144,
+    "jobs": 864,
+    "regions": 1644,
+    "timers": 576
+  },
+  "physical_service_cycles": {
+    "ce0:L2": 13018.000000000011,
+    "ce0:L2_WRITE": 511.99999999999994,
+    "ce0:RETURN": 47942.96874999992,
+    "ce1:L2": 13018.00000000002,
+    "ce1:L2_WRITE": 511.99999999999983,
+    "ce1:RETURN": 46997.70312499999,
+    "ce2:L2": 13018.000000000004,
+    "ce2:L2_WRITE": 512.0000000000001,
+    "ce2:RETURN": 47862.640624999935,
+    "ce3:L2": 13017.999999999993,
+    "ce3:L2_WRITE": 512.0,
+    "ce3:RETURN": 45278.51562500003,
+    "ce4:L2": 13018.000000000015,
+    "ce4:L2_WRITE": 511.99999999999994,
+    "ce4:RETURN": 45881.875000000015,
+    "ce5:L2": 13017.999999999984,
+    "ce5:L2_WRITE": 512.0,
+    "ce5:RETURN": 47066.73437499998,
+    "ce6:L2": 12204.375000000007,
+    "ce6:L2_WRITE": 480.0,
+    "ce6:RETURN": 44300.640624999985,
+    "ce7:L2": 9763.5,
+    "ce7:L2_WRITE": 383.99999999999994,
+    "ce7:RETURN": 38296.35937499991,
+    "ce8:L2": 9763.499999999998,
+    "ce8:L2_WRITE": 384.0,
+    "ce8:RETURN": 37454.781249999905,
+    "ce9:L2": 7322.625,
+    "ce9:L2_WRITE": 288.0,
+    "ce9:RETURN": 29002.49999999992,
+    "cu0:CUBE": 3335.7052988235732,
+    "cu0:KVD": 26036.000000000007,
+    "cu0:SIMD": 51795.49425287182,
+    "cu0:TSM": 51712.00000000022,
+    "cu10:CUBE": 3335.705298823561,
+    "cu10:KVD": 26035.99999999999,
+    "cu10:SIMD": 51795.494252870994,
+    "cu10:TSM": 51712.000000000684,
+    "cu11:CUBE": 3335.7052988235732,
+    "cu11:KVD": 26036.000000000007,
+    "cu11:SIMD": 51795.49425287204,
+    "cu11:TSM": 51712.00000000008,
+    "cu12:CUBE": 3335.7052988235732,
+    "cu12:KVD": 26035.999999999993,
+    "cu12:SIMD": 51795.494252871795,
+    "cu12:TSM": 51712.00000000001,
+    "cu13:CUBE": 3335.7052988235732,
+    "cu13:KVD": 26036.000000000007,
+    "cu13:SIMD": 51795.49425287183,
+    "cu13:TSM": 51712.00000000001,
+    "cu14:CUBE": 3335.7052988235732,
+    "cu14:KVD": 26035.999999999985,
+    "cu14:SIMD": 51795.49425287201,
+    "cu14:TSM": 51712.00000000016,
+    "cu15:CUBE": 3335.7052988235732,
+    "cu15:KVD": 26036.0,
+    "cu15:SIMD": 51795.494252871766,
+    "cu15:TSM": 51712.000000000124,
+    "cu16:CUBE": 3335.7052988235732,
+    "cu16:KVD": 26035.999999999985,
+    "cu16:SIMD": 51795.49425287224,
+    "cu16:TSM": 51711.99999999998,
+    "cu17:CUBE": 3335.7052988235732,
+    "cu17:KVD": 26036.000000000004,
+    "cu17:SIMD": 51795.494252871955,
+    "cu17:TSM": 51712.000000000146,
+    "cu18:CUBE": 3335.7052988235732,
+    "cu18:KVD": 26036.0,
+    "cu18:SIMD": 51795.49425287202,
+    "cu18:TSM": 51712.000000000065,
+    "cu19:CUBE": 3335.7052988235732,
+    "cu19:KVD": 26035.999999999993,
+    "cu19:SIMD": 51795.494252872,
+    "cu19:TSM": 51711.999999999985,
+    "cu1:CUBE": 3335.7052988235732,
+    "cu1:KVD": 26036.000000000022,
+    "cu1:SIMD": 51795.494252871715,
+    "cu1:TSM": 51711.99999999991,
+    "cu20:CUBE": 3335.7052988235732,
+    "cu20:KVD": 26035.999999999975,
+    "cu20:SIMD": 51795.49425287195,
+    "cu20:TSM": 51712.00000000003,
+    "cu21:CUBE": 3335.7052988235732,
+    "cu21:KVD": 26036.000000000007,
+    "cu21:SIMD": 51795.494252872,
+    "cu21:TSM": 51712.000000000095,
+    "cu22:CUBE": 3335.7052988235732,
+    "cu22:KVD": 26036.000000000007,
+    "cu22:SIMD": 51795.49425287194,
+    "cu22:TSM": 51711.999999999985,
+    "cu23:CUBE": 3335.7052988235732,
+    "cu23:KVD": 26035.99999999997,
+    "cu23:SIMD": 51795.494252871904,
+    "cu23:TSM": 51711.999999999935,
+    "cu24:CUBE": 3335.7052988235732,
+    "cu24:KVD": 26035.99999999999,
+    "cu24:SIMD": 51795.494252871824,
+    "cu24:TSM": 51712.000000000226,
+    "cu25:CUBE": 3335.705298823573,
+    "cu25:KVD": 26036.000000000004,
+    "cu25:SIMD": 51795.494252871846,
+    "cu25:TSM": 51711.99999999987,
+    "cu26:CUBE": 3335.7052988235732,
+    "cu26:KVD": 26036.000000000004,
+    "cu26:SIMD": 51795.494252871904,
+    "cu26:TSM": 51712.00000000006,
+    "cu27:CUBE": 2501.7789741176744,
+    "cu27:KVD": 19527.0,
+    "cu27:SIMD": 38846.62068965516,
+    "cu27:TSM": 38784.00000000001,
+    "cu28:CUBE": 2501.7789741176744,
+    "cu28:KVD": 19527.0,
+    "cu28:SIMD": 38846.620689655145,
+    "cu28:TSM": 38784.0,
+    "cu29:CUBE": 2501.7789741176744,
+    "cu29:KVD": 19527.0,
+    "cu29:SIMD": 38846.620689655145,
+    "cu29:TSM": 38784.00000000001,
+    "cu2:CUBE": 3335.7052988235732,
+    "cu2:KVD": 26036.0,
+    "cu2:SIMD": 51795.49425287194,
+    "cu2:TSM": 51711.99999999986,
+    "cu30:CUBE": 2501.7789741176744,
+    "cu30:KVD": 19527.0,
+    "cu30:SIMD": 38846.62068965516,
+    "cu30:TSM": 38783.99999999999,
+    "cu31:CUBE": 2501.7789741176744,
+    "cu31:KVD": 19527.0,
+    "cu31:SIMD": 38846.620689655145,
+    "cu31:TSM": 38784.0,
+    "cu32:CUBE": 2501.7789741176744,
+    "cu32:KVD": 19527.0,
+    "cu32:SIMD": 38846.62068965516,
+    "cu32:TSM": 38783.99999999998,
+    "cu33:CUBE": 2501.7789741176744,
+    "cu33:KVD": 19527.000000000007,
+    "cu33:SIMD": 38846.62068965511,
+    "cu33:TSM": 38784.000000000015,
+    "cu34:CUBE": 2501.7789741176744,
+    "cu34:KVD": 19527.0,
+    "cu34:SIMD": 38846.620689655145,
+    "cu34:TSM": 38784.0,
+    "cu35:CUBE": 2501.7789741176744,
+    "cu35:KVD": 19527.0,
+    "cu35:SIMD": 38846.620689655145,
+    "cu35:TSM": 38783.999999999985,
+    "cu36:CUBE": 2501.7789741176744,
+    "cu36:KVD": 19527.0,
+    "cu36:SIMD": 38846.620689655145,
+    "cu36:TSM": 38783.999999999985,
+    "cu37:CUBE": 2501.7789741176744,
+    "cu37:KVD": 19527.0,
+    "cu37:SIMD": 38846.620689655145,
+    "cu37:TSM": 38784.0,
+    "cu38:CUBE": 2501.7789741176744,
+    "cu38:KVD": 19527.0,
+    "cu38:SIMD": 38846.620689655145,
+    "cu38:TSM": 38784.0,
+    "cu3:CUBE": 3335.7052988235732,
+    "cu3:KVD": 26036.0,
+    "cu3:SIMD": 51795.49425287203,
+    "cu3:TSM": 51711.99999999994,
+    "cu4:CUBE": 3335.7052988235737,
+    "cu4:KVD": 26036.000000000004,
+    "cu4:SIMD": 51795.494252871744,
+    "cu4:TSM": 51712.00000000001,
+    "cu5:CUBE": 3335.7052988235732,
+    "cu5:KVD": 26036.0,
+    "cu5:SIMD": 51795.494252871715,
+    "cu5:TSM": 51712.00000000015,
+    "cu6:CUBE": 3335.7052988235732,
+    "cu6:KVD": 26036.000000000007,
+    "cu6:SIMD": 51795.49425287188,
+    "cu6:TSM": 51711.99999999992,
+    "cu7:CUBE": 3335.7052988235732,
+    "cu7:KVD": 26035.999999999993,
+    "cu7:SIMD": 51795.494252871766,
+    "cu7:TSM": 51712.00000000024,
+    "cu8:CUBE": 3335.7052988235732,
+    "cu8:KVD": 26036.0,
+    "cu8:SIMD": 51795.49425287195,
+    "cu8:TSM": 51712.0000000002,
+    "cu9:CUBE": 3335.7052988235732,
+    "cu9:KVD": 26035.999999999996,
+    "cu9:SIMD": 51795.49425287182,
+    "cu9:TSM": 51712.0000000001,
+    "device:HBM": 13476.645000006758,
+    "device:LLC": 54336.58984376007
+  },
+  "profile_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
+  "status": "simulated",
+  "timing_boundary": "all CTA regions, explicit writes and result-delay timers completed",
+  "variant": "baseline",
+  "wall_seconds": 0.008298442931845784
+}

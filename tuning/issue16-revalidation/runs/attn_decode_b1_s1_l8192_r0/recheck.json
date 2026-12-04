@@ -1,0 +1,135 @@
+{
+  "accounting": {
+    "cost_sources": [
+      "AllReduce shared-stage post-store barrier",
+      "AllReduce shared-stage pre-store barrier",
+      "cost.add.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+      "cost.compare.*.*.0: uncalibrated_compare_fallback",
+      "cost.div.*.*.0: uncalibrated_div_fallback",
+      "cost.exp.float32.*.0: user_exp_rate_grain1_assumption",
+      "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+      "cost.max.*.*.0: uncalibrated_legacy_fallback",
+      "cost.move.*.*.0: uncalibrated_legacy_fallback",
+      "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "cost.select.*.*.0: uncalibrated_legacy_fallback",
+      "cost.shuffle_xor.float32.*.0: verified_bfly_chain6_1300mhz",
+      "cost.sub.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "device.cfg explicit service; no cache lookup",
+      "effective-byte cache hierarchy",
+      "tile_peak.cube.bfloat16.float32: bf16_equal_fp16_peak_assumption"
+    ],
+    "ctas": 2,
+    "dependency_calibrations": {},
+    "operation_templates": 2684,
+    "physical_service_cycles": {
+      "cu:CUBE": 2048.0,
+      "cu:SFU": 524.0,
+      "cu:SHFL": 256.0,
+      "cu:SIMD": 11356.727969348673,
+      "cu:TSM": 9472.0
+    },
+    "regions": 452,
+    "register_budget": {
+      "capacity_bytes": 524288,
+      "capped": false,
+      "charged_bytes": 137216,
+      "requested_bytes": 137216,
+      "source": "tir_estimate",
+      "spill_modeled": false
+    },
+    "resident_ctas_per_cu": 2,
+    "templates": 226,
+    "work": {
+      "bytes:TSM": 1212416,
+      "executed_elements": 500544,
+      "executed_flops": 16900480,
+      "fragments": 2048,
+      "logical_bytes:read": 328960,
+      "logical_bytes:write": 65536,
+      "requested_bytes:read": 328960,
+      "requested_bytes:write": 65536,
+      "useful_elements": 500544,
+      "useful_flops": 16900480
+    }
+  },
+  "completed_regions": 452,
+  "compute_cycles": 13299.880195507623,
+  "cycles": 13614.07966217429,
+  "drain_cycles": 314.1994666666669,
+  "events": 7825,
+  "memory_configuration": {
+    "limits": {
+      "KVD": {
+        "effective": null,
+        "inflight": null,
+        "queue": null
+      },
+      "L2": {
+        "effective": null,
+        "inflight": null,
+        "queue": null
+      },
+      "LLC": {
+        "effective": null,
+        "inflight": null,
+        "queue": null
+      }
+    },
+    "policy": "unlimited",
+    "profile": "/home/wch/work/ppu/ppu17-expanded-20261203/profile/device.cfg",
+    "profile_sha256": "03feb8bb40b88386e1119ef8b6565d1f9ec929677eb9f95210a148ce3383c78a",
+    "source": "ISSUE 13: no request/queue credits"
+  },
+  "memory_stats": {
+    "KVD:hit_bytes": 0,
+    "KVD:miss_bytes": 328960,
+    "L2:hit_bytes": 0,
+    "L2:miss_bytes": 328960,
+    "LLC:hit_bytes": 0,
+    "LLC:miss_bytes": 328960,
+    "admission_chunks": 3102,
+    "bytes:HBM:read": 328960,
+    "bytes:KVD:read": 328960,
+    "bytes:KVD:write": 65536,
+    "bytes:L2:read": 328960,
+    "bytes:L2_WRITE:write": 65536,
+    "bytes:LLC:read": 328960,
+    "bytes:LLC:write": 65536,
+    "completed_bytes": 394496,
+    "final_writeback_bytes": 65536,
+    "logical_submitted_bytes": 394496,
+    "request_lifetime_cycles": 937729.0166059909,
+    "requests": 1034,
+    "source_requests": 394496,
+    "submitted_bytes": 394496
+  },
+  "microseconds": 10.4723689709033,
+  "model": "tile-microarchitecture-basic-v1",
+  "peak_active": {
+    "ctas": 2,
+    "jobs": 1089,
+    "regions": 452,
+    "timers": 545
+  },
+  "physical_service_cycles": {
+    "ce0:L2": 385.25,
+    "ce0:L2_WRITE": 256.0,
+    "ce0:RETURN": 1285.0,
+    "cu0:CUBE": 1024.0,
+    "cu0:KVD": 1541.0000000000398,
+    "cu0:SFU": 262.0,
+    "cu0:SHFL": 128.0,
+    "cu0:SIMD": 5678.363984674407,
+    "cu0:TSM": 4735.999999999918,
+    "cu1:CUBE": 1024.0,
+    "cu1:KVD": 1541.000000000021,
+    "cu1:SFU": 262.0,
+    "cu1:SHFL": 128.0,
+    "cu1:SIMD": 5678.363984674406,
+    "cu1:TSM": 4735.999999999924,
+    "device:HBM": 85.4741333333334,
+    "device:LLC": 192.625
+  },
+  "timing_boundary": "all CTA regions, explicit writes and result-delay timers completed"
+}

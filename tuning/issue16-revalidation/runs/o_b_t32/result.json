@@ -1,0 +1,287 @@
+{
+  "baseline_us": 97.25223858543893,
+  "best_us": 92.43675829771959,
+  "corrected_accounting": {
+    "cost_sources": [
+      "cost.add.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+      "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+      "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "device.cfg explicit service; no cache lookup",
+      "effective-byte cache hierarchy",
+      "tile_peak.cube.float8_e4m3.float32: user_ppu17_card_peak_39cu_1300mhz_assumption"
+    ],
+    "ctas": 40,
+    "dependency_calibrations": {},
+    "operation_templates": 66,
+    "physical_service_cycles": {
+      "cu:CUBE": 53371.28478117646,
+      "cu:SIMD": 826423.9080459768,
+      "cu:TSM": 824320.0
+    },
+    "regions": 71840,
+    "register_budget": {
+      "capacity_bytes": 524288,
+      "capped": false,
+      "charged_bytes": 76288,
+      "requested_bytes": 76288,
+      "source": "tir_estimate",
+      "spill_modeled": false
+    },
+    "resident_ctas_per_cu": 6,
+    "templates": 32,
+    "work": {
+      "bytes:TSM": 105512960,
+      "executed_elements": 169902080,
+      "executed_flops": 2810183680,
+      "fragments": 163840,
+      "logical_bytes:read": 52797440,
+      "logical_bytes:write": 327680,
+      "requested_bytes:read": 52797440,
+      "requested_bytes:write": 327680,
+      "useful_elements": 169902080,
+      "useful_flops": 2810183680
+    }
+  },
+  "execution_equivalence": [
+    {
+      "accounting_sha256": "3085ca0e74ff2ce703d52dfc038e9de2658087aec0b3059bd2d53ddebaae26a9",
+      "execution_sha256": "0136b4cf39847e66396eb820eb69dd2e420ede07ef150c96bf53b06581a54aae",
+      "mode": "baseline"
+    },
+    {
+      "accounting_sha256": "1443b1600e879afcc11d9482acbfa0121e1a21dd48be80e119ca674102357fa2",
+      "execution_sha256": "8eae3fc28d14c74df455d29da873d5353f29a39580ed690f3df6ea69ccbb55a8",
+      "mode": "bn64"
+    },
+    {
+      "accounting_sha256": "b2420bc3502a5567715f28fd9c91aa2b2306740fe166f0471e0f792832044b11",
+      "execution_sha256": "77be0e731101a050d24c38894a2730ae13c581b8117f552f0638234b33424731",
+      "mode": "bn256"
+    },
+    {
+      "accounting_sha256": "e7d98a8f0fb3c36ea516158f8a84814de11e15078bf620b003e2d5d39d27cc48",
+      "execution_sha256": "5df5b41a219579ce1b3f9262d9481d0c25a986e915fba7231da6c7977392b64a",
+      "mode": "stages4"
+    }
+  ],
+  "historical_baseline_us": 97.25223858543893,
+  "historical_best_us": 92.43675829771959,
+  "mode": "bn64",
+  "name": "o_b_t32",
+  "origin": "source",
+  "original_accounting": {
+    "cost_sources": [
+      "cost.add.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+      "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+      "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "device.cfg explicit service; no cache lookup",
+      "effective-byte cache hierarchy",
+      "tile_peak.cube.float8_e4m3.float32: user_ppu17_card_peak_39cu_1300mhz_assumption"
+    ],
+    "ctas": 40,
+    "dependency_calibrations": {},
+    "operation_templates": 66,
+    "physical_service_cycles": {
+      "cu:CUBE": 53371.28478117646,
+      "cu:SIMD": 826423.9080459768,
+      "cu:TSM": 824320.0
+    },
+    "regions": 71840,
+    "register_budget": {
+      "capacity_bytes": 524288,
+      "capped": false,
+      "charged_bytes": 76288,
+      "requested_bytes": 76288,
+      "source": "tir_estimate",
+      "spill_modeled": false
+    },
+    "resident_ctas_per_cu": 6,
+    "templates": 32,
+    "work": {
+      "bytes:TSM": 105512960,
+      "executed_elements": 169902080,
+      "executed_flops": 2810183680,
+      "fragments": 163840,
+      "logical_bytes:read": 52797440,
+      "logical_bytes:write": 327680,
+      "requested_bytes:read": 52797440,
+      "requested_bytes:write": 327680,
+      "useful_elements": 169902080,
+      "useful_flops": 2810183680
+    }
+  },
+  "original_pack_accounting": {
+    "cost_sources": [
+      "cost.add.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "cost.cast.*.*.0: uncalibrated_conversion_fallback",
+      "cost.fill.*.*.0: uncalibrated_legacy_fallback",
+      "cost.mul.float32.*.0: ppu17_fp16_scaled_dtype_assumption_integer_rate",
+      "device.cfg explicit service; no cache lookup",
+      "effective-byte cache hierarchy",
+      "tile_peak.cube.float8_e4m3.float32: user_ppu17_card_peak_39cu_1300mhz_assumption"
+    ],
+    "ctas": 40,
+    "dependency_calibrations": {},
+    "operation_templates": 65,
+    "physical_service_cycles": {
+      "cu:CUBE": 53371.28478117646,
+      "cu:SIMD": 826423.9080459768,
+      "cu:TSM": 824320.0
+    },
+    "regions": 71800,
+    "register_budget": {
+      "capacity_bytes": 524288,
+      "capped": false,
+      "charged_bytes": 76288,
+      "requested_bytes": 76288,
+      "source": "tir_estimate",
+      "spill_modeled": false
+    },
+    "resident_ctas_per_cu": 6,
+    "templates": 31,
+    "work": {
+      "bytes:TSM": 105512960,
+      "executed_elements": 169902080,
+      "executed_flops": 2810183680,
+      "fragments": 163840,
+      "logical_bytes:read": 52797440,
+      "logical_bytes:write": 327680,
+      "requested_bytes:read": 52797440,
+      "requested_bytes:write": 327680,
+      "useful_elements": 169902080,
+      "useful_flops": 2810183680
+    }
+  },
+  "recheck_equal": true,
+  "reused_from": "/home/wch/work/ppu/issue16-revalidation/results/runs/o_b_t32",
+  "saving_percent": 4.95153670266294,
+  "status": "complete",
+  "variants": [
+    {
+      "eligible": true,
+      "microseconds": 97.25223858543893,
+      "mode": "baseline",
+      "origin": "corrected_adaptor",
+      "status": "simulated",
+      "wall_seconds": 61.629638190963306
+    },
+    {
+      "eligible": true,
+      "microseconds": 97.19309106700945,
+      "mode": "async",
+      "origin": "DSL_path_model",
+      "status": "simulated",
+      "wall_seconds": 51.30056698597036
+    },
+    {
+      "eligible": false,
+      "historical": {
+        "edits": 1,
+        "fingerprint": "e71d2f67262a75c940363010768b4ebeb3902b5e18e83c33e7187909d4671ab5",
+        "microseconds": 97.25223858543893,
+        "mode": "pack4",
+        "origin": "DSL",
+        "status": "simulated",
+        "wall_seconds": 65.63717044796795
+      },
+      "mode": "pack4",
+      "origin": "DSL",
+      "reason": "Independence does not prove common instruction/rounding domains; requires a new compiled layout, not elements multiplication.",
+      "status": "unverified_execution_mapping"
+    },
+    {
+      "eligible": false,
+      "historical": {
+        "edits": 1,
+        "equivalent_to": "pack4",
+        "mode": "pack16",
+        "origin": "DSL",
+        "status": "identical_schedule"
+      },
+      "mode": "pack16",
+      "origin": "DSL",
+      "reason": "Independence does not prove common instruction/rounding domains; requires a new compiled layout, not elements multiplication.",
+      "status": "unverified_execution_mapping"
+    },
+    {
+      "eligible": false,
+      "historical": {
+        "edits": 1,
+        "equivalent_to": "pack4",
+        "mode": "pack64",
+        "origin": "DSL",
+        "status": "identical_schedule"
+      },
+      "mode": "pack64",
+      "origin": "DSL",
+      "reason": "Independence does not prove common instruction/rounding domains; requires a new compiled layout, not elements multiplication.",
+      "status": "unverified_execution_mapping"
+    },
+    {
+      "eligible": true,
+      "microseconds": 97.25223858543893,
+      "mode": "both",
+      "origin": "DSL_path_model",
+      "status": "simulated",
+      "wall_seconds": 62.22055045992602
+    },
+    {
+      "eligible": false,
+      "historical": {
+        "edits": 9,
+        "fingerprint": "19ff301962f1a3cd073d04747a229b0ce46fc986366220bd52c07d6bc505e0f0",
+        "microseconds": 97.19309106700945,
+        "mode": "async+pack16",
+        "origin": "DSL",
+        "status": "simulated",
+        "wall_seconds": 53.718016493017785
+      },
+      "mode": "async+pack16",
+      "origin": "DSL",
+      "reason": "Independence does not prove common instruction/rounding domains; requires a new compiled layout, not elements multiplication.",
+      "status": "unverified_execution_mapping"
+    },
+    {
+      "eligible": false,
+      "historical": {
+        "edits": 1,
+        "equivalent_to": "pack4",
+        "mode": "both+pack16",
+        "origin": "DSL",
+        "status": "identical_schedule"
+      },
+      "mode": "both+pack16",
+      "origin": "DSL",
+      "reason": "Independence does not prove common instruction/rounding domains; requires a new compiled layout, not elements multiplication.",
+      "status": "unverified_execution_mapping"
+    },
+    {
+      "eligible": true,
+      "microseconds": 92.43675829771959,
+      "mode": "bn64",
+      "origin": "source",
+      "status": "simulated",
+      "wall_seconds": 107.70767117093783
+    },
+    {
+      "eligible": true,
+      "microseconds": 107.19206618209118,
+      "mode": "bn256",
+      "origin": "source",
+      "status": "simulated",
+      "wall_seconds": 42.523320990032516
+    },
+    {
+      "eligible": true,
+      "microseconds": 97.48028842594132,
+      "mode": "stages4",
+      "origin": "source",
+      "status": "simulated",
+      "wall_seconds": 78.86485690902919
+    }
+  ],
+  "verification": "Recompiled final adaptor; identical execution graph and rounded resource demands.",
+  "wall_seconds": 542.9371346529806
+}
